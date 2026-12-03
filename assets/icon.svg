@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#241811"/>
+  <!-- قطاعات التربة -->
+  <rect x="18" y="22" width="92" height="14" rx="6" fill="#5b8b42"/>
+  <rect x="18" y="42" width="92" height="14" rx="6" fill="#e6d6bc"/>
+  <rect x="18" y="62" width="92" height="16" rx="6" fill="#c75731"/>
+  <rect x="18" y="84" width="92" height="22" rx="8" fill="#237491"/>
+  <!-- موجة مياه بسيطة -->
+  <path d="M24 95 Q42 87 64 95 T104 95" fill="none" stroke="#a8e1f5" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+</svg>
