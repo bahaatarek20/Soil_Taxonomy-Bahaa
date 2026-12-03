@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>قسم الأراضي والمياه | منصة المذاكرة التفاعلية</title>
-  <meta name="description" content="منصة مذاكرة تفاعلية لطلبة قسم الأراضي والمياه: ملخصات منظمة، كروت حفظ بالصوت، اختبارات، ومختبر تفاعلي لمثلث القوام والملوحة والتسميد.">
+  <meta name="description" content="منصة تعليمية مجانية لطلبة قسم الأراضي والمياه: ملخصات، مقارنات وربط، فلاش كارد بالصوت، اختبارات وامتحانات سابقة بنظام التكرار الذكي، العملي والأجهزة بالصور، والشفوي.">
   <meta name="theme-color" content="#241811">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -27,13 +27,13 @@
       <a href="#search" data-dtab="search"><span class="ic">🔍</span><span>بحث شامل</span></a>
     </nav>
 
-    <!-- تنقل داخل المادة -->
+    <!-- تنقل داخل المادة (5 أركان واضحة) -->
     <nav class="tabs" id="courseTabs" aria-label="أقسام المادة" hidden>
-      <a href="#plan" data-ctab="plan"><span class="ic">🗺️</span><span>الخطة</span></a>
-      <a href="#summary" data-ctab="summary"><span class="ic">📖</span><span>الملخص</span></a>
+      <a href="#plan" data-ctab="study"><span class="ic">📖</span><span>المنهج</span></a>
       <a href="#cards" data-ctab="cards"><span class="ic">🃏</span><span>الكروت</span></a>
-      <a href="#quiz" data-ctab="quiz"><span class="ic">✍️</span><span>الاختبار</span></a>
-      <a href="#numbers" data-ctab="numbers"><span class="ic">⚡</span><span>الكبسولة</span></a>
+      <a href="#quiz" data-ctab="quiz"><span class="ic">✍️</span><span>الاختبارات</span></a>
+      <a href="#practical" data-ctab="practical"><span class="ic">🔬</span><span>العملي</span></a>
+      <a href="#oral" data-ctab="oral"><span class="ic">🎙️</span><span>الشفوي</span></a>
     </nav>
 
     <div class="top-actions">
@@ -50,15 +50,22 @@
     <section id="view-home" class="view" aria-label="مواد قسم الأراضي والمياه">
       <div class="dept-hero">
         <div class="dept-hero-main">
-          <span class="eyebrow water">🌱 كلية الزراعة • منصة مجانية بدون تسجيل</span>
-          <h1>منصة مذاكرة <span>قسم الأراضي والمياه</span></h1>
-          <p>ملخصات منظمة، كروت حفظ بنطق صوتي، اختبارات فورية بوضع اللجنة، ومختبر تفاعلي — تقدمك بيتحفظ على جهازك وتقدر تذاكر حتى بدون نت.</p>
+          <span class="eyebrow water">🤍 مجاناً لوجه الله • بدون تسجيل دخول • تعمل بدون نت</span>
+          <h1>منصة <span>قسم الأراضي والمياه</span></h1>
+          <p>كل مواد القسم في مكان واحد: ملخصات ومقارنات وربط، فلاش كارد، اختبارات وامتحانات سابقة بنظام التكرار الذكي، العملي بالتجارب وصور الأجهزة، وشفوي المحاضرات والسكاشن.</p>
           <form class="hero-search" id="homeSearchForm">
-            <input type="search" id="homeSearchInput" placeholder="ابحث عن أي مصطلح أو قانون في مواد القسم (مثلاً: Argillic، Vertisols، Xeric)..." autocomplete="off">
+            <input type="search" id="homeSearchInput" placeholder="ابحث عن مصطلح، أفق، تجربة، جهاز، أو سؤال شفوي (مثلاً: Argillic، Vertisols)..." autocomplete="off">
             <button type="submit" class="btn primary sm">🔍 بحث</button>
           </form>
         </div>
         <div class="dept-stats" id="deptStats"></div>
+      </div>
+
+      <div class="pillars-strip">
+        <div><b>📖 ملخصات ومقارنات</b><small>ربط وجداول وكبسولة PDF</small></div>
+        <div><b>🔥 امتحانات سابقة</b><small>نظام ذكي للتكرار والأهمية</small></div>
+        <div><b>🔬 العملي والأجهزة</b><small>خطوات التجارب وصور الأدوات</small></div>
+        <div><b>🎙️ الشفوي</b><small>ملخص مستقل للمحاضرات والسكاشن</small></div>
       </div>
 
       <div class="plan-head">
@@ -96,10 +103,10 @@
     <section id="view-search" class="view" aria-label="البحث الشامل">
       <div class="section-head">
         <h2>🔍 البحث الشامل في مواد القسم</h2>
-        <p class="muted">ابحث بالعربي أو الإنجليزي في كل المحاضرات، الكروت، الأسئلة، والأرقام الذهبية.</p>
+        <p class="muted">ابحث بالعربي أو الإنجليزي في الملخصات، المقارنات، الكروت، الامتحانات السابقة، العملي، والشفوي.</p>
       </div>
       <div class="search-box">
-        <input type="search" id="globalSearchInput" placeholder="اكتب مصطلح، عالم، أفق، أو رقم... (مثلاً: Mollic، المونتموريللونيت، 250)" autocomplete="off">
+        <input type="search" id="globalSearchInput" placeholder="اكتب مصطلح، أفق، جهاز، تجربة، أو سؤال... (مثلاً: Mollic، المونتموريللونيت، 250)" autocomplete="off">
         <button type="button" class="btn ghost sm" id="clearSearch" hidden>✕ مسح</button>
       </div>
       <div class="filters" id="searchHints">
@@ -115,12 +122,25 @@
     </section>
 
     <!-- =====================================================
-         4) مساحة المادة (الخطة + الملخص + الكروت + الاختبار + الكبسولة)
+         4) مساحة المادة (المنهج • الكروت • الاختبارات • العملي • الشفوي)
          ===================================================== -->
     <section id="view-course" class="view" aria-label="محتوى المادة">
       <div class="course-bar" id="courseBar"></div>
 
-      <!-- الخطة -->
+      <!-- أشرطة فرعية سياقية (تظهر تلقائياً حسب الركن المفتوح) -->
+      <div class="subbar" id="studySubbar" hidden>
+        <a data-sub="plan">🗺️ الخطة</a>
+        <a data-sub="summary">📖 الملخصات</a>
+        <a data-sub="comparisons">🔗 المقارنات والربط</a>
+        <a data-sub="numbers">⚡ كبسولة الأرقام (PDF)</a>
+      </div>
+
+      <div class="subbar" id="quizSubbar" hidden>
+        <a data-sub="quiz">✍️ اختبار تفاعلي</a>
+        <a data-sub="exams">🔥 امتحانات السنين السابقة</a>
+      </div>
+
+      <!-- ===== الركن 1: المنهج (الخطة / الملخص / المقارنات / الكبسولة) ===== -->
       <div id="cv-plan" class="cview">
         <div class="hero">
           <div class="hero-text" id="courseHero"></div>
@@ -136,16 +156,38 @@
         </div>
       </div>
 
-      <!-- الملخص -->
       <div id="cv-summary" class="cview">
         <div class="seg" id="lecTabs" role="tablist"></div>
         <div id="lecture"></div>
       </div>
 
-      <!-- الكروت -->
+      <div id="cv-comparisons" class="cview">
+        <div class="section-head capsule-head">
+          <div>
+            <h2>🔗 المقارنات والربط بين المعلومات</h2>
+            <p class="muted">جداول مقارنة مباشرة وخرائط ربط تجمعلك الفروق الجوهرية في المادة عشان متتلخبطش في الامتحان.</p>
+          </div>
+          <button type="button" class="btn ghost sm" id="printComparisons">🖨️ طباعة المقارنات</button>
+        </div>
+        <div id="comparisonsWrap" class="sections"></div>
+      </div>
+
+      <div id="cv-numbers" class="cview">
+        <div class="section-head capsule-head">
+          <div>
+            <h2>⚡ كبسولة ليلة الامتحان — الأرقام الذهبية</h2>
+            <p class="muted" id="capsuleNote"></p>
+          </div>
+          <button type="button" class="btn ghost sm" id="printCapsule">🖨️ طباعة / حفظ PDF</button>
+        </div>
+        <div class="tools" id="courseTools"></div>
+        <div class="golden" id="golden"></div>
+      </div>
+
+      <!-- ===== الركن 2: الكروت ===== -->
       <div id="cv-cards" class="cview">
         <div class="section-head">
-          <h2>🃏 كروت الحفظ</h2>
+          <h2>🃏 كروت الحفظ (Flashcards)</h2>
           <p class="muted">اضغط على الكارت عشان تقلبه (أو اسحب على الموبايل). اضغط 🔊 لنطق المصطلح الإنجليزي.</p>
         </div>
         <div class="filters" id="cardFilters"></div>
@@ -184,7 +226,7 @@
         </div>
       </div>
 
-      <!-- الاختبار -->
+      <!-- ===== الركن 3: الاختبارات (اختبار تفاعلي + امتحانات السنين السابقة) ===== -->
       <div id="cv-quiz" class="cview">
         <div id="quizSetup">
           <div class="section-head">
@@ -213,7 +255,10 @@
           </div>
           <div class="bar q-bar"><i id="qBar"></i></div>
           <div class="q-card">
-            <span class="tag" id="qTag"></span>
+            <div class="q-tags-row">
+              <span class="tag" id="qTag"></span>
+              <span class="freq-badge" id="qFreq" hidden></span>
+            </div>
             <h3 id="qText"></h3>
             <div class="options" id="qOptions"></div>
             <div class="explain" id="qExplain" hidden></div>
@@ -236,23 +281,66 @@
         </div>
       </div>
 
-      <!-- كبسولة الامتحان (الأرقام + أدوات المادة + الطباعة) -->
-      <div id="cv-numbers" class="cview">
+      <div id="cv-exams" class="cview">
         <div class="section-head capsule-head">
           <div>
-            <h2>⚡ كبسولة ليلة الامتحان — الأرقام الذهبية</h2>
-            <p class="muted" id="capsuleNote"></p>
+            <h2>🔥 امتحانات الفاينال والسنين السابقة</h2>
+            <p class="muted">نظام ذكي يحسب عدد مرات تكرار كل سؤال ويوضح أهميته — ومش بنسيب أي سؤال، كله موجود.</p>
           </div>
-          <button type="button" class="btn ghost sm" id="printCapsule">🖨️ طباعة / حفظ PDF</button>
+          <div class="lec-actions">
+            <button type="button" class="btn ghost sm" id="toggleExamAnswers" hidden>👁️ إظهار كل الإجابات</button>
+            <button type="button" class="btn primary sm" id="quizFromExams" hidden>🎯 امتحن نفسك فيها</button>
+          </div>
         </div>
-        <div class="tools" id="courseTools"></div>
-        <div class="golden" id="golden"></div>
+        <div class="exam-stats" id="examStats"></div>
+        <div class="filters" id="examTierFilters"></div>
+        <div class="filters" id="examYearFilters"></div>
+        <div id="examList"></div>
+      </div>
+
+      <!-- ===== الركن 4: العملي (التجارب + صور الأجهزة + حاسبات المادة) ===== -->
+      <div id="cv-practical" class="cview">
+        <div class="section-head">
+          <h2>🔬 العملي والسكاشن</h2>
+          <p class="muted" id="practicalIntro">التجارب بخطوات تنفيذها الصحيحة، وصور الأجهزة والأدوات المعملية وطريقة استخدامها عشان حتى اللي مبيحضرش المعمل يفهمها بسهولة.</p>
+        </div>
+        <div class="subbar inline" id="practicalTabs">
+          <button type="button" class="active" data-ptab="experiments">🧪 التجارب والخطوات</button>
+          <button type="button" data-ptab="equipment">🧰 الأجهزة والأدوات</button>
+          <button type="button" data-ptab="calculators">⚙️ حاسبات المادة</button>
+        </div>
+        <div id="prac-experiments"></div>
+        <div id="prac-equipment" hidden></div>
+        <div id="prac-calculators" hidden>
+          <div class="tools" id="pracTools"></div>
+        </div>
+      </div>
+
+      <!-- ===== الركن 5: الشفوي (محاضرات + سكاشن بملخص مستقل لكل جزء) ===== -->
+      <div id="cv-oral" class="cview">
+        <div class="section-head capsule-head">
+          <div>
+            <h2>🎙️ الشفوي (محاضرات وسكاشن)</h2>
+            <p class="muted">ملخص مستقل لكل جزء + أسئلة الشفوي المتوقعة بالكلمات المفتاحية الذهبية اللي الدكتور مستني يسمعها.</p>
+          </div>
+          <div class="lec-actions">
+            <button type="button" class="btn ghost sm" id="toggleOralHide">🙈 وضع التدريب (إخفاء الإجابات)</button>
+            <button type="button" class="btn ghost sm" id="printOral">🖨️ طباعة الشفوي</button>
+          </div>
+        </div>
+        <div class="subbar inline" id="oralTabs">
+          <button type="button" class="active" data-otab="lectures">📘 شفوي المحاضرات</button>
+          <button type="button" data-otab="sections">🔬 شفوي السكاشن</button>
+        </div>
+        <div id="oralSummary" class="def oral-summary"></div>
+        <div id="oralList" class="oral-list"></div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <span>منصة <b>قسم الأراضي والمياه</b> — اتعملت بـ 🤎 لخدمة طلبة القسم 🌱💧</span>
+    <p>منصة <b>قسم الأراضي والمياه</b> — إعداد م. بهاء • مجاناً لوجه الله لخدمة طلبة القسم 🌱💧</p>
+    <p class="dua">لا تنسونا من صالح دعائكم إن ربنا يكرمنا ويوفقنا في حياتنا 🤍</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

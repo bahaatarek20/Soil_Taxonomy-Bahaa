@@ -1,5 +1,6 @@
 /* =========================================================
-   قسم الأراضي والمياه — منطق المنصة المتعددة المواد
+   قسم الأراضي والمياه — منطق المنصة الكاملة
+   (المنهج + المقارنات • الكروت • الاختبارات والامتحانات السابقة • العملي • الشفوي)
    ========================================================= */
 (() => {
   "use strict";
@@ -10,7 +11,7 @@
   const escapeHTML = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const stripHTML = (html) => String(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const stripHTML = (html) => String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
   const normAr = (s) =>
     String(s || "")
@@ -42,7 +43,6 @@
     }
   };
 
-  // ترحيل مرة واحدة من tabaqat:* إلى soil-taxonomy عشان الطلبة متفقدش تقدمها
   (function migrateLegacy() {
     if (store.get("_migrated_v1", false)) return;
     try {
@@ -172,23 +172,53 @@
   /* =========================================================
      الراوتر الرئيسي
      ========================================================= */
-  const COURSE_VIEWS = ["plan", "summary", "cards", "quiz", "numbers"];
+  const COURSE_VIEWS = ["plan", "summary", "comparisons", "numbers", "cards", "quiz", "exams", "practical", "oral"];
+  const STUDY_SUBS = ["plan", "summary", "comparisons", "numbers"];
+  const QUIZ_SUBS = ["quiz", "exams"];
+
   let labMounted = false;
   let activeCategory = "الكل";
   let pendingSectionOpen = null;
 
-  function setNavMode(inCourse, tabName) {
+  function primaryTabFor(sub) {
+    if (STUDY_SUBS.includes(sub)) return "study";
+    if (QUIZ_SUBS.includes(sub)) return "quiz";
+    return sub;
+  }
+
+  function setNavMode(inCourse, subName) {
     $("#deptTabs").hidden = inCourse;
     $("#courseTabs").hidden = !inCourse;
     $("#backHomeBtn").hidden = !inCourse;
     if (!inCourse) {
-      $$("#deptTabs a").forEach((a) => a.classList.toggle("active", a.dataset.dtab === tabName));
-    } else {
-      const cid = activeMeta ? activeMeta.id : "soil-taxonomy";
-      $$("#courseTabs a").forEach((a) => {
-        const ct = a.dataset.ctab;
-        a.href = `#c/${cid}/${ct}`;
-        a.classList.toggle("active", ct === tabName);
+      $$("#deptTabs a").forEach((a) => a.classList.toggle("active", a.dataset.dtab === subName));
+      $("#studySubbar").hidden = true;
+      $("#quizSubbar").hidden = true;
+      return;
+    }
+    const cid = activeMeta ? activeMeta.id : "soil-taxonomy";
+    const ptab = primaryTabFor(subName);
+    const tabHref = { study: "plan", cards: "cards", quiz: "quiz", practical: "practical", oral: "oral" };
+    $$("#courseTabs a").forEach((a) => {
+      const ct = a.dataset.ctab;
+      a.href = `#c/${cid}/${tabHref[ct] || ct}`;
+      a.classList.toggle("active", ct === ptab);
+    });
+
+    const showStudy = STUDY_SUBS.includes(subName);
+    const showQuiz = QUIZ_SUBS.includes(subName);
+    $("#studySubbar").hidden = !showStudy;
+    $("#quizSubbar").hidden = !showQuiz;
+    if (showStudy) {
+      $$("#studySubbar a").forEach((a) => {
+        a.href = `#c/${cid}/${a.dataset.sub}`;
+        a.classList.toggle("active", a.dataset.sub === subName);
+      });
+    }
+    if (showQuiz) {
+      $$("#quizSubbar a").forEach((a) => {
+        a.href = `#c/${cid}/${a.dataset.sub}`;
+        a.classList.toggle("active", a.dataset.sub === subName);
       });
     }
   }
@@ -205,8 +235,7 @@
 
     // توافق مع اللينكات القديمة (#plan, #summary/2, #cards, #quiz/2, #numbers)
     if (COURSE_VIEWS.includes(head)) {
-      const rest = parts.join("/");
-      location.replace("#c/soil-taxonomy/" + rest);
+      location.replace("#c/soil-taxonomy/" + parts.join("/"));
       return;
     }
 
@@ -275,9 +304,14 @@
         $$(".cview").forEach((el) => el.classList.toggle("active", el.id === "cv-" + sub));
         if (switched) {
           cards.filter = "all";
+          examState.tier = "all";
+          examState.year = "all";
+          examState.showAll = false;
+          oralState.tab = "lectures";
+          oralState.hideAnswers = false;
+          pracState.tab = "experiments";
           quiz.scope = course.quizScopes[0] ? course.quizScopes[0].id : "all";
           showQuizPane("setup");
-          renderCapsule();
         }
         if (sub === "plan") renderPlan();
         if (sub === "summary") {
@@ -285,12 +319,22 @@
           if (arg && course.lectures.some((l) => String(l.id) === String(arg))) p.lecture = +arg;
           renderSummary();
         }
+        if (sub === "comparisons") renderComparisons();
+        if (sub === "numbers") renderCapsule();
         if (sub === "cards") renderCards();
         if (sub === "quiz") {
           if (arg) presetQuiz(arg);
           else if (!$("#quizSetup").hidden) renderSetup();
         }
-        if (sub === "numbers") renderCapsule();
+        if (sub === "exams") renderExams();
+        if (sub === "practical") {
+          if (["experiments", "equipment", "calculators"].includes(arg)) pracState.tab = arg;
+          renderPractical();
+        }
+        if (sub === "oral") {
+          if (["lectures", "sections"].includes(arg)) oralState.tab = arg;
+          renderOral();
+        }
         window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
       } catch (err) {
         console.error(err);
@@ -335,7 +379,7 @@
     }
 
     const visible = SW.REGISTRY.filter((c) => activeCategory === "الكل" || c.category === activeCategory);
-    $("#coursesCount").textContent = `${ready.length} مادة جاهزة للمذاكرة • والمزيد يُضاف تباعاً`;
+    $("#coursesCount").textContent = `${ready.length} مادة جاهزة للمذاكرة • وباقي مواد القسم بتتضاف تباعاً`;
 
     $("#courseGrid").innerHTML =
       visible.map((c) => {
@@ -359,6 +403,7 @@
             <span>📖 ${c.stats?.lectures || 0} محاضرات</span>
             <span>🃏 ${c.stats?.cards || 0} كارت</span>
             <span>✍️ ${c.stats?.questions || 0} سؤال</span>
+            <span>🎙️ شفوي ومقارنات</span>
           </div>
           <div class="cc-prog">
             <div class="bar"><i style="width:${pctKnown}%"></i></div>
@@ -366,18 +411,18 @@
           </div>
           <div class="cc-actions">
             <a class="btn primary" href="#c/${c.id}/plan">ادخل المادة ←</a>
-            <a class="btn ghost sm" href="#c/${c.id}/summary">📖 الملخص</a>
-            <a class="btn ghost sm" href="#c/${c.id}/quiz">✍️ اختبار</a>
+            <a class="btn ghost sm" href="#c/${c.id}/comparisons">🔗 مقارنات</a>
+            <a class="btn ghost sm" href="#c/${c.id}/oral">🎙️ شفوي</a>
           </div>
         </article>`;
       }).join("") +
       `<article class="course-card add-more">
         <div class="cc-icon">➕</div>
-        <h3>مواد القسم الأخرى قادمة قريباً</h3>
-        <p>المنصة مصممة بنظام ملفات مستقل لكل مادة — أول ما نضيف تلخيصات كيمياء الأراضي، فيزياء الأراضي، الخصوبة، الري والصرف... هتظهر هنا فوراً.</p>
+        <h3>باقي مواد قسم الأراضي والمياه قريباً</h3>
+        <p>كل مادة بتتضاف كاملة: ملخصات ومقارنات، فلاش كارد، امتحانات السنين السابقة بنظام التكرار، العملي وصور الأجهزة، وشفوي المحاضرات والسكاشن.</p>
         <div class="cc-counts">
-          <span>⚡ سريع وخفيف</span>
-          <span>📱 يشتغل بدون نت</span>
+          <span>🤍 مجاناً لوجه الله</span>
+          <span>📱 تشتغل بدون نت</span>
         </div>
       </article>`;
   }
@@ -396,7 +441,7 @@
   });
 
   /* =========================================================
-     2) البحث الشامل
+     2) البحث الشامل (في كل أقسام كل المواد)
      ========================================================= */
   let searchIndex = null;
 
@@ -412,28 +457,26 @@
         (l.sections || []).forEach((sec, si) => {
           const text = stripHTML(sec.html);
           items.push({
-            type: "ملخص",
-            cid: c.id,
-            cname,
-            badge: `م${l.id}`,
-            title: sec.title,
-            body: text,
-            norm: normAr(sec.title + " " + text),
-            href: `#c/${c.id}/summary/${l.id}`,
-            secIdx: si
+            type: "ملخص", cid: c.id, cname, badge: `م${l.id}`,
+            title: sec.title, body: text, norm: normAr(sec.title + " " + text),
+            href: `#c/${c.id}/summary/${l.id}`, secIdx: si
           });
+        });
+      });
+
+      (c.comparisons || []).forEach((cmp) => {
+        const text = stripHTML(cmp.intro + " " + cmp.html);
+        items.push({
+          type: "مقارنة وربط", cid: c.id, cname, badge: cmp.badge || "مقارنة",
+          title: cmp.title, body: text, norm: normAr(cmp.title + " " + text),
+          href: `#c/${c.id}/comparisons`
         });
       });
 
       (c.cards || []).forEach((card) => {
         items.push({
-          type: "كارت",
-          cid: c.id,
-          cname,
-          badge: `م${card.l}`,
-          title: card.f,
-          body: card.b,
-          norm: normAr(card.f + " " + card.b),
+          type: "كارت", cid: c.id, cname, badge: `م${card.l}`,
+          title: card.f, body: card.b, norm: normAr(card.f + " " + card.b),
           href: `#c/${c.id}/cards`
         });
       });
@@ -442,13 +485,8 @@
         (g.rows || []).forEach(([num, desc]) => {
           const cleanDesc = stripHTML(desc);
           items.push({
-            type: "رقم ذهبي",
-            cid: c.id,
-            cname,
-            badge: g.title,
-            title: `${num} — ${cleanDesc}`,
-            body: cleanDesc,
-            norm: normAr(num + " " + cleanDesc),
+            type: "رقم ذهبي", cid: c.id, cname, badge: g.title,
+            title: `${num} — ${cleanDesc}`, body: cleanDesc, norm: normAr(num + " " + cleanDesc),
             href: `#c/${c.id}/numbers`
           });
         });
@@ -457,16 +495,54 @@
       (c.questions || []).forEach((q) => {
         const ans = q.o[q.a] || "";
         items.push({
-          type: "سؤال",
-          cid: c.id,
-          cname,
-          badge: `م${q.l}`,
-          title: q.q,
-          body: `الإجابة: ${ans} — ${q.e}`,
-          norm: normAr(q.q + " " + ans + " " + q.e),
+          type: "سؤال", cid: c.id, cname, badge: `م${q.l}`,
+          title: q.q, body: `الإجابة: ${ans} — ${q.e}`, norm: normAr(q.q + " " + ans + " " + q.e),
           href: `#c/${c.id}/quiz/${q.l}`
         });
       });
+
+      (c.pastExams || []).forEach((ex) => {
+        const ans = ex.modelAnswer || (ex.o ? ex.o[ex.a] : "") || "";
+        const yrs = (ex.years || []).join("، ");
+        items.push({
+          type: "امتحان سابق", cid: c.id, cname, badge: yrs || "فاينل",
+          title: ex.q, body: stripHTML(ans), norm: normAr(ex.q + " " + ans + " " + yrs),
+          href: `#c/${c.id}/exams`
+        });
+      });
+
+      ((c.practical && c.practical.experiments) || []).forEach((exp) => {
+        const text = stripHTML([exp.aim, exp.principle, ...(exp.steps || [])].join(" "));
+        items.push({
+          type: "تجربة عملي", cid: c.id, cname, badge: "عملي",
+          title: exp.title, body: text, norm: normAr(exp.title + " " + text),
+          href: `#c/${c.id}/practical/experiments`
+        });
+      });
+
+      ((c.practical && c.practical.equipment) || []).forEach((eq) => {
+        const text = stripHTML([eq.en, eq.use, eq.howTo].join(" "));
+        items.push({
+          type: "جهاز معملي", cid: c.id, cname, badge: "الأجهزة",
+          title: `${eq.name}${eq.en ? " (" + eq.en + ")" : ""}`, body: text, norm: normAr(eq.name + " " + text),
+          href: `#c/${c.id}/practical/equipment`
+        });
+      });
+
+      if (c.oral) {
+        [["lectures", "شفوي محاضرات"], ["sections", "شفوي سكاشن"]].forEach(([k, lbl]) => {
+          const part = c.oral[k];
+          if (!part) return;
+          (part.qa || []).forEach((qa) => {
+            const text = stripHTML(qa.a);
+            items.push({
+              type: lbl, cid: c.id, cname, badge: qa.tag || lbl,
+              title: qa.q, body: text, norm: normAr(qa.q + " " + text + " " + (qa.keywords || []).join(" ")),
+              href: `#c/${c.id}/oral/${k}`
+            });
+          });
+        });
+      }
     }
     searchIndex = items;
     return items;
@@ -551,7 +627,7 @@
   }
 
   /* =========================================================
-     4) خطة المذاكرة داخل المادة
+     4) الركن 1: المنهج (خطة • ملخص • مقارنات • كبسولة)
      ========================================================= */
   function lecLabel(id) { return `م${id}`; }
 
@@ -642,9 +718,6 @@
     renderPlan();
   });
 
-  /* =========================================================
-     5) الملخصات + نطق المصطلحات + الطباعة
-     ========================================================= */
   function attachSummarySpeakers(root) {
     const nodes = root.querySelectorAll(".hz h4, .rg b, .th b, .feat-list b");
     nodes.forEach((el) => {
@@ -659,6 +732,15 @@
       btn.addEventListener("click", (e) => { e.stopPropagation(); speak(en); });
       el.appendChild(btn);
     });
+  }
+
+  function printAllDetailsIn(selector) {
+    const all = $$(selector + " details");
+    const prev = all.map((d) => d.open);
+    all.forEach((d) => (d.open = true));
+    const restore = () => { all.forEach((d, i) => (d.open = prev[i])); window.removeEventListener("afterprint", restore); };
+    window.addEventListener("afterprint", restore);
+    window.print();
   }
 
   function renderSummary() {
@@ -697,7 +779,7 @@
       </div>
       <div class="lec-nav">
         ${idx > 0 ? `<a class="btn ghost" href="#c/${C.id}/summary/${C.lectures[idx - 1].id}">→ ${C.lectures[idx - 1].title}</a>` : "<span></span>"}
-        ${idx + 1 < C.lectures.length ? `<a class="btn ghost" href="#c/${C.id}/summary/${C.lectures[idx + 1].id}">${C.lectures[idx + 1].title} ←</a>` : `<a class="btn primary" href="#c/${C.id}/cards">🃏 روح للكروت ←</a>`}
+        ${idx + 1 < C.lectures.length ? `<a class="btn ghost" href="#c/${C.id}/summary/${C.lectures[idx + 1].id}">${C.lectures[idx + 1].title} ←</a>` : `<a class="btn primary" href="#c/${C.id}/comparisons">🔗 المقارنات والربط ←</a>`}
       </div>`;
 
     attachSummarySpeakers($("#lecture"));
@@ -708,15 +790,7 @@
       all.forEach((d) => (d.open = open));
       e.target.textContent = open ? "⇕ اقفل الكل" : "⇕ افتح الكل";
     });
-
-    $("#printLec").addEventListener("click", () => {
-      const all = $$("#lecture details");
-      const prev = all.map((d) => d.open);
-      all.forEach((d) => (d.open = true));
-      const restore = () => { all.forEach((d, i) => (d.open = prev[i])); window.removeEventListener("afterprint", restore); };
-      window.addEventListener("afterprint", restore);
-      window.print();
-    });
+    $("#printLec").addEventListener("click", () => printAllDetailsIn("#lecture"));
   }
 
   $("#lecTabs").addEventListener("click", (e) => {
@@ -725,8 +799,54 @@
     location.hash = `#c/${activeCourse.id}/summary/${b.dataset.lec}`;
   });
 
+  function renderComparisons() {
+    const C = activeCourse;
+    const list = C.comparisons || [];
+    const wrap = $("#comparisonsWrap");
+    if (!list.length) {
+      wrap.innerHTML = `<div class="empty"><div class="big">🔗</div><h3>المقارنات قريباً</h3><p>جاري تجهيز جداول المقارنة والربط للمادة دي.</p></div>`;
+      return;
+    }
+    wrap.innerHTML = list.map((cmp, i) => `
+      <details class="sec" open>
+        <summary>
+          <span class="sec-n">${i + 1}</span>
+          <span class="sec-t">${cmp.title}</span>
+          ${cmp.badge ? `<span class="tag">${escapeHTML(cmp.badge)}</span>` : ""}
+          <span class="chev">⌄</span>
+        </summary>
+        <div class="sec-body">
+          ${cmp.intro ? `<p class="muted">${cmp.intro}</p>` : ""}
+          ${cmp.html}
+        </div>
+      </details>`).join("");
+  }
+  $("#printComparisons").addEventListener("click", () => printAllDetailsIn("#comparisonsWrap"));
+
+  function renderCapsule() {
+    const C = activeCourse;
+    if (!C) return;
+    $("#capsuleNote").innerHTML = C.capsuleNote || "أهم الأرقام والشروط والحدود في المادة.";
+    const toolsWrap = $("#courseTools");
+    if (activeMeta && activeMeta.tools && activeMeta.tools.length) {
+      toolsWrap.hidden = false;
+      SWLab.mount(toolsWrap, activeMeta.tools);
+    } else {
+      toolsWrap.hidden = true;
+      toolsWrap.innerHTML = "";
+    }
+    $("#golden").innerHTML = (C.golden || []).map((g) => `
+      <div class="gcard">
+        <h3>${g.title}</h3>
+        <div class="grows">
+          ${g.rows.map(([n, t]) => `<div class="grow"><span class="gnum">${n}</span><span class="gtxt">${t}</span></div>`).join("")}
+        </div>
+      </div>`).join("");
+  }
+  $("#printCapsule").addEventListener("click", () => window.print());
+
   /* =========================================================
-     6) الكروت (Flashcards + Audio + Swipe)
+     5) الركن 2: الكروت (Flashcards + Audio + Swipe)
      ========================================================= */
   const cards = { filter: "all", deck: [], i: 0, flipped: false };
 
@@ -879,20 +999,39 @@
   });
 
   /* =========================================================
-     7) الاختبار + وضع اللجنة (Timer) + مشاركة النتيجة
+     6) الركن 3: الاختبارات + النظام الذكي لامتحانات السنين السابقة
      ========================================================= */
   const quiz = { scope: "exam", count: 15, list: [], i: 0, score: 0, wrongNow: [], answered: false, timerId: null, secsLeft: 0 };
   const COUNTS = [10, 15, 25, 0];
 
   function allScopes(C) {
-    return [
-      ...(C.quizScopes || [{ id: "all", label: "📚 كل الأسئلة", sub: "شامل", filter: () => true }]),
-      { id: "wrong", label: "📌 أخطائي", sub: "الأسئلة اللي غلطت فيها" }
+    const scopes = [
+      ...(C.quizScopes || [{ id: "all", label: "📚 كل الأسئلة", sub: "شامل", filter: () => true }])
     ];
+    const pastMcq = (C.pastExams || []).filter((ex) => Array.isArray(ex.o) && ex.o.length >= 2 && typeof ex.a === "number");
+    if (pastMcq.length) {
+      scopes.push({ id: "past", label: "🔥 أسئلة السنين السابقة", sub: "أسئلة امتحانات سابقة" });
+    }
+    scopes.push({ id: "wrong", label: "📌 أخطائي", sub: "الأسئلة اللي غلطت فيها" });
+    return scopes;
   }
 
   function scopePool(C, scopeId) {
     const st = getProgress(C.id, C.defaultLecture);
+    if (scopeId === "past") {
+      return (C.pastExams || [])
+        .filter((ex) => Array.isArray(ex.o) && ex.o.length >= 2 && typeof ex.a === "number")
+        .map((ex, idx) => ({
+          l: ex.lecture || "سابق",
+          q: ex.q,
+          o: ex.o,
+          a: ex.a,
+          e: ex.modelAnswer || "سؤال ورد في: " + (ex.years || []).join("، "),
+          years: ex.years || [],
+          isPast: true,
+          idx: "past-" + idx
+        }));
+    }
     const all = C.questions.map((q, idx) => ({ ...q, idx }));
     if (scopeId === "wrong") return all.filter((q) => st.wrong.has(q.idx));
     const found = (C.quizScopes || []).find((s) => s.id === scopeId);
@@ -950,13 +1089,20 @@
     renderSetup();
   });
 
-  function startQuiz() {
+  function freqInfo(years) {
+    const n = (years || []).length || 1;
+    if (n >= 3) return { tier: "high", n, label: `🔥 مهم جداً • تكرر ${n} مرات` };
+    if (n === 2) return { tier: "mid", n, label: "⭐ متكرر • مرتين" };
+    return { tier: "once", n, label: "📄 ورد مرة" };
+  }
+
+  function startQuiz(customPool) {
     const C = activeCourse;
-    let pool = shuffle(scopePool(C, quiz.scope));
+    let pool = shuffle(customPool || scopePool(C, quiz.scope));
     if (!pool.length) { toast("مفيش أسئلة هنا 👌"); return; }
-    if (quiz.count) pool = pool.slice(0, quiz.count);
+    if (!customPool && quiz.count) pool = pool.slice(0, quiz.count);
     quiz.list = pool.map((q) => {
-      const isTF = q.o === C.tf;
+      const isTF = q.o === C.tf || (q.o.length === 2 && q.o[0].includes("صح"));
       const order = isTF ? [0, 1] : shuffle(q.o.map((_, i) => i));
       return { ...q, isTF, order };
     });
@@ -987,7 +1133,19 @@
     $("#qCounter").textContent = `سؤال ${quiz.i + 1} من ${quiz.list.length}`;
     $("#qScore").textContent = `✓ ${quiz.score}`;
     $("#qBar").style.width = (quiz.i / quiz.list.length) * 100 + "%";
-    $("#qTag").textContent = `${lecLabel(q.l)}${q.isTF ? " • صح ولا غلط" : ""}`;
+    const lbl = typeof q.l === "number" ? lecLabel(q.l) : q.l;
+    $("#qTag").textContent = `${lbl}${q.isTF ? " • صح ولا غلط" : ""}`;
+
+    const fq = $("#qFreq");
+    if (q.years && q.years.length) {
+      const info = freqInfo(q.years);
+      fq.hidden = false;
+      fq.className = "freq-badge " + info.tier;
+      fq.textContent = info.label;
+    } else {
+      fq.hidden = true;
+    }
+
     $("#qText").textContent = q.q;
     const letters = ["أ", "ب", "ج", "د"];
     $("#qOptions").className = "options" + (q.isTF ? " tf" : "");
@@ -1012,10 +1170,10 @@
     });
     if (ok) {
       quiz.score++;
-      if (quiz.scope === "wrong") st.wrong.delete(q.idx);
+      if (!q.isPast && quiz.scope === "wrong") st.wrong.delete(q.idx);
     } else {
       quiz.wrongNow.push({ q, chosen: oi });
-      st.wrong.add(q.idx);
+      if (!q.isPast) st.wrong.add(q.idx);
       $(".q-card").classList.add("shake");
       setTimeout(() => $(".q-card").classList.remove("shake"), 400);
     }
@@ -1083,7 +1241,7 @@
       <h3 class="wl-title">📌 الأسئلة اللي غلطت فيها (${quiz.wrongNow.length})</h3>
       ${quiz.wrongNow.map(({ q, chosen }) => `
         <div class="wl">
-          <span class="tag">${lecLabel(q.l)}</span>
+          <span class="tag">${typeof q.l === "number" ? lecLabel(q.l) : escapeHTML(q.l)}</span>
           <p class="wl-q">${escapeHTML(q.q)}</p>
           <p class="wl-a bad">✗ إجابتك: ${escapeHTML(q.o[chosen])}</p>
           <p class="wl-a good">✓ الصح: ${escapeHTML(q.o[q.a])}</p>
@@ -1091,7 +1249,7 @@
         </div>`).join("")}` : "";
   }
 
-  $("#startQuiz").addEventListener("click", startQuiz);
+  $("#startQuiz").addEventListener("click", () => startQuiz());
   $("#quitQuiz").addEventListener("click", () => {
     if (quiz.i > 0 && !confirm("هتخرج من الاختبار؟")) return;
     stopQuizTimer();
@@ -1114,31 +1272,269 @@
     }
   });
 
-  /* =========================================================
-     8) الكبسولة (الأرقام الذهبية + أدوات المادة + طباعة PDF)
-     ========================================================= */
-  function renderCapsule() {
+  /* ---------- محرك امتحانات السنين السابقة + التكرار الذكي ---------- */
+  const examState = { tier: "all", year: "all", showAll: false };
+
+  function renderExams() {
     const C = activeCourse;
-    if (!C) return;
-    $("#capsuleNote").innerHTML = C.capsuleNote || "أهم الأرقام والشروط والحدود في المادة.";
-    const toolsWrap = $("#courseTools");
-    if (activeMeta && activeMeta.tools && activeMeta.tools.length) {
-      toolsWrap.hidden = false;
-      SWLab.mount(toolsWrap, activeMeta.tools);
-    } else {
-      toolsWrap.hidden = true;
-      toolsWrap.innerHTML = "";
+    const raw = (C.pastExams || []).map((ex) => ({ ...ex, info: freqInfo(ex.years) }));
+    const statsEl = $("#examStats");
+    const tierEl = $("#examTierFilters");
+    const yearEl = $("#examYearFilters");
+    const listEl = $("#examList");
+
+    if (!raw.length) {
+      $("#toggleExamAnswers").hidden = true;
+      $("#quizFromExams").hidden = true;
+      statsEl.innerHTML = "";
+      tierEl.innerHTML = "";
+      yearEl.innerHTML = "";
+      listEl.innerHTML = `
+        <div class="empty">
+          <div class="big">📂</div>
+          <h3>بانتظار رفع امتحانات السنين السابقة للمادة دي</h3>
+          <p class="muted">أول ما نضيف امتحانات الفاينال والميدتيرم السابقة لـ <b>${escapeHTML(activeMeta.title)}</b>، النظام الذكي هيحسبلك عدد مرات تكرار كل سؤال ويرتبهم من الأكثر أهمية وتكراراً — من غير ما نسيب ولا سؤال واحد.</p>
+          <div class="result-actions"><a class="btn primary sm" href="#c/${C.id}/quiz">✍️ جرّب بنك الأسئلة التفاعلي دلوقتي</a></div>
+        </div>`;
+      return;
     }
-    $("#golden").innerHTML = (C.golden || []).map((g) => `
-      <div class="gcard">
-        <h3>${g.title}</h3>
-        <div class="grows">
-          ${g.rows.map(([n, t]) => `<div class="grow"><span class="gnum">${n}</span><span class="gtxt">${t}</span></div>`).join("")}
-        </div>
-      </div>`).join("");
+
+    const highCount = raw.filter((x) => x.info.tier === "high").length;
+    const midCount = raw.filter((x) => x.info.tier === "mid").length;
+    const allYears = [...new Set(raw.flatMap((x) => x.years || []))].sort().reverse();
+    const hasMcq = raw.some((x) => Array.isArray(x.o) && x.o.length >= 2 && typeof x.a === "number");
+
+    $("#toggleExamAnswers").hidden = false;
+    $("#toggleExamAnswers").textContent = examState.showAll ? "🙈 إخفاء كل الإجابات" : "👁️ إظهار كل الإجابات";
+    $("#quizFromExams").hidden = !hasMcq;
+
+    statsEl.innerHTML = `
+      <div class="stat"><span class="sv">${raw.length}</span><span class="sl">إجمالي الأسئلة</span></div>
+      <div class="stat"><span class="sv">${highCount}</span><span class="sl">🔥 متكرر 3+ مرات</span></div>
+      <div class="stat"><span class="sv">${midCount}</span><span class="sl">⭐ متكرر مرتين</span></div>
+      <div class="stat"><span class="sv">${allYears.length}</span><span class="sl">امتحان سابق</span></div>`;
+
+    const tiers = [
+      { id: "all", label: `الكل (${raw.length})` },
+      { id: "high", label: `🔥 الأكثر تكراراً (${highCount})` },
+      { id: "repeat", label: `⭐ متكرر 2+ (${highCount + midCount})` },
+      { id: "essay", label: `📝 مقالي / علل (${raw.filter((x) => x.type === "essay").length})` }
+    ];
+    tierEl.innerHTML = tiers
+      .map((t) => `<button class="fchip ${examState.tier === t.id ? "active" : ""}" data-etier="${t.id}">${t.label}</button>`)
+      .join("");
+
+    yearEl.innerHTML = allYears.length
+      ? [`<button class="fchip ${examState.year === "all" ? "active" : ""}" data-eyear="all">📅 كل السنين</button>`,
+         ...allYears.map((y) => `<button class="fchip ${examState.year === y ? "active" : ""}" data-eyear="${escapeHTML(y)}">${escapeHTML(y)}</button>`)].join("")
+      : "";
+
+    const filtered = raw
+      .filter((x) => {
+        if (examState.tier === "high" && x.info.tier !== "high") return false;
+        if (examState.tier === "repeat" && x.info.n < 2) return false;
+        if (examState.tier === "essay" && x.type !== "essay") return false;
+        if (examState.year !== "all" && !(x.years || []).includes(examState.year)) return false;
+        return true;
+      })
+      .sort((a, b) => b.info.n - a.info.n);
+
+    listEl.innerHTML = filtered.length
+      ? filtered.map((ex, idx) => {
+          const ansText = ex.o && typeof ex.a === "number" ? `<b>الإجابة الصحيحة:</b> ${escapeHTML(ex.o[ex.a])}${ex.modelAnswer ? "<br>" + ex.modelAnswer : ""}` : (ex.modelAnswer || "");
+          return `
+          <details class="exam-card tier-${ex.info.tier}" ${examState.showAll ? "open" : ""}>
+            <summary>
+              <div class="ex-head">
+                <span class="freq-badge ${ex.info.tier}">${ex.info.label}</span>
+                <div class="ex-years">${(ex.years || []).map((y) => `<span class="tag">${escapeHTML(y)}</span>`).join("")}</div>
+              </div>
+              <div class="ex-q"><b>${idx + 1}.</b> ${escapeHTML(ex.q)}</div>
+              <span class="ex-hint">اضغط لعرض الإجابة النموذجية ⌄</span>
+            </summary>
+            <div class="ex-body">
+              ${ex.o ? `<ul class="ex-opts">${ex.o.map((opt, oi) => `<li class="${oi === ex.a ? "right" : ""}">${oi === ex.a ? "✓ " : ""}${escapeHTML(opt)}</li>`).join("")}</ul>` : ""}
+              ${ansText ? `<div class="ex-ans">${ansText}</div>` : ""}
+              ${(ex.keywords || []).length ? `<div class="kw-row"><span>🔑 كلمات مفتاحية:</span>${ex.keywords.map((k) => `<span class="kw">${escapeHTML(k)}</span>`).join("")}</div>` : ""}
+            </div>
+          </details>`;
+        }).join("")
+      : `<div class="empty"><h3>مفيش أسئلة بالفلتر ده</h3><p class="muted">جرّب تختار «الكل».</p></div>`;
   }
 
-  $("#printCapsule").addEventListener("click", () => window.print());
+  $("#examTierFilters").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-etier]"); if (!b) return;
+    examState.tier = b.dataset.etier; renderExams();
+  });
+  $("#examYearFilters").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-eyear]"); if (!b) return;
+    examState.year = b.dataset.eyear; renderExams();
+  });
+  $("#toggleExamAnswers").addEventListener("click", () => {
+    examState.showAll = !examState.showAll;
+    renderExams();
+  });
+  $("#quizFromExams").addEventListener("click", () => {
+    if (!activeCourse) return;
+    quiz.scope = "past";
+    location.hash = `#c/${activeCourse.id}/quiz/past`;
+  });
+
+  /* =========================================================
+     7) الركن 4: العملي والسكاشن (التجارب + صور الأجهزة + الحاسبات)
+     ========================================================= */
+  const pracState = { tab: "experiments" };
+
+  function renderPractical() {
+    const C = activeCourse;
+    const P = C.practical || { experiments: [], equipment: [] };
+    if (P.intro) $("#practicalIntro").textContent = P.intro;
+
+    $$("#practicalTabs button").forEach((b) => b.classList.toggle("active", b.dataset.ptab === pracState.tab));
+    $("#prac-experiments").hidden = pracState.tab !== "experiments";
+    $("#prac-equipment").hidden = pracState.tab !== "equipment";
+    $("#prac-calculators").hidden = pracState.tab !== "calculators";
+
+    // 1) التجارب بالخطوات
+    const exps = P.experiments || [];
+    $("#prac-experiments").innerHTML = exps.length
+      ? `<div class="sections">${exps.map((exp, i) => `
+          <details class="sec" ${i === 0 ? "open" : ""}>
+            <summary><span class="sec-n">${i + 1}</span><span class="sec-t">🧪 ${escapeHTML(exp.title)}</span><span class="chev">⌄</span></summary>
+            <div class="sec-body">
+              ${exp.aim ? `<div class="def"><b>🎯 الهدف من التجربة:</b> ${exp.aim}</div>` : ""}
+              ${exp.principle ? `<p><b>💡 الأساس العلمي:</b> ${exp.principle}</p>` : ""}
+              ${(exp.tools || []).length ? `<h4 class="sub">🧰 الأدوات والمحاليل</h4><div class="kw-row">${exp.tools.map((t) => `<span class="tag">${escapeHTML(t)}</span>`).join("")}</div>` : ""}
+              ${(exp.steps || []).length ? `<h4 class="sub">📋 خطوات التنفيذ بالترتيب</h4><ol class="lab-steps">${exp.steps.map((s) => `<li><label><input type="checkbox"><span>${s}</span></label></li>`).join("")}</ol>` : ""}
+              ${exp.calc ? `<div class="def"><b>🧮 الحسابات:</b><br>${exp.calc}</div>` : ""}
+              ${(exp.tips || []).length ? `<div class="tip"><b>⚠️ ملاحظات وأخطاء شائعة في المعمل:</b><ul>${exp.tips.map((t) => `<li>${t}</li>`).join("")}</ul></div>` : ""}
+            </div>
+          </details>`).join("")}</div>`
+      : `<div class="empty">
+          <div class="big">🧪</div>
+          <h3>تجارب السكاشن قيد الإضافة</h3>
+          <p class="muted">أول ما تترفع ملفات العملي لـ <b>${escapeHTML(activeMeta.title)}</b> هتلاقي هنا كل تجربة بالخطوات المرقّمة والحسابات وأهم الملاحظات العملية.</p>
+          <div class="result-actions">
+            <button type="button" class="btn primary sm" data-jump-prac="calculators">⚙️ جرّب حاسبات المادة دلوقتي</button>
+            <a class="btn ghost sm" href="#lab">🧪 المختبر التفاعلي للقسم</a>
+          </div>
+        </div>`;
+
+    // 2) دليل الأجهزة والأدوات المعملية بالصور
+    const eqs = P.equipment || [];
+    $("#prac-equipment").innerHTML = eqs.length
+      ? `<div class="equip-grid">${eqs.map((eq) => `
+          <article class="equip-card">
+            <div class="equip-media">
+              ${eq.img ? `<img src="${escapeHTML(eq.img)}" alt="${escapeHTML(eq.name)}" loading="lazy">` : `<div class="equip-ph">🔬</div>`}
+            </div>
+            <div class="equip-body">
+              <div class="equip-head">
+                <div>
+                  <h3>${escapeHTML(eq.name)}</h3>
+                  ${eq.en ? `<small dir="ltr">${escapeHTML(eq.en)}</small>` : ""}
+                </div>
+                ${eq.en ? `<button type="button" class="speak-btn sm" data-speak="${escapeHTML(eq.en)}">🔊</button>` : ""}
+              </div>
+              ${eq.use ? `<p><b>🎯 الاستخدام:</b> ${eq.use}</p>` : ""}
+              ${eq.howTo ? `<p><b>🛠️ طريقة الاستخدام:</b> ${eq.howTo}</p>` : ""}
+              ${eq.tip ? `<div class="tip">💡 ${eq.tip}</div>` : ""}
+            </div>
+          </article>`).join("")}</div>`
+      : `<div class="empty">
+          <div class="big">🧰</div>
+          <h3>دليل الأجهزة والأدوات المعملية قيد التجهيز</h3>
+          <p class="muted">هيتضاف هنا صور الأجهزة والأدوات المعملية بأسمائها بالعربي والإنجليزي (مع النطق الصوتي) وطريقة استخدامها خطوة بخطوة.</p>
+          <div class="result-actions"><a class="btn primary sm" href="#lab">🧪 افتح المختبر التفاعلي للقسم</a></div>
+        </div>`;
+
+    // 3) حاسبات المادة
+    if (pracState.tab === "calculators") {
+      if (activeMeta && activeMeta.tools && activeMeta.tools.length) {
+        SWLab.mount($("#pracTools"), activeMeta.tools);
+      } else {
+        $("#pracTools").innerHTML = `<div class="empty"><div class="big">🧪</div><h3>جرّب حاسبات القسم الكاملة</h3><p class="muted">مثلث القوام، الملوحة والصودية، وحاسبة التسميد في المختبر التفاعلي.</p><div class="result-actions"><a class="btn primary sm" href="#lab">افتح المختبر ←</a></div></div>`;
+      }
+    }
+  }
+
+  $("#practicalTabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ptab]"); if (!b) return;
+    pracState.tab = b.dataset.ptab;
+    renderPractical();
+  });
+  $("#prac-experiments").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-jump-prac]"); if (!b) return;
+    pracState.tab = b.dataset.jumpPrac;
+    renderPractical();
+  });
+  $("#prac-equipment").addEventListener("click", (e) => {
+    const sp = e.target.closest("[data-speak]");
+    if (sp) speak(sp.dataset.speak);
+  });
+
+  /* =========================================================
+     8) الركن 5: الشفوي (محاضرات + سكاشن بملخص مستقل لكل جزء)
+     ========================================================= */
+  const oralState = { tab: "lectures", hideAnswers: false };
+
+  function renderOral() {
+    const C = activeCourse;
+    const O = C.oral || {};
+    const part = O[oralState.tab];
+
+    $$("#oralTabs button").forEach((b) => b.classList.toggle("active", b.dataset.otab === oralState.tab));
+    $("#toggleOralHide").textContent = oralState.hideAnswers
+      ? "👁️ إظهار كل الإجابات"
+      : "🙈 وضع التدريب (إخفاء الإجابات)";
+
+    const sumEl = $("#oralSummary");
+    const listEl = $("#oralList");
+
+    if (!part || (!part.summary && !(part.qa || []).length)) {
+      sumEl.hidden = true;
+      listEl.innerHTML = `<div class="empty"><div class="big">🎙️</div><h3>محتوى الجزء ده قيد التجهيز</h3><p class="muted">هيتضاف قريباً ملخص مستقل وأسئلة الشفوي المتوقعة بالكلمات المفتاحية.</p></div>`;
+      return;
+    }
+
+    sumEl.hidden = !part.summary;
+    sumEl.innerHTML = part.summary || "";
+
+    const qas = part.qa || [];
+    listEl.innerHTML = qas.map((item, i) => {
+      const en = extractEnglish(item.q);
+      return `
+      <details class="oral-card" ${oralState.hideAnswers ? "" : "open"}>
+        <summary>
+          <div class="oral-top">
+            <span class="tag">${escapeHTML(item.tag || (oralState.tab === "lectures" ? "محاضرات" : "سكاشن"))}</span>
+            ${en ? `<button type="button" class="speak-btn sm" data-speak="${escapeHTML(en)}">🔊</button>` : ""}
+          </div>
+          <div class="oral-q"><span>🗣️ ${i + 1}.</span> ${escapeHTML(item.q)}</div>
+          <span class="ex-hint">اضغط لعرض / إخفاء الرد النموذجي ⌄</span>
+        </summary>
+        <div class="oral-body">
+          <div class="oral-ans"><b>💡 الرد النموذجي:</b> ${item.a}</div>
+          ${(item.keywords || []).length ? `<div class="kw-row"><span>🔑 كلمات الدكتور مستني يسمعها:</span>${item.keywords.map((k) => `<span class="kw">${escapeHTML(k)}</span>`).join("")}</div>` : ""}
+        </div>
+      </details>`;
+    }).join("");
+  }
+
+  $("#oralTabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-otab]"); if (!b) return;
+    oralState.tab = b.dataset.otab;
+    renderOral();
+  });
+  $("#toggleOralHide").addEventListener("click", () => {
+    oralState.hideAnswers = !oralState.hideAnswers;
+    renderOral();
+  });
+  $("#oralList").addEventListener("click", (e) => {
+    const sp = e.target.closest("[data-speak]");
+    if (sp) { e.preventDefault(); e.stopPropagation(); speak(sp.dataset.speak); }
+  });
+  $("#printOral").addEventListener("click", () => printAllDetailsIn("#oralList"));
 
   /* ---------- تشغيل Service Worker للأوفلاين ---------- */
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {

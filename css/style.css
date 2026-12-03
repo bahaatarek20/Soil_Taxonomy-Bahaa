@@ -1903,6 +1903,248 @@ polygon[data-tex].active {
 }
 
 /* =========================================================
+   7) شريط الأركان + الامتحانات السابقة + العملي + الشفوي
+   ========================================================= */
+.pillars-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+.pillars-strip > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.78rem 0.9rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.pillars-strip b { font-family: var(--font-head); font-size: 0.9rem; font-weight: 800; color: var(--text); }
+.pillars-strip small { font-size: 0.76rem; color: var(--muted); }
+
+/* أشرطة التنقل الفرعية */
+.subbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+  padding: 0.35rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.subbar a, .subbar button {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 0.48rem 0.85rem;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: var(--text-2);
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.subbar a:hover, .subbar button:hover { color: var(--text); }
+.subbar a.active, .subbar button.active {
+  background: var(--surface);
+  color: var(--clay);
+  box-shadow: var(--shadow-sm);
+}
+
+/* شارات التكرار والأهمية */
+.q-tags-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.freq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.freq-badge.high { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
+.freq-badge.mid { background: var(--ochre-soft); color: var(--ochre); border: 1px solid color-mix(in srgb, var(--ochre) 32%, transparent); }
+.freq-badge.once { background: var(--bg-soft); color: var(--text-2); border: 1px solid var(--border); }
+
+/* إحصائيات وكروت امتحانات السنين السابقة */
+.exam-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.exam-stats:empty { display: none; }
+
+.exam-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--border-strong);
+  border-radius: 15px;
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.exam-card.tier-high { border-right-color: var(--danger); }
+.exam-card.tier-mid { border-right-color: var(--ochre); }
+.exam-card summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.exam-card summary::-webkit-details-marker { display: none; }
+.exam-card summary:hover { background: var(--surface-2); }
+.ex-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; }
+.ex-years { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.ex-q { font-family: var(--font-head); font-weight: 800; font-size: 1rem; line-height: 1.55; }
+.ex-hint { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.ex-body {
+  padding: 0.85rem 1.15rem 1.1rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.ex-opts { list-style: none; padding: 0; margin: 0 0 0.7rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.ex-opts li {
+  padding: 0.45rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+.ex-opts li.right { background: var(--moss-soft); border-color: var(--moss); color: var(--moss); font-weight: 700; }
+.ex-ans { font-size: 0.92rem; line-height: 1.65; }
+
+.kw-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.kw {
+  background: var(--hl-bg);
+  color: var(--hl-text);
+  border: 1px solid var(--hl-border);
+  padding: 0.1rem 0.52rem;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+/* العملي — خطوات التجارب + معرض الأجهزة */
+.lab-steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: lstep;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.lab-steps li { counter-increment: lstep; margin: 0; }
+.lab-steps label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+}
+.lab-steps label::before {
+  content: counter(lstep);
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--water);
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 900;
+  font-size: 0.82rem;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.lab-steps input { margin-top: 0.25rem; accent-color: var(--moss); width: 17px; height: 17px; flex-shrink: 0; }
+.lab-steps input:checked + span { text-decoration: line-through; opacity: 0.65; }
+
+.equip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+.equip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.equip-media {
+  background: var(--bg-soft);
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.equip-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.equip-ph { font-size: 2.8rem; opacity: 0.65; }
+.equip-body { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem; }
+.equip-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.equip-head h3 { margin: 0; font-size: 1.05rem; font-weight: 900; }
+.equip-head small { color: var(--muted); font-weight: 700; font-size: 0.8rem; }
+
+/* الشفوي (محاضرات + سكاشن) */
+.oral-summary {
+  margin-bottom: 1rem;
+  border-right-color: var(--moss);
+  background: color-mix(in srgb, var(--moss-soft) 55%, var(--surface));
+}
+.oral-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.oral-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--clay);
+  border-radius: 15px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.oral-card summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.95rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.oral-card summary::-webkit-details-marker { display: none; }
+.oral-card summary:hover { background: var(--surface-2); }
+.oral-top { display: flex; justify-content: space-between; align-items: center; gap: 0.45rem; }
+.oral-q { font-family: var(--font-head); font-weight: 800; font-size: 1.02rem; line-height: 1.55; }
+.oral-q span { color: var(--clay); }
+.oral-body {
+  padding: 0.85rem 1.15rem 1.05rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.oral-ans { font-size: 0.93rem; line-height: 1.7; }
+
+.foot .dua { margin-top: 0.25rem; font-size: 0.82rem; color: var(--clay); font-weight: 700; }
+
+/* =========================================================
    التجاوب مع الموبايل والتابلت
    ========================================================= */
 @media (max-width: 780px) {
@@ -1947,7 +2189,8 @@ polygon[data-tex].active {
 
   .hero, .dept-hero, .tri-layout { grid-template-columns: 1fr; }
   .hero, .dept-hero { padding: 1.2rem; gap: 1.1rem; }
-  .two-col, .hz-grid, .feat-list, .regimes, .tools, .golden, .course-grid { grid-template-columns: 1fr; }
+  .pillars-strip, .exam-stats { grid-template-columns: repeat(2, 1fr); }
+  .two-col, .hz-grid, .feat-list, .regimes, .tools, .golden, .course-grid, .equip-grid { grid-template-columns: 1fr; }
   .thermo { grid-template-columns: repeat(2, 1fr); }
   .thermo .th5 { grid-column: 1 / -1; }
   .tbl { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -1967,20 +2210,20 @@ polygon[data-tex].active {
 }
 
 /* =========================================================
-   تنسيق الطباعة وحفظ PDF نظيف لكبسولة الامتحان والملخصات
+   تنسيق الطباعة وحفظ PDF نظيف لكبسولة الامتحان والملخصات والشفوي
    ========================================================= */
 @media print {
   body { background: #fff !important; color: #000 !important; }
-  .topbar, .tabs, .foot, .toast, .course-bar, .seg, .lec-actions, .lec-nav,
-  .tools, #printCapsule, .mini-spk, .chev { display: none !important; }
+  .topbar, .tabs, .foot, .toast, .course-bar, .subbar, .seg, .lec-actions, .lec-nav,
+  .tools, #printCapsule, #printComparisons, #printOral, .mini-spk, .speak-btn, .chev, .ex-hint { display: none !important; }
   main#app { max-width: 100%; padding: 0; }
-  .sec, .gcard, .lec-head, .hz, .box, .def, .tip {
+  .sec, .gcard, .lec-head, .hz, .box, .def, .tip, .exam-card, .oral-card, .oral-summary {
     box-shadow: none !important;
     break-inside: avoid;
     border-color: #bbb !important;
   }
   .golden { grid-template-columns: repeat(2, 1fr) !important; }
-  .n, .gnum, mark { background: #e8f5e2 !important; color: #111 !important; border: 1px solid #99c88c !important; }
+  .n, .gnum, .kw, mark { background: #e8f5e2 !important; color: #111 !important; border: 1px solid #99c88c !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
