@@ -1,13 +1,13 @@
 {
   "name": "قسم الأراضي والمياه — منصة المذاكرة",
   "short_name": "الأراضي والمياه",
-  "description": "منصة مذاكرة تفاعلية لمواد قسم الأراضي والمياه: ملخصات، كروت حفظ، اختبارات، ومختبر تفاعلي.",
+  "description": "منصة تعليمية تفاعلية لطلبة قسم الأراضي والمياه: ملخصات، مقارنات، فلاش كارد، امتحانات سابقة، العملي، والشفوي.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f6f1e7",
-  "theme_color": "#241811",
+  "background_color": "#f8fafc",
+  "theme_color": "#065f46",
   "icons": [
     {
       "src": "./assets/icon.svg",

@@ -44,22 +44,20 @@
   };
 
   (function migrateLegacy() {
-    if (store.get("_migrated_v1", false)) return;
     try {
-      const oldKeys = ["plan", "known", "wrong", "best", "lecture"];
-      let moved = false;
+      const oldKeys = ["plan", "known", "wrong", "best", "lecStats", "lecture"];
       for (const k of oldKeys) {
-        const raw = localStorage.getItem("tabaqat:" + k);
-        if (raw !== null && localStorage.getItem(PREFIX + "c:soil-taxonomy:" + k) === null) {
-          localStorage.setItem(PREFIX + "c:soil-taxonomy:" + k, raw);
-          moved = true;
-        }
+        const targetKey = PREFIX + "c:soil-survey:" + k;
+        if (localStorage.getItem(targetKey) !== null) continue;
+        const fromV2 = localStorage.getItem(PREFIX + "c:soil-taxonomy:" + k);
+        const fromV1 = localStorage.getItem("tabaqat:" + k);
+        if (fromV2 !== null) localStorage.setItem(targetKey, fromV2);
+        else if (fromV1 !== null) localStorage.setItem(targetKey, fromV1);
       }
       const oldTheme = localStorage.getItem("tabaqat:theme");
       if (oldTheme !== null && localStorage.getItem(PREFIX + "theme") === null) {
         localStorage.setItem(PREFIX + "theme", oldTheme);
       }
-      if (moved) store.set("_migrated_v1", true);
     } catch { /* ignore */ }
   })();
 
@@ -185,7 +183,7 @@
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
     $("#themeBtn").textContent = t === "dark" ? "☀️" : "🌙";
-    $('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#15100c" : "#241811");
+    $('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#090d16" : "#065f46");
     applyAccent(activeMeta);
   }
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -213,17 +211,46 @@
     return sub;
   }
 
+  const SUB_TITLES = {
+    home: "المقررات الدراسية",
+    lab: "المختبر التفاعلي",
+    progress: "مستواك ونقاط الضعف",
+    search: "البحث الشامل",
+    plan: "خطة المذاكرة",
+    summary: "ملخص المحاضرات",
+    comparisons: "المقارنات والربط",
+    numbers: "كبسولة الأرقام",
+    cards: "كروت الحفظ",
+    quiz: "الاختبار التفاعلي",
+    exams: "امتحانات السنين السابقة",
+    practical: "المعمل العملي والأجهزة",
+    oral: "الشفوي"
+  };
+
+  function updateSidebarStreak() {
+    const el = $("#sideStreakVal");
+    if (el) el.textContent = `${getStreak()} يوم`;
+  }
+
   function setNavMode(inCourse, subName) {
+    updateSidebarStreak();
     $("#deptTabs").hidden = inCourse;
     $("#courseTabs").hidden = !inCourse;
     $("#backHomeBtn").hidden = !inCourse;
+    $("#sideCourseWrap").hidden = !inCourse;
+
+    $$("#deptTabs a, #sideDeptNav a").forEach((a) =>
+      a.classList.toggle("active", !inCourse && a.dataset.dtab === subName)
+    );
+
     if (!inCourse) {
-      $$("#deptTabs a").forEach((a) => a.classList.toggle("active", a.dataset.dtab === subName));
       $("#studySubbar").hidden = true;
       $("#quizSubbar").hidden = true;
+      $("#topCrumb").innerHTML = `<a href="#home">${SW.DEPT.name}</a><span class="sep">/</span><b>${SUB_TITLES[subName] || ""}</b>`;
       return;
     }
-    const cid = activeMeta ? activeMeta.id : "soil-taxonomy";
+
+    const cid = activeMeta ? activeMeta.id : "soil-survey";
     const ptab = primaryTabFor(subName);
     const tabHref = { study: "plan", cards: "cards", quiz: "quiz", practical: "practical", oral: "oral" };
     $$("#courseTabs a").forEach((a) => {
@@ -231,6 +258,17 @@
       a.href = `#c/${cid}/${tabHref[ct] || ct}`;
       a.classList.toggle("active", ct === ptab);
     });
+
+    $("#sideCourseTitle").innerHTML = `<span>${activeMeta.icon || "📘"}</span><b>${escapeHTML(activeMeta.title)}</b>`;
+    $$("#sideCourseNav a").forEach((a) => {
+      a.href = `#c/${cid}/${a.dataset.sub}`;
+      a.classList.toggle("active", a.dataset.sub === subName);
+    });
+
+    $("#topCrumb").innerHTML =
+      `<a href="#home">${SW.DEPT.shortName}</a><span class="sep">/</span>` +
+      `<a href="#c/${cid}/plan">${escapeHTML(activeMeta.title)}</a><span class="sep">/</span>` +
+      `<b>${SUB_TITLES[subName] || ""}</b>`;
 
     const showStudy = STUDY_SUBS.includes(subName);
     const showQuiz = QUIZ_SUBS.includes(subName);
@@ -250,6 +288,14 @@
     }
   }
 
+  $("#cmdSearchBtn").addEventListener("click", () => { location.hash = "#search"; });
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      location.hash = "#search";
+    }
+  });
+
   function showTopView(id) {
     $$(".view").forEach((el) => el.classList.toggle("active", el.id === "view-" + id));
   }
@@ -262,7 +308,7 @@
 
     // توافق مع اللينكات القديمة (#plan, #summary/2, #cards, #quiz/2, #numbers)
     if (COURSE_VIEWS.includes(head)) {
-      location.replace("#c/soil-taxonomy/" + parts.join("/"));
+      location.replace("#c/soil-survey/" + parts.join("/"));
       return;
     }
 
@@ -320,7 +366,7 @@
     }
 
     if (head === "c" && parts[1]) {
-      const cid = parts[1];
+      const cid = SW.resolveId(parts[1]);
       const sub = COURSE_VIEWS.includes(parts[2]) ? parts[2] : "plan";
       const arg = parts[3] || "";
       const meta = SW.getMeta(cid);
@@ -429,39 +475,43 @@
         const bestScore = bestVals.length ? Math.max(...bestVals) : null;
         return `
         <article class="course-card ${c.ready ? "" : "soon"}" style="--ca:${c.accent}">
-          <div class="cc-top">
+          <div class="cc-banner">
             <div class="cc-icon">${c.icon || "📘"}</div>
             <div class="cc-meta">
-              <span class="tag">${escapeHTML(c.category || "مادة")}</span>
+              ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
               ${bestScore != null ? `<span class="cc-best">🏆 ${bestScore}%</span>` : ""}
             </div>
           </div>
-          <h3>${escapeHTML(c.title)} <small dir="ltr">${escapeHTML(c.en || "")}</small></h3>
-          <p>${escapeHTML(c.description || "")}</p>
-          <div class="cc-counts">
-            <span>📖 ${c.stats?.lectures || 0} محاضرات</span>
-            <span>🃏 ${c.stats?.cards || 0} كارت</span>
-            <span>✍️ ${c.stats?.questions || 0} سؤال</span>
-            <span>🎙️ شفوي ومقارنات</span>
-          </div>
-          <div class="cc-prog">
-            <div class="bar"><i style="width:${pctKnown}%"></i></div>
-            <small>حفظت ${p.known.size} من ${totalCardsC} كارت (${pctKnown}%)</small>
-          </div>
-          <div class="cc-actions">
-            <a class="btn primary" href="#c/${c.id}/plan">ادخل المادة ←</a>
-            <a class="btn ghost sm" href="#c/${c.id}/comparisons">🔗 مقارنات</a>
-            <a class="btn ghost sm" href="#c/${c.id}/oral">🎙️ شفوي</a>
+          <div class="cc-inner">
+            <h3>${escapeHTML(c.title)} <small dir="ltr">${escapeHTML(c.en || "")}</small></h3>
+            <p>${escapeHTML(c.description || "")}</p>
+            <div class="cc-counts">
+              <span>📖 ${c.stats?.lectures || 0} محاضرات</span>
+              <span>🃏 ${c.stats?.cards || 0} كارت</span>
+              <span>✍️ ${c.stats?.questions || 0} سؤال</span>
+              <span>🎙️ شفوي ومقارنات</span>
+            </div>
+            <div class="cc-prog">
+              <div class="bar"><i style="width:${pctKnown}%"></i></div>
+              <small>أتممت حفظ ${p.known.size} من ${totalCardsC} كارت (${pctKnown}%)</small>
+            </div>
+            <div class="cc-actions">
+              <a class="btn primary" href="#c/${c.id}/plan">افتح المقرر ←</a>
+              <a class="btn ghost sm" href="#c/${c.id}/comparisons">مقارنات</a>
+              <a class="btn ghost sm" href="#c/${c.id}/oral">شفوي</a>
+            </div>
           </div>
         </article>`;
       }).join("") +
       `<article class="course-card add-more">
-        <div class="cc-icon">➕</div>
-        <h3>باقي مواد قسم الأراضي والمياه قريباً</h3>
-        <p>كل مادة بتتضاف كاملة: ملخصات ومقارنات، فلاش كارد، امتحانات السنين السابقة بنظام التكرار، العملي وصور الأجهزة، وشفوي المحاضرات والسكاشن.</p>
-        <div class="cc-counts">
-          <span>🤍 مجاناً لوجه الله</span>
-          <span>📱 تشتغل بدون نت</span>
+        <div class="cc-inner">
+          <div class="cc-icon">＋</div>
+          <h3>باقي مقررات قسم الأراضي والمياه قريباً</h3>
+          <p>جاري استكمال باقي محاضرات وسكاشن حصر وتصنيف وتقييم الأراضي، وإضافة باقي مقررات القسم تباعاً (كيمياء، فيزياء، خصوبة، ري وصرف، استصلاح...).</p>
+          <div class="cc-counts">
+            <span>🤍 مجاناً لوجه الله</span>
+            <span>📱 تعمل بدون نت</span>
+          </div>
         </div>
       </article>`;
   }

@@ -1,10 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#241811"/>
-  <!-- قطاعات التربة -->
-  <rect x="18" y="22" width="92" height="14" rx="6" fill="#5b8b42"/>
-  <rect x="18" y="42" width="92" height="14" rx="6" fill="#e6d6bc"/>
-  <rect x="18" y="62" width="92" height="16" rx="6" fill="#c75731"/>
-  <rect x="18" y="84" width="92" height="22" rx="8" fill="#237491"/>
-  <!-- موجة مياه بسيطة -->
-  <path d="M24 95 Q42 87 64 95 T104 95" fill="none" stroke="#a8e1f5" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <!-- خطوط كنتورية خفيفة -->
+  <path d="M18 46 Q64 26 110 46" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2.5"/>
+  <path d="M14 66 Q64 48 114 66" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2.5"/>
+  <!-- ورقة نبات (الأراضي) -->
+  <path d="M64 24 C84 30 92 50 82 68 C74 82 64 84 64 84 C64 84 54 82 46 68 C36 50 44 30 64 24 Z" fill="url(#leaf)"/>
+  <path d="M64 34 V82" stroke="#065f46" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- موجتين مياه (المياه) -->
+  <path d="M26 94 Q45 84 64 94 T102 94" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+  <path d="M36 108 Q50 101 64 108 T92 108" fill="none" stroke="#7dd3fc" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
 </svg>

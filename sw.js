@@ -1,4 +1,4 @@
-const CACHE = "soil-water-v3";
+const CACHE = "soil-water-v4";
 const CORE = [
   "./",
   "./index.html",
@@ -6,7 +6,7 @@ const CORE = [
   "./assets/icon.svg",
   "./css/style.css",
   "./js/courses/registry.js",
-  "./js/courses/soil-taxonomy.js",
+  "./js/courses/soil-survey.js",
   "./js/lab.js",
   "./js/app.js"
 ];
@@ -30,7 +30,6 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first so new lectures load immediately when online, offline fallback when disconnected
   e.respondWith(
     fetch(e.request)
       .then((res) => {

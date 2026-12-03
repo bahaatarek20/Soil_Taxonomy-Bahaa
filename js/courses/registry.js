@@ -1,8 +1,8 @@
 /* =========================================================
-   قسم الأراضي والمياه — فهرس المواد ومحمل الملفات
-   لإضافة مادة جديدة:
-   1) أنشئ ملفها داخل js/courses/<id>.js واستدعِ SW.registerCourse(...)
-   2) أضف بياناتها المختصرة هنا داخل SW.REGISTRY
+   قسم الأراضي والمياه — فهرس المقررات ومحمل الملفات
+   لإضافة مقرر جديد:
+   1) أنشئ ملفه داخل js/courses/<id>.js واستدعِ SW.registerCourse(...)
+   2) أضف بياناته المختصرة هنا داخل SW.REGISTRY
    ========================================================= */
 (() => {
   "use strict";
@@ -13,45 +13,52 @@
   const DEPT = {
     name: "قسم الأراضي والمياه",
     shortName: "الأراضي والمياه",
-    subtitle: "منصة مذاكرة تفاعلية لطلبة القسم — ملخصات منظمة، كروت حفظ بالصوت، اختبارات، ومختبر تفاعلي."
+    subtitle: "مرجع تفاعلي شامل لطلبة القسم — ملخصات، مقارنات، فلاش كارد، امتحانات سابقة، العملي، والشفوي."
   };
 
-  /**
-   * فهرس مواد القسم
-   * جاهز لإضافة أي عدد من المواد بدون تعديل كود المنصة.
-   */
+  // تحويل أي روابط قديمة للاسم الجديد للمقرر
+  const ALIASES = {
+    "soil-taxonomy": "soil-survey"
+  };
+
   const REGISTRY = [
     {
-      id: "soil-taxonomy",
-      title: "تقسيم الأراضي",
-      en: "Soil Taxonomy",
-      icon: "🪨",
-      category: "أراضي",
-      accent: "#b84a27",
-      accentDark: "#e06d44",
-      badge: "متاح الآن",
-      description: "تطور علم تقسيم الأراضي، الآفاق التشخيصية السطحية وتحت السطحية، المظاهر التشخيصية، النطاقات الرطوبية والحرارية، ورتب الأراضي العالمية.",
-      file: "js/courses/soil-taxonomy.js",
+      id: "soil-survey",
+      title: "حصر وتصنيف وتقييم الأراضي",
+      en: "Soil Survey, Classification & Land Evaluation",
+      icon: "🗺️",
+      category: "الأراضي والتصنيف",
+      accent: "#059669",
+      accentDark: "#10b981",
+      status: "قيد الاستكمال • جزء تقسيم الأراضي (م١ – م٣)",
+      description: "المتاح حالياً: 3 محاضرات من جزء تقسيم الأراضي (الآفاق التشخيصية، النطاقات الرطوبية والحرارية، ورتب الأراضي) — وجاري استكمال باقي المحاضرات والسكاشن وامتحانات السنين السابقة.",
+      file: "js/courses/soil-survey.js",
       stats: { lectures: 3, cards: 95, questions: 112, golden: 61 },
       tools: ["argillic", "thermal"],
       ready: true
     }
   ];
 
+  function resolveId(id) {
+    return ALIASES[id] || id;
+  }
+
   function registerCourse(data) {
     if (!data || !data.id) return;
     courses[data.id] = data;
   }
 
-  function getMeta(id) {
+  function getMeta(rawId) {
+    const id = resolveId(rawId);
     return REGISTRY.find((c) => c.id === id) || null;
   }
 
-  function loadCourse(id) {
+  function loadCourse(rawId) {
+    const id = resolveId(rawId);
     if (courses[id]) return Promise.resolve(courses[id]);
     const meta = getMeta(id);
     if (!meta || !meta.ready || !meta.file) {
-      return Promise.reject(new Error("المادة غير متاحة حالياً: " + id));
+      return Promise.reject(new Error("المقرر غير متاح حالياً: " + id));
     }
     if (inflight[id]) return inflight[id];
 
@@ -62,11 +69,11 @@
       s.onload = () => {
         delete inflight[id];
         if (courses[id]) resolve(courses[id]);
-        else reject(new Error("تعذر تسجيل بيانات المادة: " + id));
+        else reject(new Error("تعذر تسجيل بيانات المقرر: " + id));
       };
       s.onerror = () => {
         delete inflight[id];
-        reject(new Error("فشل تحميل ملف المادة: " + meta.file));
+        reject(new Error("فشل تحميل ملف المقرر: " + meta.file));
       };
       document.head.appendChild(s);
     });
@@ -82,7 +89,9 @@
   window.SW = {
     DEPT,
     REGISTRY,
+    ALIASES,
     courses,
+    resolveId,
     registerCourse,
     getMeta,
     loadCourse,
