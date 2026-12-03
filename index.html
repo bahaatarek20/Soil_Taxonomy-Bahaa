@@ -24,7 +24,8 @@
     <nav class="tabs" id="deptTabs" aria-label="أقسام المنصة">
       <a href="#home" data-dtab="home"><span class="ic">🏛️</span><span>المواد</span></a>
       <a href="#lab" data-dtab="lab"><span class="ic">🧪</span><span>المختبر</span></a>
-      <a href="#search" data-dtab="search"><span class="ic">🔍</span><span>بحث شامل</span></a>
+      <a href="#progress" data-dtab="progress"><span class="ic">📊</span><span>مستواك</span></a>
+      <a href="#search" data-dtab="search"><span class="ic">🔍</span><span>بحث</span></a>
     </nav>
 
     <!-- تنقل داخل المادة (5 أركان واضحة) -->
@@ -98,7 +99,28 @@
     </section>
 
     <!-- =====================================================
-         3) البحث الشامل في كل مواد القسم
+         3) لوحة متابعة مستوى الطالب ونقاط الضعف
+         ===================================================== -->
+    <section id="view-progress" class="view" aria-label="متابعة مستواك">
+      <div class="section-head capsule-head">
+        <div>
+          <h2>📊 متابعة مستواك ونقاط الضعف</h2>
+          <p class="muted">متابعة شاملة لتقدمك في كل المواد، تحليل دقتك في كل محاضرة، وأهم الأجزاء اللي محتاجة مراجعة — محفوظة على جهازك بدون تسجيل دخول.</p>
+        </div>
+        <div class="lec-actions">
+          <button type="button" class="btn ghost sm" id="exportProgress">💾 نسخ احتياطي</button>
+          <button type="button" class="btn ghost sm" id="importProgress">📥 استعادة تقدمك</button>
+          <input type="file" id="importProgressFile" accept=".json" hidden>
+        </div>
+      </div>
+      <div class="exam-stats" id="progSummary"></div>
+      <div id="weaknessBox"></div>
+      <h3 class="sub">📚 تفاصيل التقدم في كل مادة</h3>
+      <div id="progCourses" class="prog-courses"></div>
+    </section>
+
+    <!-- =====================================================
+         4) البحث الشامل في كل مواد القسم
          ===================================================== -->
     <section id="view-search" class="view" aria-label="البحث الشامل">
       <div class="section-head">
@@ -154,6 +176,7 @@
         <div class="plan-foot">
           <button class="btn ghost sm" id="resetPlan">↺ ابدأ الخطة من الأول</button>
         </div>
+        <div id="courseRefs" class="refs-box" hidden></div>
       </div>
 
       <div id="cv-summary" class="cview">
@@ -165,10 +188,11 @@
         <div class="section-head capsule-head">
           <div>
             <h2>🔗 المقارنات والربط بين المعلومات</h2>
-            <p class="muted">جداول مقارنة مباشرة وخرائط ربط تجمعلك الفروق الجوهرية في المادة عشان متتلخبطش في الامتحان.</p>
+            <p class="muted">قارن بين أي مصطلحين جنباً إلى جنب، وراجع جداول المقارنة وخرائط الربط.</p>
           </div>
           <button type="button" class="btn ghost sm" id="printComparisons">🖨️ طباعة المقارنات</button>
         </div>
+        <div id="liveComparator" class="live-cmp" hidden></div>
         <div id="comparisonsWrap" class="sections"></div>
       </div>
 
@@ -215,8 +239,9 @@
         </div>
         <div class="card-actions">
           <button class="btn ghost" id="prevCard" aria-label="السابق">→</button>
-          <button class="btn again" id="againCard">↻ لسه</button>
-          <button class="btn ok" id="knowCard">✓ حافظها</button>
+          <button class="btn hard" id="hardCard" title="هيرجعلك بعد كارتين">🔴 صعبة</button>
+          <button class="btn again" id="againCard" title="هيرجعلك بعد 5 كروت">🟡 قربت</button>
+          <button class="btn ok" id="knowCard" title="متقنها تماماً">🟢 متقنها</button>
           <button class="btn ghost" id="nextCard" aria-label="التالي">←</button>
         </div>
         <div class="card-tools">

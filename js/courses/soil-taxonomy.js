@@ -892,6 +892,85 @@ const GOLDEN = [
     }
   };
 
+  /* ---------- المقارنة التفاعلية الجانبية (قارن بين أي اتنين بنفسك) ---------- */
+  const COMPARE_GROUPS = [
+    {
+      id: "epipedons",
+      label: "⬆️ الآفاق السطحية (8)",
+      fields: ["الاشتقاق", "السمك", "التشبع بالقواعد / الكيمياء", "البيئة والمميزات"],
+      presets: [
+        ["Mollic", "Umbric"],
+        ["Mollic", "Anthropic"],
+        ["Histic", "Folistic"],
+        ["Melanic", "Ochric"]
+      ],
+      items: [
+        { name: "Mollic", vals: ["Mollis (ناعم)", "أكبر من 25 سم", "BS ≥ 50% • O.C ≥ 0.6% • P₂O₅ < 250 ppm", "غامق، بناء متوسط لقوي، أراضي البراري والحشائش الخصبة"] },
+        { name: "Anthropic", vals: ["Anthropos (الإنسان)", "مثل الموليك (> 25 سم)", "P₂O₅ > 250 ppm • وقد يكون BS < 50%", "نشأ من استغلال الإنسان لقرون (عظام، مخلفات، أسمدة)"] },
+        { name: "Umbric", vals: ["Umbra (ظل)", "مثل الموليك (> 25 سم)", "BS < 50% (حامضي فقير بالقواعد)", "مثل الموليك في اللون والمادة العضوية لكن تعرض لغسيل في المناطق الرطبة"] },
+        { name: "Histic", vals: ["Histos (أنسجة)", "عضوي 20–60 سم (مختلط ≥ 25 سم)", "مختلط: 8–12% O.C بلا طين، أو 16–18% لو الطين ≥ 60%", "أفق عضوي سطحي مشبع بالماء ≥ 30 يوم في معظم الأعوام"] },
+        { name: "Folistic", vals: ["Folia (ورق الشجر)", "15–20 سم فأكثر", "أفق عضوي غني بالمادة العضوية", "مناطق باردة ورطبة، غير مشبع بالماء لأكثر من 30 يوم تراكمياً"] },
+        { name: "Plaggen", vals: ["ألماني (المروج Sod)", "50 سم أو أكثر", "نسبة عالية من الأسمدة العضوية", "من صنع الإنسان بالكامل في غرب أوروبا (ألمانيا، هولندا، بلجيكا) العصور الوسطى"] },
+        { name: "Melanic", vals: ["Melas (أسود)", "أكثر من 30 سم", "كربون عضوي هائل + تثبيت فوسفات + كثافة ظاهرية < 0.9 جم/سم³", "شديد السواد، يتطور فوق الرماد البركاني وخفيف الوزن"] },
+        { name: "Ochric", vals: ["Ochros (فاتح Pale)", "قليل السمك أو لا يحقق شروط الـ 7", "فقير في المادة العضوية (Value و Chroma عالية)", "فاتح وجاف، وهو الأفق السائد في الأراضي الصحراوية والجافة"] }
+      ]
+    },
+    {
+      id: "subsurface",
+      label: "⬇️ الآفاق تحت السطحية (11)",
+      fields: ["الاشتقاق", "المادة / العملية", "الأرقام والشروط", "ملاحظات تشخيصية"],
+      presets: [
+        ["Argillic", "Natric"],
+        ["Calcic", "Gypsic"],
+        ["Gypsic", "Salic"],
+        ["Cambic", "Argillic"]
+      ],
+      items: [
+        { name: "Argillic", vals: ["Argilla (طين)", "تراكم طين سليكاتي مهاجر من الأعلى", "A<15%: +3% • A 15–40%: B/A ≥ 1.2 • A>40%: +8%", "وجود أغشية طينية (Clay skins) تغلف الحبيبات"] },
+        { name: "Natric", vals: ["Natrium (صوديوم)", "تراكم طين + صوديوم متبادل عالي", "ESP ≥ 15% + شروط الأرجيليك", "بناؤه عمودي (Columnar) أو منشوري (Prismatic)"] },
+        { name: "Agric", vals: ["Ager (حقل)", "تراكم سلت وطين ودبال من طبقة الحرث", "يتكون مباشرة تحت طبقة الحرث", "ناتج عن العمليات الزراعية المستمرة"] },
+        { name: "Cambic", vals: ["Cambiare (تغير)", "تطور وتغير موضعي (Alteration) بلا تراكم معنوي للطين", "قاعدته على عمق ≥ 25 سم، قوامه أنعم من الرمل الناعم", "دلائل تغير لون (احمرار/تبقع) أو بناء أو إزالة جزئية للكربونات"] },
+        { name: "Albic", vals: ["Albus (أبيض)", "سلب وغسيل شديد (Eluvial) للطين وأكاسيد الحديد", "لون أبيض أو فاتح جداً (رمل وسلت عارية)", "يعلو عادةً أفق Argillic أو Spodic"] },
+        { name: "Calcic", vals: ["Calx (جير)", "تراكم كربونات Ca أو Mg الثانوية", "سمك ≥ 15 سم • كربونات ≥ 15% (+5% عن C) • السمك×النسبة ≤ 200", "غير متصلب؛ نسخته المتصلبة هي Petrocalcic"] },
+        { name: "Petrocalcic", vals: ["Petro (صخري)", "كالسيك ملتحم ومتصلب تماماً بالكربونات", "لا تتفكك كتله في الماء", "يمنع اختراق الجذور تماماً"] },
+        { name: "Gypsic", vals: ["جبس", "تراكم كبريتات الكالسيوم (الجبس) الثانوية", "سمك ≥ 15 سم • جبس +5% عن C • السمك×النسبة ≤ 150", "نسخته المتصلبة هي Petrogypsic"] },
+        { name: "Petrogypsic", vals: ["جبس صخري", "جيبسيك ملتحم ومتصلب", "المحتوى الجبسي غالباً > 60%", "لا تستطيع جذور النباتات اختراقه"] },
+        { name: "Salic", vals: ["Sal (ملح)", "تراكم أملاح أكثر ذوباناً في الماء البارد من الجبس", "سمك ≥ 15 سم • أملاح ≥ 2% • السمك×النسبة ≤ 60%", "يميز تحت رتبة Salids في الأريديسولز"] },
+        { name: "Kandic", vals: ["طين منخفض النشاط", "طين ناعم منخفض السعة التبادلية (كاولينيت)", "يتواجد أسفل Ochric و Mollic و Anthropic", "عكس الطين عالي النشاط في المونتموريللونيت"] }
+      ]
+    },
+    {
+      id: "orders",
+      label: "🌐 رتب الأراضي (12)",
+      fields: ["الاشتقاق / المقطع", "الأفق والسمة التشخيصية", "البيئة والأمثلة", "أهم تحت الرتب"],
+      presets: [
+        ["Entisols", "Inceptisols"],
+        ["Alfisols", "Ultisols"],
+        ["Entisols", "Aridisols"],
+        ["Vertisols", "Mollisols"]
+      ],
+      items: [
+        { name: "Entisols", vals: ["Recent (حديث) • -ent", "معدومة/محدودة التطور، يسودها Ochric فقط", "سهول فيضية حديثة، كثبان رملية، منحدرات شديدة", "Aquents, Arents, Psamments, Fluvents, Orthents"] },
+        { name: "Vertisols", vals: ["Invert (ينقلب) • -ert", "طين ≥ 30% لعمق 50 سم (مونتموريللونيت) + Self-mulching + Slickensides + Gilgai", "أراضي الدلتا والوادي الطينية الثقيلة في مصر", "Aquerts, Cryerts, Xererts, Torrerts, Usterts, Uderts"] },
+        { name: "Aridisols", vals: ["Arid (جاف) • -id", "نطاق Aridic + أفق تحت سطحي واحد على الأقل خلال أول متر", "صحراوية وجافة (أقدم وأكثر تطوراً من Entisols)", "Cryids, Salids, Durids, Gypsids, Argids, Calcids, Cambids"] },
+        { name: "Inceptisols", vals: ["Inception (البداية) • -ept", "بداية تطور (أفق Cambic) لكن لم تصل بعد لـ Argillic", "مرحلة مبكرة إلى متوسطة من التطور", "Aquepts, Plaggepts, Tropepts, Ochrepts, Umbrepts"] },
+        { name: "Mollisols", vals: ["Mollis (ناعم) • -oll", "أفق Mollic سطحي غامق خصب + BS > 50%", "أراضي الحشائش والسهول الخصبة", "Albolls, Aquolls, Rendolls, Xerolls, Borolls, Ustolls, Udolls"] },
+        { name: "Alfisols", vals: ["-alf", "أفق Argillic أو Natric + تشبع بالقواعد أعلى من 35%", "أراضي الغابات المعتدلة", "Aqualfs, Boralfs, Ustalfs, Xeralfs, Udalfs"] },
+        { name: "Ultisols", vals: ["-ult", "أفق Argillic + غسيل شديد فـ BS أقل من 35%", "المناطق الاستوائية وشبه الاستوائية القديمة", "Aquults, Humults, Udults, Ustults, Xerults"] },
+        { name: "Spodosols", vals: ["-od", "أفق Spodic (دبال + أكاسيد Fe و Al) أسفل Albic الأبيض", "الغابات الصنوبرية الباردة الرطبة", "Aquods, Cryods, Humods, Orthods"] },
+        { name: "Oxisols", vals: ["-ox", "أفق Oxic أو Plinthite + أكاسيد Fe و Al + سعة تبادلية منخفضة جداً", "المناطق الاستوائية شديدة القدم والتجوية", "Aquox, Torrox, Ustox, Perox, Udox"] },
+        { name: "Andisols", vals: ["-and", "خصائص Andic: خفيفة الوزن (كثافة منخفضة) + تثبيت قوي للفوسفات", "متكونة من الرماد البركاني وعالية الخصوبة", "Aquands, Cryands, Torrands, Xerands, Vitrands, Ustands, Udands"] },
+        { name: "Histosols", vals: ["-ist", "أفق Histic سميك (بقايا نباتية متحللة بدرجات مختلفة)", "الأراضي العضوية والمستنقعات (Peat & Mucks)", "Folists (غير مشبعة)، Fibrists (بسيط)، Hemists (متوسط)، Saprists (كامل)"] },
+        { name: "Gelisols", vals: ["-el", "طبقة جليد دائم (Permafrost) خلال مترين من السطح", "المناطق القطبية (روسيا، كندا، ألاسكا) — مشاكل هندسية عند الذوبان", "تتأثر بالتجمد والذوبان بالقرب من السطح"] }
+      ]
+    }
+  ];
+
+  const REFERENCES = [
+    { title: "محاضرات مقرر تقسيم الأراضي (م١ – م٣)", note: "المصدر الأساسي للمحتوى والحدود الرقمية في المنصة." },
+    { title: "USDA — Keys to Soil Taxonomy", note: "المرجع العالمي لنظام التقسيم الأمريكي ومفتاح التصنيف المتسلسل." }
+  ];
+
   /* ---------- امتحانات السنين السابقة (جاهزة لإضافة ملفات الامتحانات) ---------- */
   const PAST_EXAMS = [];
 
@@ -929,6 +1008,8 @@ const GOLDEN = [
     plan: PLAN,
     lectures: LECTURES,
     comparisons: COMPARISONS,
+    compareGroups: COMPARE_GROUPS,
+    references: REFERENCES,
     cards: CARDS,
     questions: QUESTIONS,
     pastExams: PAST_EXAMS,

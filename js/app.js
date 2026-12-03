@@ -71,6 +71,7 @@
       known: new Set(store.get(`c:${cid}:known`, [])),
       wrong: new Set(store.get(`c:${cid}:wrong`, [])),
       best: store.get(`c:${cid}:best`, {}),
+      lecStats: store.get(`c:${cid}:lecStats`, {}),
       lecture: store.get(`c:${cid}:lecture`, defaultLec)
     };
     p.save = {
@@ -78,10 +79,36 @@
       known: () => store.set(`c:${cid}:known`, [...p.known]),
       wrong: () => store.set(`c:${cid}:wrong`, [...p.wrong]),
       best: () => store.set(`c:${cid}:best`, p.best),
+      lecStats: () => store.set(`c:${cid}:lecStats`, p.lecStats),
       lecture: () => store.set(`c:${cid}:lecture`, p.lecture)
     };
     progressCache[cid] = p;
     return p;
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function touchStreak() {
+    const today = todayStr();
+    const s = store.get("streak", { count: 0, last: "" });
+    if (s.last === today) return s.count;
+    const prev = new Date();
+    prev.setDate(prev.getDate() - 1);
+    const yest = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, "0")}-${String(prev.getDate()).padStart(2, "0")}`;
+    const next = { count: s.last === yest ? s.count + 1 : 1, last: today };
+    store.set("streak", next);
+    return next.count;
+  }
+  function getStreak() {
+    const s = store.get("streak", { count: 0, last: "" });
+    if (!s.last) return 0;
+    const today = todayStr();
+    const prev = new Date();
+    prev.setDate(prev.getDate() - 1);
+    const yest = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, "0")}-${String(prev.getDate()).padStart(2, "0")}`;
+    return s.last === today || s.last === yest ? s.count : 0;
   }
 
   /* ---------- Toast + Confetti ---------- */
@@ -266,6 +293,18 @@
       return;
     }
 
+    if (head === "progress") {
+      activeCourse = null;
+      activeMeta = null;
+      applyAccent(null);
+      document.title = `متابعة مستواك | ${SW.DEPT.name}`;
+      setNavMode(false, "progress");
+      showTopView("progress");
+      renderProgress();
+      window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      return;
+    }
+
     if (head === "search") {
       activeCourse = null;
       activeMeta = null;
@@ -438,6 +477,126 @@
     e.preventDefault();
     const q = $("#homeSearchInput").value.trim();
     location.hash = q ? "#search/" + encodeURIComponent(q) : "#search";
+  });
+
+  /* =========================================================
+     1.5) لوحة متابعة مستوى الطالب ونقاط الضعف
+     ========================================================= */
+  async function renderProgress() {
+    const loaded = await SW.loadAllReady();
+    const streak = getStreak();
+    let totalCards = 0, knownCards = 0, totalAns = 0, rightAns = 0, totalWrong = 0;
+    const weaknesses = [];
+
+    const cardsHtml = loaded.map((c) => {
+      const meta = SW.getMeta(c.id);
+      const st = getProgress(c.id, c.defaultLecture);
+      totalCards += c.cards.length;
+      knownCards += st.known.size;
+      totalWrong += st.wrong.size;
+      const planPct = c.plan.length ? Math.round((st.plan.size / c.plan.length) * 100) : 0;
+      const cardPct = c.cards.length ? Math.round((st.known.size / c.cards.length) * 100) : 0;
+      const bestVals = Object.values(st.best || {});
+      const best = bestVals.length ? Math.max(...bestVals) + "%" : "—";
+
+      const lecRows = (c.lectures || []).map((l) => {
+        const ls = st.lecStats[l.id];
+        if (!ls || !ls.total) {
+          return `<div class="pl-row"><span>${escapeHTML(l.title)}</span><small class="muted">لم يُختبر بعد</small></div>`;
+        }
+        totalAns += ls.total;
+        rightAns += ls.right;
+        const acc = Math.round((ls.right / ls.total) * 100);
+        if (ls.total >= 2 && acc < 80) {
+          weaknesses.push({ cid: c.id, cname: meta.title, lid: l.id, ltitle: l.title, topic: l.topic, acc, total: ls.total });
+        }
+        const cls = acc >= 80 ? "good" : acc >= 60 ? "mid" : "bad";
+        return `
+        <div class="pl-row">
+          <span>${escapeHTML(l.title)} <small class="muted">(${ls.right}/${ls.total})</small></span>
+          <div class="pl-bar"><i class="${cls}" style="width:${acc}%"></i></div>
+          <b class="acc-${cls}">${acc}%</b>
+        </div>`;
+      }).join("");
+
+      return `
+      <div class="prog-card" style="--ca:${meta.accent}">
+        <div class="pc-head">
+          <div><h3>${meta.icon || "📘"} ${escapeHTML(meta.title)}</h3><small class="muted">أعلى درجة: <b>${best}</b> • أخطاء للمراجعة: <b>${st.wrong.size}</b></small></div>
+          <div class="pc-btns">
+            ${st.wrong.size ? `<a class="btn sm again" href="#c/${c.id}/quiz/wrong">📌 راجع أخطائك (${st.wrong.size})</a>` : ""}
+            <a class="btn sm primary" href="#c/${c.id}/plan">افتح المادة ←</a>
+          </div>
+        </div>
+        <div class="pc-meters">
+          <div><small>الخطة: ${planPct}%</small><div class="bar"><i style="width:${planPct}%"></i></div></div>
+          <div><small>الكروت: ${st.known.size}/${c.cards.length} (${cardPct}%)</small><div class="bar"><i style="width:${cardPct}%"></i></div></div>
+        </div>
+        <div class="pl-list">${lecRows}</div>
+      </div>`;
+    }).join("");
+
+    const avgAcc = totalAns ? Math.round((rightAns / totalAns) * 100) + "%" : "—";
+    $("#progSummary").innerHTML = `
+      <div class="stat"><span class="sv">🔥 ${streak}</span><span class="sl">أيام مذاكرة متتالية</span></div>
+      <div class="stat"><span class="sv">${knownCards}<small>/${totalCards}</small></span><span class="sl">كارت متقن</span></div>
+      <div class="stat"><span class="sv">${avgAcc}</span><span class="sl">دقة إجاباتك</span></div>
+      <div class="stat"><span class="sv">${totalWrong}</span><span class="sl">سؤال محتاج مراجعة</span></div>`;
+
+    weaknesses.sort((a, b) => a.acc - b.acc);
+    $("#weaknessBox").innerHTML = weaknesses.length
+      ? `<div class="weak-box">
+          <h3>🎯 نقاط الضعف اللي محتاجة تركيزك دلوقتي</h3>
+          ${weaknesses.map((w) => `
+            <div class="weak-row">
+              <div><b>${escapeHTML(w.cname)} — ${escapeHTML(w.ltitle)}</b><small class="muted">دقتك: <b class="acc-bad">${w.acc}%</b> (${w.total} سؤال) • ${escapeHTML(w.topic)}</small></div>
+              <div class="pc-btns">
+                <a class="btn sm ghost" href="#c/${w.cid}/summary/${w.lid}">📖 الملخص</a>
+                <a class="btn sm primary" href="#c/${w.cid}/quiz/${w.lid}">✍️ تدرّب تاني</a>
+              </div>
+            </div>`).join("")}
+        </div>`
+      : `<div class="def"><b>✨ تحليل نقاط الضعف:</b> ${totalAns ? "ممتاز! دقتك عالية في كل الأجزاء اللي اختبرت نفسك فيها حتى الآن 💪" : "ابدأ حل أول اختبار في أي مادة وهيظهر هنا تلقائياً تحليل دقتك ونقاط الضعف لكل محاضرة."}</div>`;
+
+    $("#progCourses").innerHTML = cardsHtml;
+  }
+
+  $("#exportProgress").addEventListener("click", () => {
+    const dump = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) dump[k] = localStorage.getItem(k);
+    }
+    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `soil-water-progress-${todayStr()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("💾 تم تحميل نسخة احتياطية من تقدمك");
+  });
+
+  $("#importProgress").addEventListener("click", () => $("#importProgressFile").click());
+  $("#importProgressFile").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const dump = JSON.parse(r.result);
+        let n = 0;
+        Object.entries(dump).forEach(([k, v]) => {
+          if (k.startsWith(PREFIX) && typeof v === "string") { localStorage.setItem(k, v); n++; }
+        });
+        Object.keys(progressCache).forEach((k) => delete progressCache[k]);
+        toast(`📥 تم استعادة تقدمك بنجاح (${n} سجل)`);
+        renderProgress();
+      } catch {
+        toast("الملف غير صالح — تأكد إنه ملف النسخة الاحتياطية");
+      }
+      e.target.value = "";
+    };
+    r.readAsText(file);
   });
 
   /* =========================================================
@@ -687,6 +846,16 @@
         <div class="hz-code">🪨</div>
         <div class="layer-body"><h3>${st.plan.size === C.plan.length ? C.bedrock.done : C.bedrock.todo}</h3></div>
       </li>`;
+
+    const refsEl = $("#courseRefs");
+    const refs = C.references || [];
+    if (refs.length) {
+      refsEl.hidden = false;
+      refsEl.innerHTML = `<h4>📚 المراجع ومصادر المادة</h4><ul>${refs.map((r) =>
+        `<li><b>${escapeHTML(r.title)}</b>${r.note ? ` — <span class="muted">${escapeHTML(r.note)}</span>` : ""}</li>`).join("")}</ul>`;
+    } else {
+      refsEl.hidden = true;
+    }
   }
 
   function fmtTime(m) {
@@ -703,6 +872,7 @@
     if (st.plan.has(id)) st.plan.delete(id);
     else {
       st.plan.add(id);
+      touchStreak();
       if (st.plan.size === activeCourse.plan.length) { confetti(); toast("🎉 خلصت خطة المادة كلها! بالتوفيق"); }
       else toast("👏 عاش! انزل للطبقة اللي بعدها");
     }
@@ -799,7 +969,79 @@
     location.hash = `#c/${activeCourse.id}/summary/${b.dataset.lec}`;
   });
 
+  const cmpState = { groupId: null, a: 0, b: 1 };
+
+  function renderLiveComparator() {
+    const groups = (activeCourse && activeCourse.compareGroups) || [];
+    const box = $("#liveComparator");
+    if (!groups.length) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    if (!groups.some((g) => g.id === cmpState.groupId)) {
+      cmpState.groupId = groups[0].id;
+      cmpState.a = 0;
+      cmpState.b = Math.min(1, groups[0].items.length - 1);
+    }
+    const G = groups.find((g) => g.id === cmpState.groupId);
+    const itemA = G.items[cmpState.a] || G.items[0];
+    const itemB = G.items[cmpState.b] || G.items[1] || G.items[0];
+
+    box.innerHTML = `
+      <div class="lc-head">
+        <h3>⚖️ قارن بين أي اتنين بنفسك</h3>
+        <div class="filters lc-groups">${groups.map((g) =>
+          `<button type="button" class="fchip ${g.id === G.id ? "active" : ""}" data-cg="${g.id}">${g.label}</button>`).join("")}</div>
+      </div>
+      ${(G.presets || []).length ? `<div class="presets lc-presets">${G.presets.map(([pa, pb]) =>
+        `<button type="button" class="pchip" data-cp="${escapeHTML(pa)}|${escapeHTML(pb)}">${escapeHTML(pa)} ⚖️ ${escapeHTML(pb)}</button>`).join("")}</div>` : ""}
+      <div class="lc-pickers">
+        <label>العنصر الأول
+          <select id="cmpSelA">${G.items.map((it, i) => `<option value="${i}" ${i === cmpState.a ? "selected" : ""}>${escapeHTML(it.name)}</option>`).join("")}</select>
+        </label>
+        <span class="lc-vs">VS</span>
+        <label>العنصر الثاني
+          <select id="cmpSelB">${G.items.map((it, i) => `<option value="${i}" ${i === cmpState.b ? "selected" : ""}>${escapeHTML(it.name)}</option>`).join("")}</select>
+        </label>
+      </div>
+      <table class="tbl lc-table">
+        <tr>
+          <th>وجه المقارنة</th>
+          <th>${escapeHTML(itemA.name)} ${extractEnglish(itemA.name) ? `<button type="button" class="mini-spk" data-speak="${escapeHTML(itemA.name)}">🔊</button>` : ""}</th>
+          <th>${escapeHTML(itemB.name)} ${extractEnglish(itemB.name) ? `<button type="button" class="mini-spk" data-speak="${escapeHTML(itemB.name)}">🔊</button>` : ""}</th>
+        </tr>
+        ${G.fields.map((f, fi) => `
+          <tr>
+            <td><b>${escapeHTML(f)}</b></td>
+            <td>${escapeHTML(itemA.vals[fi] || "—")}</td>
+            <td>${escapeHTML(itemB.vals[fi] || "—")}</td>
+          </tr>`).join("")}
+      </table>`;
+  }
+
+  $("#liveComparator").addEventListener("click", (e) => {
+    const sp = e.target.closest("[data-speak]");
+    if (sp) { speak(sp.dataset.speak); return; }
+    const gb = e.target.closest("[data-cg]");
+    if (gb) { cmpState.groupId = gb.dataset.cg; cmpState.a = 0; cmpState.b = 1; renderLiveComparator(); return; }
+    const pb = e.target.closest("[data-cp]");
+    if (pb && activeCourse) {
+      const [na, nb] = pb.dataset.cp.split("|");
+      const G = (activeCourse.compareGroups || []).find((g) => g.id === cmpState.groupId);
+      if (G) {
+        const ia = G.items.findIndex((x) => x.name === na);
+        const ib = G.items.findIndex((x) => x.name === nb);
+        if (ia >= 0) cmpState.a = ia;
+        if (ib >= 0) cmpState.b = ib;
+        renderLiveComparator();
+      }
+    }
+  });
+  $("#liveComparator").addEventListener("change", (e) => {
+    if (e.target.id === "cmpSelA") { cmpState.a = +e.target.value; renderLiveComparator(); }
+    if (e.target.id === "cmpSelB") { cmpState.b = +e.target.value; renderLiveComparator(); }
+  });
+
   function renderComparisons() {
+    renderLiveComparator();
     const C = activeCourse;
     const list = C.comparisons || [];
     const wrap = $("#comparisonsWrap");
@@ -932,11 +1174,13 @@
     f.classList.add(cls);
     setTimeout(() => { f.classList.remove(cls); showCard(); }, 160);
   }
-  function markCard(known) {
+  function markCard(level) {
     const C = activeCourse;
     const st = getProgress(C.id, C.defaultLecture);
     const c = cards.deck[cards.i];
     if (!c) return;
+    const known = level === "know";
+    touchStreak();
     if (known) st.known.add(c.idx); else st.known.delete(c.idx);
     st.save.known();
     if (cards.filter === "todo" && known) {
@@ -948,11 +1192,14 @@
       return;
     }
     if (known && st.known.size === C.cards.length) { confetti(); toast("🎉 حفظت كل الكروت!"); }
-    else toast(known ? "✓ تمام، اتسجلت إنك حافظها" : "↻ ماشي، هترجعلك تاني");
+    else if (known) toast("🟢 متقنها! اتسجلت في المحفوظ");
+    else if (level === "hard") toast("🔴 صعبة — هترجعلك بعد كارتين عشان تثبت");
+    else toast("🟡 قربت — هترجعلك بعد 5 كروت");
     renderCardFilters();
     if (!known) {
+      const gap = level === "hard" ? 2 : 5;
       const [card] = cards.deck.splice(cards.i, 1);
-      cards.deck.splice(Math.min(cards.i + 3, cards.deck.length), 0, card);
+      cards.deck.splice(Math.min(cards.i + gap, cards.deck.length), 0, card);
       animateCard("out-next");
     } else nextCard(1);
   }
@@ -979,8 +1226,9 @@
   $("#flash").addEventListener("click", flip);
   $("#nextCard").addEventListener("click", () => nextCard(1));
   $("#prevCard").addEventListener("click", () => nextCard(-1));
-  $("#knowCard").addEventListener("click", () => markCard(true));
-  $("#againCard").addEventListener("click", () => markCard(false));
+  $("#knowCard").addEventListener("click", () => markCard("know"));
+  $("#againCard").addEventListener("click", () => markCard("medium"));
+  $("#hardCard").addEventListener("click", () => markCard("hard"));
   $("#shuffleCards").addEventListener("click", () => { buildDeck(true); showCard(); toast("🔀 اتلخبطوا"); });
   $("#resetCards").addEventListener("click", () => {
     if (!activeCourse || !confirm("هتصفّر كل الكروت اللي علّمت إنك حافظها في المادة دي. متأكد؟")) return;
@@ -1177,6 +1425,14 @@
       $(".q-card").classList.add("shake");
       setTimeout(() => $(".q-card").classList.remove("shake"), 400);
     }
+    if (!q.isPast && typeof q.l === "number") {
+      const ls = st.lecStats[q.l] || { right: 0, total: 0 };
+      ls.total++;
+      if (ok) ls.right++;
+      st.lecStats[q.l] = ls;
+      st.save.lecStats();
+    }
+    touchStreak();
     st.save.wrong();
     $("#qScore").textContent = `✓ ${quiz.score}`;
     const ex = $("#qExplain");

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مُنشئ المحتوى | قسم الأراضي والمياه</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+    .studio-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.2rem; box-shadow: var(--shadow-sm); }
+    .studio-card h3 { margin: 0 0 0.7rem; font-size: 1.08rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.7rem; font-size: 0.85rem; font-weight: 700; color: var(--text-2); }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 0.55rem 0.7rem; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--surface-2); color: var(--text); font: inherit;
+    }
+    .field textarea { min-height: 78px; resize: vertical; }
+    pre.code-out {
+      direction: ltr; text-align: left; background: #1a1410; color: #f3e6d3;
+      padding: 1rem; border-radius: 12px; overflow: auto; max-height: 460px; font-size: 0.82rem; line-height: 1.5;
+    }
+    @media (max-width: 780px) { .studio-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-logo"><i></i><i></i><i></i><i class="wave"></i></span>
+      <span class="brand-text"><b>مُنشئ محتوى المنصة</b><small>أداة محلية بدون سيرفر للإدارة</small></span>
+    </a>
+    <a class="btn ghost sm" href="index.html">← رجوع للمنصة</a>
+  </header>
+
+  <main id="app">
+    <div class="section-head">
+      <h2>🛠️ أداة تجهيز المحتوى (بديل لوحة التحكم بدون قاعدة بيانات)</h2>
+      <p class="muted">اختار نوع المحتوى، اكتب البيانات واضغط «أضف للقائمة»، وبعدين انسخ الكود الجاهز والصقه في ملف المادة داخل <code>js/courses/</code> — مجاناً للأبد وبدون سيرفرات.</p>
+    </div>
+
+    <div class="subbar" id="stTabs">
+      <button type="button" class="active" data-t="pastExam">🔥 سؤال امتحان سابق</button>
+      <button type="button" class="t" data-t="card">🃏 فلاش كارد</button>
+      <button type="button" class="t" data-t="experiment">🧪 تجربة عملي</button>
+      <button type="button" class="t" data-t="equipment">🧰 جهاز معملي</button>
+      <button type="button" class="t" data-t="oral">🎙️ سؤال شفوي</button>
+    </div>
+
+    <div class="studio-grid">
+      <form class="studio-card" id="stForm"></form>
+      <div class="studio-card">
+        <div class="pc-head">
+          <h3>📋 الكود الجاهز (<span id="stCount">0</span> عنصر)</h3>
+          <div class="pc-btns">
+            <button type="button" class="btn primary sm" id="stCopy">📋 نسخ الكود</button>
+            <button type="button" class="btn ghost sm" id="stClear">🗑️ مسح</button>
+          </div>
+        </div>
+        <pre class="code-out" id="stOut">// أضف أول عنصر من النموذج على اليمين...</pre>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const items = { pastExam: [], card: [], experiment: [], equipment: [], oral: [] };
+    let tab = "pastExam";
+
+    const FORMS = {
+      pastExam: `<h3>🔥 إضافة سؤال امتحان سابق</h3>
+        <label class="field">نص السؤال<textarea name="q" required placeholder="اكتب السؤال..."></textarea></label>
+        <label class="field">نوع السؤال<select name="type"><option value="mcq">اختياري (MCQ)</option><option value="tf">صح وغلط</option><option value="essay">مقالي / علل / قارن</option></select></label>
+        <label class="field">السنين اللي تكرر فيها (افصل بفاصلة)<input name="years" required placeholder="فاينل 2024, فاينل 2022, ميدتيرم 2023"></label>
+        <label class="field">الاختيارات (كل اختيار في سطر — للـ MCQ فقط)<textarea name="opts" placeholder="الاختيار 1&#10;الاختيار 2&#10;الاختيار 3&#10;الاختيار 4"></textarea></label>
+        <label class="field">رقم الإجابة الصح (0 للأول، 1 للثاني... — أو 0 لصح / 1 لغلط)<input type="number" name="a" min="0" value="0"></label>
+        <label class="field">الإجابة النموذجية / الشرح<textarea name="modelAnswer" placeholder="الشرح أو الإجابة النموذجية..."></textarea></label>
+        <label class="field">الكلمات المفتاحية (افصل بفاصلة)<input name="keywords" placeholder="كلمة 1, كلمة 2"></label>
+        <button class="btn primary big" type="submit">➕ أضف السؤال</button>`,
+      card: `<h3>🃏 إضافة كارت حفظ</h3>
+        <label class="field">رقم المحاضرة<input type="number" name="l" min="1" value="1" required></label>
+        <label class="field">الوش (المصطلح / السؤال)<input name="f" required placeholder="مثلاً: Mollic Epipedon"></label>
+        <label class="field">الضهر (التعريف / الإجابة)<textarea name="b" required placeholder="الإجابة المختصرة..."></textarea></label>
+        <button class="btn primary big" type="submit">➕ أضف الكارت</button>`,
+      experiment: `<h3>🧪 إضافة تجربة عملي</h3>
+        <label class="field">اسم التجربة<input name="title" required placeholder="تقدير قوام التربة بالهيدروميتر"></label>
+        <label class="field">الهدف من التجربة<input name="aim" required></label>
+        <label class="field">الأساس العلمي<textarea name="principle"></textarea></label>
+        <label class="field">الأدوات والمحاليل (افصل بفاصلة)<input name="tools" placeholder="هيدروميتر, مخبار 1000 مل, كالجون"></label>
+        <label class="field">خطوات التنفيذ (كل خطوة في سطر)<textarea name="steps" required placeholder="الخطوة الأولى&#10;الخطوة الثانية"></textarea></label>
+        <label class="field">الحسابات والقوانين<textarea name="calc"></textarea></label>
+        <label class="field">ملاحظات وأخطاء شائعة (كل ملاحظة في سطر)<textarea name="tips"></textarea></label>
+        <button class="btn primary big" type="submit">➕ أضف التجربة</button>`,
+      equipment: `<h3>🧰 إضافة جهاز أو أداة معملية</h3>
+        <label class="field">الاسم بالعربي<input name="name" required placeholder="جهاز قياس التوصيل الكهربي"></label>
+        <label class="field">الاسم بالإنجليزي (للنطق الصوتي)<input name="en" placeholder="EC Meter"></label>
+        <label class="field">مسار الصورة داخل assets/lab/<input name="img" placeholder="assets/lab/ec-meter.jpg"></label>
+        <label class="field">الاستخدام<textarea name="use" required></textarea></label>
+        <label class="field">طريقة الاستخدام خطوة بخطوة<textarea name="howTo" required></textarea></label>
+        <label class="field">ملاحظة / تحذير معملي<input name="tip"></label>
+        <button class="btn primary big" type="submit">➕ أضف الجهاز</button>`,
+      oral: `<h3>🎙️ إضافة سؤال شفوي</h3>
+        <label class="field">القسم / المحاضرة<input name="tag" placeholder="المحاضرة 2 أو السكشن 1"></label>
+        <label class="field">سؤال الدكتور<textarea name="q" required></textarea></label>
+        <label class="field">الرد النموذجي<textarea name="a" required></textarea></label>
+        <label class="field">الكلمات المفتاحية الذهبية (افصل بفاصلة)<input name="keywords" placeholder="كلمة 1, كلمة 2"></label>
+        <button class="btn primary big" type="submit">➕ أضف سؤال الشفوي</button>`
+    };
+
+    const splitComma = (s) => (s || "").split(/[،,]/).map((x) => x.trim()).filter(Boolean);
+    const splitLines = (s) => (s || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+
+    function render() {
+      $("#stForm").innerHTML = FORMS[tab];
+      const arr = items[tab];
+      $("#stCount").textContent = arr.length;
+      $("#stOut").textContent = arr.length ? JSON.stringify(arr, null, 2) : "// أضف أول عنصر من النموذج على اليمين...";
+    }
+
+    $("#stTabs").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-t]"); if (!b) return;
+      tab = b.dataset.t;
+      document.querySelectorAll("#stTabs button").forEach((x) => x.classList.toggle("active", x.dataset.t === tab));
+      render();
+    });
+
+    $("#stForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const v = (k) => (fd.get(k) || "").toString().trim();
+      let obj;
+      if (tab === "pastExam") {
+        const type = v("type");
+        obj = { q: v("q"), type, years: splitComma(v("years")), modelAnswer: v("modelAnswer"), keywords: splitComma(v("keywords")) };
+        if (type === "mcq") { obj.o = splitLines(v("opts")); obj.a = +v("a"); }
+        if (type === "tf") { obj.o = ["صح ✓", "غلط ✗"]; obj.a = +v("a"); }
+      } else if (tab === "card") {
+        obj = { l: +v("l"), f: v("f"), b: v("b") };
+      } else if (tab === "experiment") {
+        obj = { id: "exp-" + (items.experiment.length + 1), title: v("title"), aim: v("aim"), principle: v("principle"), tools: splitComma(v("tools")), steps: splitLines(v("steps")), calc: v("calc"), tips: splitLines(v("tips")) };
+      } else if (tab === "equipment") {
+        obj = { id: "eq-" + (items.equipment.length + 1), name: v("name"), en: v("en"), img: v("img"), use: v("use"), howTo: v("howTo"), tip: v("tip") };
+      } else if (tab === "oral") {
+        obj = { tag: v("tag"), q: v("q"), a: v("a"), keywords: splitComma(v("keywords")) };
+      }
+      items[tab].push(obj);
+      render();
+    });
+
+    $("#stCopy").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("#stOut").textContent);
+      const t = $("#toast"); t.textContent = "📋 تم نسخ الكود!"; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    });
+    $("#stClear").addEventListener("click", () => { items[tab] = []; render(); });
+    render();
+  </script>
+</body>
+</html>

@@ -293,6 +293,13 @@ main#app {
 }
 .btn.again:hover:not(:disabled) { background: color-mix(in srgb, var(--ochre) 20%, transparent); }
 
+.btn.hard {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+}
+.btn.hard:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 20%, transparent); }
+
 .chip {
   display: inline-flex;
   align-items: center;
@@ -1147,7 +1154,7 @@ details.sec[open] .chev { transform: rotate(180deg); color: var(--clay); }
   max-width: 620px;
   margin: 0 auto 0.85rem;
 }
-.card-actions .again, .card-actions .ok { flex: 1; padding: 0.75rem 1rem; font-size: 0.98rem; }
+.card-actions .hard, .card-actions .again, .card-actions .ok { flex: 1; padding: 0.72rem 0.65rem; font-size: 0.92rem; }
 
 .card-tools {
   display: flex;
@@ -2145,6 +2152,148 @@ polygon[data-tex].active {
 .foot .dua { margin-top: 0.25rem; font-size: 0.82rem; color: var(--clay); font-weight: 700; }
 
 /* =========================================================
+   8) لوحة متابعة الطالب + المقارنة التفاعلية + المراجع
+   ========================================================= */
+.weak-box {
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+  border-right: 4px solid var(--danger);
+  border-radius: var(--r);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.2rem;
+}
+.weak-box h3 { margin: 0 0 0.7rem; font-size: 1.05rem; color: var(--danger); }
+.weak-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.5rem;
+}
+.weak-row:last-child { margin-bottom: 0; }
+.weak-row b { display: block; font-size: 0.95rem; }
+
+.prog-courses { display: flex; flex-direction: column; gap: 0.9rem; }
+.prog-card {
+  --ca: var(--clay);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--ca);
+  border-radius: var(--r);
+  padding: 1.15rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+.pc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.pc-head h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+.pc-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.pc-meters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+.pc-meters small { display: block; margin-bottom: 0.28rem; font-weight: 700; color: var(--text-2); }
+.pl-list { display: flex; flex-direction: column; gap: 0.45rem; }
+.pl-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+.pl-bar { height: 8px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+.pl-bar i { display: block; height: 100%; border-radius: 999px; }
+.pl-bar i.good { background: var(--moss); }
+.pl-bar i.mid { background: var(--ochre); }
+.pl-bar i.bad { background: var(--danger); }
+.acc-good { color: var(--moss); }
+.acc-mid { color: var(--ochre); }
+.acc-bad { color: var(--danger); }
+
+.refs-box {
+  margin-top: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+.refs-box h4 { margin: 0 0 0.5rem; font-size: 0.98rem; color: var(--clay); }
+.refs-box ul { margin: 0; font-size: 0.88rem; }
+
+/* المقارنة التفاعلية الجانبية */
+.live-cmp {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--water);
+  border-radius: var(--r);
+  padding: 1.15rem 1.2rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+.lc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.lc-head h3 { margin: 0; font-size: 1.08rem; font-weight: 900; }
+.lc-groups { margin-bottom: 0; }
+.lc-pickers {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 0.65rem;
+  margin: 0.7rem 0 0.9rem;
+}
+.lc-pickers label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-2);
+}
+.lc-pickers select {
+  width: 100%;
+  padding: 0.52rem 0.65rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 800;
+}
+.lc-vs {
+  font-family: var(--font-head);
+  font-weight: 900;
+  font-size: 0.85rem;
+  color: #fff;
+  background: var(--clay);
+  padding: 0.42rem 0.65rem;
+  border-radius: 10px;
+}
+.lc-table th:nth-child(2), .lc-table th:nth-child(3) { width: 39%; color: var(--clay); }
+
+/* =========================================================
    التجاوب مع الموبايل والتابلت
    ========================================================= */
 @media (max-width: 780px) {
@@ -2172,7 +2321,7 @@ polygon[data-tex].active {
     gap: 0.2rem;
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
   }
-  #deptTabs { grid-template-columns: repeat(3, 1fr); }
+  #deptTabs { grid-template-columns: repeat(4, 1fr); }
   .tabs a {
     flex-direction: column;
     gap: 0.12rem;
@@ -2207,6 +2356,10 @@ polygon[data-tex].active {
   .gtxt { text-align: right; }
   .flash { min-height: 260px; }
   .face { padding: 1.2rem; }
+  .pc-meters, .lc-pickers { grid-template-columns: 1fr; }
+  .lc-vs { text-align: center; }
+  .pl-row { grid-template-columns: 1fr auto; }
+  .pl-bar { grid-column: 1 / -1; }
 }
 
 /* =========================================================
