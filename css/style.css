@@ -86,7 +86,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -98,7 +98,9 @@ body {
   color: var(--text);
   line-height: 1.7;
   min-height: 100vh;
+  overflow-x: clip;
 }
+body.drawer-open { overflow: hidden; }
 
 h1, h2, h3, h4, .brand-text b, .hz-code, .btn, .side-nav a, .mob-dock a {
   font-family: var(--font-head);
@@ -141,6 +143,23 @@ mark {
   flex-direction: column;
   gap: 1.15rem;
   z-index: 30;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+.side-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .brand {
@@ -225,11 +244,19 @@ mark {
   background: linear-gradient(135deg, var(--clay-soft), var(--water-soft));
   border: 1px solid var(--border);
   border-radius: 13px;
-  padding: 0.6rem 0.75rem;
+  padding: 0.62rem 0.75rem;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
-.st-ic { font-size: 1.3rem; line-height: 1; }
-.streak-pill b { display: block; font-family: var(--font-head); font-size: 0.92rem; font-weight: 900; line-height: 1.15; }
-.streak-pill small { font-size: 0.72rem; color: var(--muted); }
+.streak-pill:hover { border-color: var(--clay); transform: translateY(-1px); }
+.streak-pill.is-active {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ochre) 16%, var(--surface)), var(--clay-soft));
+  border-color: color-mix(in srgb, var(--ochre) 45%, var(--border));
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14);
+}
+.streak-pill.is-active b { color: var(--ochre); }
+.st-ic { font-size: 1.35rem; line-height: 1; flex-shrink: 0; }
+.streak-pill b { display: block; font-family: var(--font-head); font-size: 0.94rem; font-weight: 900; line-height: 1.15; }
+.streak-pill small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-top: 0.08rem; }
 .side-dua { font-size: 0.75rem; color: var(--muted); text-align: center; margin: 0; line-height: 1.5; }
 
 /* مساحة العمل */
@@ -237,7 +264,94 @@ mark {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  overflow-x: clip;
 }
+
+.top-start {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.top-streak {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  height: 38px;
+  padding: 0 0.65rem;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-head);
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+.top-streak.is-active {
+  background: var(--ochre-soft);
+  border-color: color-mix(in srgb, var(--ochre) 40%, transparent);
+  color: var(--ochre);
+}
+
+/* بطاقة سلسلة المذاكرة (7 أيام) في لوحة مستواك */
+.streak-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--ochre);
+  border-radius: var(--r-lg);
+  padding: 1.15rem 1.3rem;
+  margin-bottom: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.streak-banner.is-active {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ochre-soft) 55%, var(--surface)), var(--surface));
+}
+.sb-main { display: flex; align-items: center; gap: 0.85rem; }
+.sb-fire {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--ochre-soft);
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  flex-shrink: 0;
+}
+.sb-main h3 { margin: 0 0 0.15rem; font-size: 1.12rem; font-weight: 900; }
+.sb-main h3 span { color: var(--ochre); }
+.sb-main p { margin: 0; font-size: 0.86rem; }
+.sd-week { display: flex; align-items: center; gap: 0.45rem; }
+.sd-day { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 38px; }
+.sd-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: transparent;
+}
+.sd-day.today .sd-dot { border-color: var(--clay); border-style: dashed; }
+.sd-day.hit .sd-dot {
+  background: linear-gradient(135deg, var(--clay), #047857);
+  border-color: var(--clay);
+  border-style: solid;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+}
+.sd-day small { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+.sd-day.today small { color: var(--clay); font-weight: 800; }
 
 .topbar {
   position: sticky;
@@ -976,7 +1090,23 @@ details.sec[open] .chev { transform: rotate(180deg); color: var(--clay); }
 }
 .sub { margin: 1.15rem 0 0.55rem; font-size: 1rem; color: var(--clay); font-weight: 800; }
 
-/* الجداول */
+/* الجداول المتجاوبة لكل الشاشات */
+.tbl-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 0.8rem 0;
+  background: var(--surface);
+}
+.tbl-scroll > .tbl {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  width: 100%;
+}
 .tbl {
   width: 100%;
   border-collapse: separate;
@@ -1090,7 +1220,7 @@ details.sec[open] .chev { transform: rotate(180deg); color: var(--clay); }
 .deck-meta { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.85rem; font-weight: 700; color: var(--text-2); }
 
 .flash-wrap { perspective: 1200px; margin: 0 auto 1.15rem; max-width: 640px; }
-.flash { position: relative; width: 100%; min-height: 300px; transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease; cursor: pointer; user-select: none; outline: none; }
+.flash { position: relative; width: 100%; min-height: 315px; transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease; cursor: pointer; user-select: none; outline: none; }
 .flash:focus-visible .face { box-shadow: 0 0 0 3px var(--clay), var(--shadow-lg); }
 .flash.flipped { transform: rotateY(180deg); }
 .flash.out-next { opacity: 0; transform: translateX(-28px) scale(0.97); }
@@ -1099,6 +1229,7 @@ details.sec[open] .chev { transform: rotate(180deg); color: var(--clay); }
 .face {
   position: absolute;
   inset: 0;
+  overflow-y: auto;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background: var(--surface);
@@ -1308,13 +1439,16 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
   text-align: center;
   font-family: var(--font-head);
   font-weight: 900;
-  font-size: 0.96rem;
+  font-size: clamp(0.84rem, 2.2vw, 0.96rem);
   background: var(--water-soft);
   color: var(--water);
   border: 1px solid color-mix(in srgb, var(--water) 28%, transparent);
   border-radius: 11px;
   padding: 0.65rem 0.9rem;
   margin: 0.7rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  word-break: break-word;
 }
 .equip-ph { font-size: 2.8rem; opacity: 0.6; }
 .equip-body { padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem; }
@@ -1420,15 +1554,56 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 @keyframes fall { to { transform: translateY(108vh) rotate(540deg); opacity: 0.2; } }
 
 /* =========================================================
-   التجاوب (تابلت وموبايل — أقل من 980px)
+   التجاوب الاحترافي لجميع مقاسات الشاشات (320px → 1920px+)
    ========================================================= */
+
+/* 1) الشاشات العريضة والكبيرة (≥ 1380px) */
+@media (min-width: 1380px) {
+  :root { --side-w: 278px; }
+  main#app { max-width: 1180px; padding: 1.85rem 2rem 3.2rem; }
+  .equip-grid { grid-template-columns: repeat(3, 1fr); }
+  .course-grid { gap: 1.35rem; }
+  .seg { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* 2) اللابتوب المتوسط والتابلت بالعرض (981px – 1200px) */
+@media (max-width: 1200px) {
+  :root { --side-w: 236px; }
+  .topbar { padding: 0.65rem 1.15rem; gap: 0.7rem; }
+  .cmd-search { min-width: 185px; }
+  main#app { padding: 1.35rem 1.25rem 3rem; }
+  .dept-hero { grid-template-columns: 1.25fr 1fr; padding: 1.6rem; gap: 1.25rem; }
+  .pillars-strip { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 3) التابلت والموبايل (≤ 980px): قائمة منزلقة Drawer + شريط سفلي Dock */
 @media (max-width: 980px) {
   .shell { grid-template-columns: 1fr; }
-  .sidebar { display: none; }
+
+  /* تحويل القائمة الجانبية إلى Drawer منزلق من اليمين */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(304px, 85vw);
+    height: 100dvh;
+    z-index: 70;
+    transform: translateX(105%);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: var(--shadow-lg);
+    padding-bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  }
+  body.drawer-open .sidebar { transform: translateX(0); }
+
   .mob-brand { display: flex; }
   .mob-only { display: grid; }
+  .top-streak.mob-only { display: inline-flex; }
   .crumb, .cmd-search { display: none; }
-  .topbar { padding: 0.6rem 0.95rem; }
+  .topbar {
+    padding: 0.58rem max(0.85rem, env(safe-area-inset-right)) 0.58rem max(0.85rem, env(safe-area-inset-left));
+    gap: 0.55rem;
+  }
 
   .course-bar {
     display: flex;
@@ -1439,17 +1614,39 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 13px;
-    padding: 0.6rem 0.9rem;
-    margin-bottom: 0.95rem;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.9rem;
     box-shadow: var(--shadow-sm);
   }
-  .cb-back { font-family: var(--font-head); font-weight: 800; font-size: 0.84rem; color: var(--clay); padding: 0.22rem 0.6rem; border-radius: 8px; background: var(--clay-soft); }
-  .cb-title { display: flex; align-items: center; gap: 0.55rem; }
-  .cb-ic { font-size: 1.25rem; }
-  .cb-title b { display: block; font-family: var(--font-head); font-size: 0.92rem; font-weight: 900; line-height: 1.15; }
-  .cb-title small { color: var(--muted); font-size: 0.72rem; }
+  .cb-back {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 0.84rem;
+    color: var(--clay);
+    padding: 0.32rem 0.7rem;
+    border-radius: 9px;
+    background: var(--clay-soft);
+    white-space: nowrap;
+  }
+  .cb-title { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+  .cb-ic { font-size: 1.25rem; flex-shrink: 0; }
+  .cb-title b { display: block; font-family: var(--font-head); font-size: 0.92rem; font-weight: 900; line-height: 1.2; }
+  .cb-title small { display: block; color: var(--muted); font-size: 0.72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  .subbar { display: flex; }
+  .subbar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .subbar::-webkit-scrollbar { display: none; }
+  .subbar a, .subbar button {
+    flex: 1 0 auto;
+    scroll-snap-align: start;
+    padding: 0.52rem 0.9rem;
+  }
 
   .mob-dock {
     position: fixed;
@@ -1461,10 +1658,10 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
     grid-template-columns: repeat(4, 1fr);
     gap: 0.2rem;
     border-top: 1px solid var(--border);
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    padding: 0.4rem 0.45rem calc(0.45rem + env(safe-area-inset-bottom));
+    padding: 0.38rem max(0.45rem, env(safe-area-inset-right)) calc(0.42rem + env(safe-area-inset-bottom)) max(0.45rem, env(safe-area-inset-left));
     box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
   }
   .mob-dock.five { grid-template-columns: repeat(5, 1fr); }
@@ -1474,7 +1671,8 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
     align-items: center;
     justify-content: center;
     gap: 0.16rem;
-    padding: 0.4rem 0.2rem;
+    min-height: 48px;
+    padding: 0.35rem 0.2rem;
     border-radius: 11px;
     font-size: 0.72rem;
     font-weight: 700;
@@ -1483,39 +1681,123 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
   .mob-dock a svg { width: 20px; height: 20px; }
   .mob-dock a.active { background: var(--clay-soft); color: var(--clay); }
 
-  main#app { padding: 1.15rem 1rem 5.8rem; }
+  main#app { padding: 1.1rem 1rem 5.9rem; }
   .foot { padding-bottom: 5.5rem; }
-  .toast { bottom: 5.2rem; }
+  .toast { bottom: calc(5.2rem + env(safe-area-inset-bottom)); max-width: calc(100vw - 2rem); text-align: center; }
   .pillars-strip { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* 4) التابلت الصغير والموبايلات الكبيرة (≤ 760px) */
 @media (max-width: 760px) {
   .hero, .dept-hero, .tri-layout { grid-template-columns: 1fr; }
-  .dept-hero { padding: 1.35rem; gap: 1.2rem; }
-  .hero { padding: 1.2rem; gap: 1.1rem; }
+  .dept-hero { padding: 1.35rem; gap: 1.15rem; }
+  .hero { padding: 1.15rem; gap: 1.05rem; }
   .two-col, .hz-grid, .feat-list, .regimes, .tools, .golden, .course-grid, .equip-grid { grid-template-columns: 1fr; }
   .exam-stats { grid-template-columns: repeat(2, 1fr); }
   .thermo { grid-template-columns: repeat(2, 1fr); }
   .thermo .th5 { grid-column: 1 / -1; }
-  .tbl { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .kbd-hint { display: none; }
+  .lec-head { padding: 1rem 1.05rem; }
+  .lec-actions { width: 100%; }
+  .lec-actions .btn { flex: 1 1 auto; }
+  .lec-nav { flex-wrap: wrap; }
+  .lec-nav .btn { flex: 1 1 160px; }
+  .capsule-head { flex-direction: column; align-items: stretch; }
+  .streak-banner { flex-direction: column; align-items: stretch; }
+  .sd-week { justify-content: space-between; }
+  .q-card { padding: 1.15rem 1rem; }
+  .sec-body { padding: 0.25rem 0.95rem 1.05rem; }
+  details.sec summary { padding: 0.85rem 0.95rem; font-size: 0.96rem; }
+  .lab-banner { padding: 1.15rem; }
+  .lab-banner .btn { width: 100%; }
 }
 
-@media (max-width: 480px) {
-  .pillars-strip { grid-template-columns: 1fr; }
-  .layer { grid-template-columns: 46px 1fr; gap: 0.75rem; padding: 0.85rem; }
-  .hz-code { width: 44px; height: 44px; font-size: 1rem; border-radius: 11px; }
+/* 5) الهواتف الذكية القياسية (≤ 540px) */
+@media (max-width: 540px) {
+  #backHomeBtn { display: none !important; }
+  main#app { padding: 0.95rem 0.8rem 5.8rem; }
+  .dept-hero { padding: 1.15rem 1rem; border-radius: var(--r); }
+  .dept-hero h1 { font-size: 1.42rem; }
+  .hero-search { flex-wrap: wrap; padding: 0.45rem; gap: 0.4rem; }
+  .hero-search input { min-width: 140px; font-size: 0.88rem; }
+  .pillars-strip { grid-template-columns: 1fr; gap: 0.55rem; }
+
+  /* 10 محاضرات في شبكة مريحة عمودين */
+  .seg { grid-template-columns: repeat(2, 1fr); gap: 0.45rem; }
+  .seg button { padding: 0.6rem 0.4rem; min-height: 58px; }
+  .seg button b { font-size: 0.82rem; }
+
+  .layer { grid-template-columns: 46px 1fr; gap: 0.72rem; padding: 0.85rem; }
+  .hz-code { width: 44px; height: 44px; font-size: 0.98rem; border-radius: 11px; }
   .plan::before { right: 23px; }
-  .seg button { padding: 0.6rem 0.35rem; }
-  .seg button b { font-size: 0.86rem; }
+  .layer-actions .btn { flex: 1 1 auto; }
+
   .grow { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
   .gtxt { text-align: right; }
-  .flash { min-height: 265px; }
-  .face { padding: 1.2rem; }
+
+  /* كروت الحفظ على الموبايل: صف علوي للتقييم (3 أزرار) وصف سفلي للتنقل */
+  .flash { min-height: 290px; }
+  .face { padding: 1.15rem 1.05rem; }
+  .face .txt { font-size: 1.16rem; }
+  .face.back .txt { font-size: 0.98rem; }
+  .card-actions {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.45rem;
+  }
+  #hardCard { grid-column: 1 / span 2; grid-row: 1; }
+  #againCard { grid-column: 3 / span 2; grid-row: 1; }
+  #knowCard { grid-column: 5 / span 2; grid-row: 1; }
+  #prevCard { grid-column: 1 / span 3; grid-row: 2; }
+  #nextCard { grid-column: 4 / span 3; grid-row: 2; }
+  .card-actions .btn { min-height: 44px; padding: 0.55rem 0.4rem; font-size: 0.88rem; }
+
+  .choice { grid-template-columns: 1fr; }
+  .q-top { flex-wrap: wrap; gap: 0.45rem; }
+  .q-badges { margin-right: auto; }
+  .options.tf { gap: 0.55rem; }
+  .options.tf .opt { padding: 0.85rem 0.5rem; font-size: 0.96rem; }
+  .opt { padding: 0.75rem 0.8rem; font-size: 0.9rem; }
+
   .pc-meters, .lc-pickers { grid-template-columns: 1fr; }
-  .lc-vs { text-align: center; }
+  .lc-vs { text-align: center; justify-self: center; padding: 0.3rem 1.1rem; }
   .pl-row { grid-template-columns: 1fr auto; }
   .pl-bar { grid-column: 1 / -1; }
+  .sd-day { min-width: 30px; }
+  .sd-dot { width: 28px; height: 28px; border-radius: 8px; font-size: 0.78rem; }
+  .cc-actions .btn { flex: 1 1 auto; }
+  .result { padding: 1.4rem 1rem; }
+  .result-actions .btn { flex: 1 1 130px; }
+  .inputs label { flex: 1 1 120px; }
+}
+
+/* 6) الشاشات الصغيرة جداً (320px – 380px) */
+@media (max-width: 380px) {
+  .topbar { padding: 0.5rem 0.65rem; gap: 0.4rem; }
+  .mob-brand .brand-text small { display: none; }
+  .mob-brand .brand-text b { font-size: 0.94rem; }
+  .icon-btn { width: 35px; height: 35px; }
+  .top-streak { height: 35px; padding: 0 0.5rem; font-size: 0.8rem; }
+  main#app { padding: 0.8rem 0.65rem 5.6rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .dept-stats { gap: 0.45rem; }
+  .stat { padding: 0.68rem 0.5rem; }
+  .sv { font-size: 1.12rem; }
+  .n { white-space: normal; overflow-wrap: anywhere; }
+  .tbl th, .tbl td { padding: 0.48rem 0.52rem; font-size: 0.82rem; }
+  .mob-dock a { font-size: 0.65rem; }
+  .mob-dock a svg { width: 18px; height: 18px; }
+  .hero-search button { width: 100%; }
+}
+
+/* منع لزوجة تأثير hover على شاشات اللمس */
+@media (hover: none) {
+  .btn:hover:not(:disabled),
+  .course-card:hover,
+  .layer:hover,
+  .icon-btn:hover,
+  .streak-pill:hover,
+  .sr-card:hover { transform: none; }
 }
 
 /* =========================================================
@@ -1523,10 +1805,11 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
    ========================================================= */
 @media print {
   body { background: #fff !important; color: #000 !important; }
-  .sidebar, .topbar, .mob-dock, .foot, .toast, .course-bar, .subbar, .seg, .lec-actions, .lec-nav,
+  .sidebar, .drawer-backdrop, .topbar, .mob-dock, .foot, .toast, .course-bar, .subbar, .seg, .lec-actions, .lec-nav,
   .tools, #printCapsule, #printComparisons, #printOral, .mini-spk, .speak-btn, .chev, .ex-hint { display: none !important; }
   .shell { display: block !important; }
   main#app { max-width: 100%; padding: 0; }
+  .tbl-scroll { overflow: visible !important; border: none !important; }
   .sec, .gcard, .lec-head, .hz, .box, .def, .tip, .exam-card, .oral-card, .oral-summary {
     box-shadow: none !important;
     break-inside: avoid;

@@ -31,14 +31,19 @@
     return a;
   };
 
-  /* ---------- التخزين (مع ترحيل تلقائي لبيانات النسخة القديمة) ---------- */
+  /* ---------- التخزين (مع ترحيل تلقائي لبيانات النسخة القديمة + ذاكرة احتياطية) ---------- */
   const PREFIX = "sw:v2:";
+  const memStore = Object.create(null);
   const store = {
     get(k, d) {
-      try { const v = localStorage.getItem(PREFIX + k); return v === null ? d : JSON.parse(v); }
-      catch { return d; }
+      try {
+        const v = localStorage.getItem(PREFIX + k);
+        if (v !== null) return JSON.parse(v);
+      } catch { /* fallback to memStore */ }
+      return k in memStore ? memStore[k] : d;
     },
     set(k, v) {
+      memStore[k] = v;
       try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch { /* ignore */ }
     }
   };
@@ -84,29 +89,98 @@
     return p;
   }
 
-  function todayStr() {
+  function dateKey(offsetDays = 0) {
     const d = new Date();
+    if (offsetDays) d.setDate(d.getDate() + offsetDays);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
-  function touchStreak() {
-    const today = todayStr();
-    const s = store.get("streak", { count: 0, last: "" });
-    if (s.last === today) return s.count;
-    const prev = new Date();
-    prev.setDate(prev.getDate() - 1);
-    const yest = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, "0")}-${String(prev.getDate()).padStart(2, "0")}`;
-    const next = { count: s.last === yest ? s.count + 1 : 1, last: today };
-    store.set("streak", next);
-    return next.count;
+  function todayStr() { return dateKey(0); }
+
+  function fmtDays(n) {
+    if (n === 1) return "يوم واحد";
+    if (n === 2) return "يومان";
+    if (n >= 3 && n <= 10) return `${n} أيام`;
+    return `${n} يوم`;
   }
-  function getStreak() {
-    const s = store.get("streak", { count: 0, last: "" });
-    if (!s.last) return 0;
+
+  function getStreakInfo() {
+    const raw = store.get("streak", { count: 0, best: 0, last: "", todayCount: 0, days: [] });
     const today = todayStr();
-    const prev = new Date();
-    prev.setDate(prev.getDate() - 1);
-    const yest = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, "0")}-${String(prev.getDate()).padStart(2, "0")}`;
-    return s.last === today || s.last === yest ? s.count : 0;
+    const yest = dateKey(-1);
+    const active = raw.last === today || raw.last === yest;
+    const count = active ? Math.max(1, Number(raw.count) || 0) : 0;
+    const best = Math.max(Number(raw.best) || 0, count);
+    const studiedToday = raw.last === today;
+    const todayCount = studiedToday ? Math.max(1, Number(raw.todayCount) || 1) : 0;
+    const days = Array.isArray(raw.days) ? raw.days : (raw.last ? [raw.last] : []);
+    return { count, best, last: raw.last || "", studiedToday, todayCount, days };
+  }
+
+  function getStreak() {
+    return getStreakInfo().count;
+  }
+
+  function updateSidebarStreak() {
+    const info = getStreakInfo();
+    const sideEl = $("#sideStreak");
+    const sideVal = $("#sideStreakVal");
+    const sideSub = $("#sideStreakSub");
+    const topEl = $("#topStreak");
+    const topVal = $("#topStreakVal");
+
+    if (sideVal) sideVal.textContent = fmtDays(info.count);
+    if (sideSub) {
+      sideSub.textContent = info.studiedToday
+        ? `✓ نشط اليوم • ${info.todayCount} نشاط`
+        : info.count > 0
+          ? "ذاكر اليوم لتحافظ على السلسلة!"
+          : "ابدأ مذاكرة اليوم";
+    }
+    if (sideEl) sideEl.classList.toggle("is-active", info.studiedToday);
+    if (topVal) topVal.textContent = String(info.count);
+    if (topEl) {
+      topEl.classList.toggle("is-active", info.studiedToday);
+      topEl.title = `سلسلة المذاكرة: ${fmtDays(info.count)}${info.studiedToday ? ` (${info.todayCount} نشاط اليوم)` : ""}`;
+    }
+  }
+
+  function touchStreak(opts = {}) {
+    const today = todayStr();
+    const yest = dateKey(-1);
+    const raw = store.get("streak", { count: 0, best: 0, last: "", todayCount: 0, days: [] });
+    const prevDays = Array.isArray(raw.days) ? raw.days : (raw.last ? [raw.last] : []);
+    const isNewDay = raw.last !== today;
+
+    let count;
+    let todayCount;
+    if (!isNewDay) {
+      count = Math.max(1, Number(raw.count) || 1);
+      todayCount = (Number(raw.todayCount) || 1) + 1;
+    } else {
+      count = raw.last === yest ? (Number(raw.count) || 0) + 1 : 1;
+      todayCount = 1;
+    }
+
+    const best = Math.max(Number(raw.best) || 0, count);
+    const days = [...new Set([...prevDays, today])].sort().slice(-14);
+    store.set("streak", { count, best, last: today, todayCount, days });
+    updateSidebarStreak();
+
+    if (isNewDay && !opts.silent) {
+      toast(`🔥 عاش! تم تسجيل يومك في سلسلة المذاكرة (${fmtDays(count)})`);
+    }
+    return count;
+  }
+
+  function wrapTables(root) {
+    if (!root) return;
+    root.querySelectorAll("table.tbl").forEach((tbl) => {
+      if (tbl.parentElement && tbl.parentElement.classList.contains("tbl-scroll")) return;
+      const wrap = document.createElement("div");
+      wrap.className = "tbl-scroll";
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
   }
 
   /* ---------- Toast + Confetti ---------- */
@@ -227,10 +301,25 @@
     oral: "الشفوي"
   };
 
-  function updateSidebarStreak() {
-    const el = $("#sideStreakVal");
-    if (el) el.textContent = `${getStreak()} يوم`;
+  /* ---------- القائمة الجانبية المنزلقة للموبايل والتابلت (Drawer) ---------- */
+  function setDrawer(open) {
+    document.body.classList.toggle("drawer-open", open);
+    const bd = $("#drawerBackdrop");
+    const mb = $("#menuBtn");
+    if (bd) bd.hidden = !open;
+    if (mb) mb.setAttribute("aria-expanded", String(open));
   }
+  if ($("#menuBtn")) $("#menuBtn").addEventListener("click", () => setDrawer(!document.body.classList.contains("drawer-open")));
+  if ($("#closeDrawerBtn")) $("#closeDrawerBtn").addEventListener("click", () => setDrawer(false));
+  if ($("#drawerBackdrop")) $("#drawerBackdrop").addEventListener("click", () => setDrawer(false));
+  if ($("#sidebar")) {
+    $("#sidebar").addEventListener("click", (e) => {
+      if (e.target.closest("a")) setDrawer(false);
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("drawer-open")) setDrawer(false);
+  });
 
   function setNavMode(inCourse, subName) {
     updateSidebarStreak();
@@ -301,6 +390,7 @@
   }
 
   async function route() {
+    setDrawer(false);
     stopQuizTimer();
     const raw = decodeURIComponent(location.hash.replace(/^#/, ""));
     const parts = raw ? raw.split("/") : ["home"];
@@ -403,22 +493,25 @@
           const p = getProgress(course.id, course.defaultLecture || 1);
           if (arg && course.lectures.some((l) => String(l.id) === String(arg))) p.lecture = +arg;
           renderSummary();
+          touchStreak();
         }
-        if (sub === "comparisons") renderComparisons();
-        if (sub === "numbers") renderCapsule();
-        if (sub === "cards") renderCards();
+        if (sub === "comparisons") { renderComparisons(); touchStreak(); }
+        if (sub === "numbers") { renderCapsule(); touchStreak(); }
+        if (sub === "cards") { renderCards(); touchStreak(); }
         if (sub === "quiz") {
           if (arg) presetQuiz(arg);
           else if (!$("#quizSetup").hidden) renderSetup();
         }
-        if (sub === "exams") renderExams();
+        if (sub === "exams") { renderExams(); touchStreak(); }
         if (sub === "practical") {
           if (["experiments", "equipment", "calculators"].includes(arg)) pracState.tab = arg;
           renderPractical();
+          touchStreak();
         }
         if (sub === "oral") {
           if (["lectures", "sections"].includes(arg)) oralState.tab = arg;
           renderOral();
+          touchStreak();
         }
         window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
       } catch (err) {
@@ -536,9 +629,42 @@
      ========================================================= */
   async function renderProgress() {
     const loaded = await SW.loadAllReady();
-    const streak = getStreak();
+    const sInfo = getStreakInfo();
+    const streak = sInfo.count;
+    updateSidebarStreak();
     let totalCards = 0, knownCards = 0, totalAns = 0, rightAns = 0, totalWrong = 0;
     const weaknesses = [];
+
+    const dayNames = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
+    const daySet = new Set(sInfo.days);
+    const weekHtml = [-6, -5, -4, -3, -2, -1, 0].map((off) => {
+      const k = dateKey(off);
+      const d = new Date();
+      d.setDate(d.getDate() + off);
+      const hit = daySet.has(k);
+      const isToday = off === 0;
+      return `<div class="sd-day ${hit ? "hit" : ""} ${isToday ? "today" : ""}">
+        <span class="sd-dot">${hit ? "✓" : ""}</span>
+        <small>${dayNames[d.getDay()]}</small>
+      </div>`;
+    }).join("");
+
+    const streakCardEl = $("#streakCard");
+    if (streakCardEl) {
+      streakCardEl.innerHTML = `
+      <div class="streak-banner ${sInfo.studiedToday ? "is-active" : ""}">
+        <div class="sb-main">
+          <span class="sb-fire">🔥</span>
+          <div>
+            <h3>سلسلة المذاكرة: <span>${fmtDays(sInfo.count)}</span></h3>
+            <p class="muted">${sInfo.studiedToday
+              ? `ممتاز! سجّلت <b>${sInfo.todayCount}</b> نشاط مذاكرة اليوم • أطول سلسلة: <b>${fmtDays(sInfo.best)}</b>`
+              : `افتح أي ملخص أو كارت أو اختبار النهاردة عشان تسجّل يومك • أطول سلسلة: <b>${fmtDays(sInfo.best)}</b>`}</p>
+          </div>
+        </div>
+        <div class="sd-week" aria-label="نشاط آخر 7 أيام">${weekHtml}</div>
+      </div>`;
+    }
 
     const cardsHtml = loaded.map((c) => {
       const meta = SW.getMeta(c.id);
@@ -1005,6 +1131,7 @@
       </div>`;
 
     attachSummarySpeakers($("#lecture"));
+    wrapTables($("#lecture"));
 
     $("#expandAll").addEventListener("click", (e) => {
       const all = $$("#lecture details");
@@ -1067,13 +1194,14 @@
             <td>${escapeHTML(itemB.vals[fi] || "—")}</td>
           </tr>`).join("")}
       </table>`;
+    wrapTables(box);
   }
 
   $("#liveComparator").addEventListener("click", (e) => {
     const sp = e.target.closest("[data-speak]");
     if (sp) { speak(sp.dataset.speak); return; }
     const gb = e.target.closest("[data-cg]");
-    if (gb) { cmpState.groupId = gb.dataset.cg; cmpState.a = 0; cmpState.b = 1; renderLiveComparator(); return; }
+    if (gb) { cmpState.groupId = gb.dataset.cg; cmpState.a = 0; cmpState.b = 1; renderLiveComparator(); touchStreak(); return; }
     const pb = e.target.closest("[data-cp]");
     if (pb && activeCourse) {
       const [na, nb] = pb.dataset.cp.split("|");
@@ -1084,12 +1212,13 @@
         if (ia >= 0) cmpState.a = ia;
         if (ib >= 0) cmpState.b = ib;
         renderLiveComparator();
+        touchStreak();
       }
     }
   });
   $("#liveComparator").addEventListener("change", (e) => {
-    if (e.target.id === "cmpSelA") { cmpState.a = +e.target.value; renderLiveComparator(); }
-    if (e.target.id === "cmpSelB") { cmpState.b = +e.target.value; renderLiveComparator(); }
+    if (e.target.id === "cmpSelA") { cmpState.a = +e.target.value; renderLiveComparator(); touchStreak(); }
+    if (e.target.id === "cmpSelB") { cmpState.b = +e.target.value; renderLiveComparator(); touchStreak(); }
   });
 
   function renderComparisons() {
@@ -1114,6 +1243,7 @@
           ${cmp.html}
         </div>
       </details>`).join("");
+    wrapTables(wrap);
   }
   $("#printComparisons").addEventListener("click", () => printAllDetailsIn("#comparisonsWrap"));
 
@@ -1229,7 +1359,7 @@
     $("#cardSpeak").dataset.term = enTerm;
   }
 
-  function flip() { cards.flipped = !cards.flipped; $("#flash").classList.toggle("flipped", cards.flipped); }
+  function flip() { cards.flipped = !cards.flipped; $("#flash").classList.toggle("flipped", cards.flipped); touchStreak(); }
   function nextCard(step = 1) {
     if (!cards.deck.length) return;
     cards.i = (cards.i + step + cards.deck.length) % cards.deck.length;
@@ -1778,6 +1908,7 @@
         </div>`;
 
     // 3) حاسبات المادة
+    wrapTables($("#prac-experiments"));
     if (pracState.tab === "calculators") {
       if (activeMeta && activeMeta.tools && activeMeta.tools.length) {
         SWLab.mount($("#pracTools"), activeMeta.tools);
@@ -1791,11 +1922,15 @@
     const b = e.target.closest("[data-ptab]"); if (!b) return;
     pracState.tab = b.dataset.ptab;
     renderPractical();
+    touchStreak();
   });
   $("#prac-experiments").addEventListener("click", (e) => {
     const b = e.target.closest("[data-jump-prac]"); if (!b) return;
     pracState.tab = b.dataset.jumpPrac;
     renderPractical();
+  });
+  $("#prac-experiments").addEventListener("change", (e) => {
+    if (e.target.matches('input[type="checkbox"]')) touchStreak();
   });
   $("#prac-equipment").addEventListener("click", (e) => {
     const sp = e.target.closest("[data-speak]");
@@ -1848,12 +1983,14 @@
         </div>
       </details>`;
     }).join("");
+    wrapTables(sumEl);
   }
 
   $("#oralTabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-otab]"); if (!b) return;
     oralState.tab = b.dataset.otab;
     renderOral();
+    touchStreak();
   });
   $("#toggleOralHide").addEventListener("click", () => {
     oralState.hideAnswers = !oralState.hideAnswers;
@@ -1865,11 +2002,20 @@
   });
   $("#printOral").addEventListener("click", () => printAllDetailsIn("#oralList"));
 
+  /* ---------- تسجيل نشاط المذاكرة التلقائي عند التفاعل مع الملخصات والامتحانات والمختبر ---------- */
+  ["#lecture", "#examList", "#oralList", "#comparisonsWrap"].forEach((sel) => {
+    const el = $(sel);
+    if (el) el.addEventListener("click", (e) => { if (e.target.closest("summary")) touchStreak(); });
+  });
+  const labEl = $("#labTools");
+  if (labEl) labEl.addEventListener("click", (e) => { if (e.target.closest("button, svg")) touchStreak(); });
+
   /* ---------- تشغيل Service Worker للأوفلاين ---------- */
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 
   /* ---------- تشغيل ---------- */
+  updateSidebarStreak();
   route();
 })();
