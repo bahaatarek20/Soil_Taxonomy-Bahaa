@@ -426,6 +426,118 @@
         }
         [iM, iS, iW].forEach((i) => i.addEventListener("input", update));
       }
+    },
+
+    storie: {
+      title: "📊 حاسبة دليل ستوري لتقييم الأراضي (Storie Index)",
+      sub: "دخّل قيم العوامل الأربعة (A العمق، B القوام، C الميل، D العوامل المغيّرة) كنسبة مئوية من 100% وهحسبلك الدليل والرتبة فوراً.",
+      render() {
+        return `
+          <div class="inputs">
+            <label>A — عمق القطاع %<input type="number" data-k="a" min="0" max="100" step="1" value="90"></label>
+            <label>B — قوام السطح %<input type="number" data-k="b" min="0" max="100" step="1" value="95"></label>
+            <label>C — الميل %<input type="number" data-k="c" min="0" max="100" step="1" value="100"></label>
+            <label>D — العوامل المغيّرة %<input type="number" data-k="d" min="0" max="100" step="1" value="90"></label>
+          </div>
+          <div class="presets">
+            <button type="button" class="pchip" data-sp="95,100,100,95">أرض ممتازة (رتبة 1)</button>
+            <button type="button" class="pchip" data-sp="85,70,95,85">طينية متوسطة الصرف (رتبة 3)</button>
+            <button type="button" class="pchip" data-sp="45,80,85,70">ضحلة/رملية (رتبة 4)</button>
+            <button type="button" class="pchip" data-sp="25,10,75,80">حصوية ضعيفة (رتبة 6)</button>
+          </div>
+          <div class="tool-out good" data-out></div>`;
+      },
+      bind(el) {
+        const g = (k) => el.querySelector(`[data-k="${k}"]`);
+        const out = el.querySelector("[data-out]");
+        function update() {
+          const vals = ["a", "b", "c", "d"].map((k) => parseFloat(g(k).value));
+          if (vals.some((v) => isNaN(v) || v < 0 || v > 100)) {
+            out.className = "tool-out";
+            out.textContent = "دخّل نسب مئوية صحيحة بين 0 و 100 لكل عامل ✨";
+            return;
+          }
+          const [a, b, c, d] = vals;
+          const idx = (a / 100) * (b / 100) * (c / 100) * (d / 100) * 100;
+          let grade, cls, desc;
+          if (idx >= 80) { grade = "الرتبة 1 — ممتازة (80 – 100%)"; cls = "good"; desc = "أراضي ممتازة وملائمة لجميع المحاصيل ذات إنتاج عالٍ."; }
+          else if (idx >= 60) { grade = "الرتبة 2 — جيدة جداً (60 – 80%)"; cls = "good"; desc = "أراضي جيدة جداً وملائمة لإنتاج أغلب الحاصلات الزراعية."; }
+          else if (idx >= 40) { grade = "الرتبة 3 — جيدة (40 – 60%)"; cls = "warn"; desc = "أراضي جيدة وتلائم العديد من المحاصيل محدودة الاستخدام نسبياً."; }
+          else if (idx >= 20) { grade = "الرتبة 4 — متوسطة (20 – 40%)"; cls = "warn"; desc = "أراضي متوسطة الإنتاج وملائمة لعدد قليل من المحاصيل فقط."; }
+          else if (idx >= 10) { grade = "الرتبة 5 — ضعيفة (10 – 20%)"; cls = "bad"; desc = "أراضي ضعيفة ومحدودة الإنتاج وتصلح للمراعي."; }
+          else { grade = "الرتبة 6 — ضعيفة جداً (أقل من 10%)"; cls = "bad"; desc = "أراضي ضعيفة جداً وتعتبر أراضي غير زراعية."; }
+          out.className = "tool-out " + cls;
+          out.innerHTML = `<b>Storie Index = ${idx.toFixed(1)}% ← ${grade}</b><br>${desc}<br>
+            <small dir="ltr">(${a}/100) × (${b}/100) × (${c}/100) × (${d}/100) × 100 = ${idx.toFixed(2)}%</small>`;
+        }
+        ["a", "b", "c", "d"].forEach((k) => g(k).addEventListener("input", update));
+        el.querySelectorAll("[data-sp]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const [a, b, c, d] = btn.dataset.sp.split(",");
+            g("a").value = a; g("b").value = b; g("c").value = c; g("d").value = d;
+            update();
+          })
+        );
+        update();
+      }
+    },
+
+    riquier: {
+      wide: true,
+      title: "🌾 حاسبة مؤشر الإنتاجية لريكييه (Riquier System — Pi)",
+      sub: "احسب مؤشر الإنتاجية بضرب عوامل ريكييه الثمانية كنسب مئوية (0 – 100%) وحدد فئة الإنتاجية.",
+      render() {
+        return `
+          <div class="inputs">
+            <label>H — الرطوبة %<input type="number" data-k="h" min="0" max="100" value="90"></label>
+            <label>D — الصرف %<input type="number" data-k="d" min="0" max="100" value="100"></label>
+            <label>P — العمق الفعال %<input type="number" data-k="p" min="0" max="100" value="100"></label>
+            <label>T — القوام والبناء %<input type="number" data-k="t" min="0" max="100" value="90"></label>
+            <label>N أو S — القواعد/الملوحة %<input type="number" data-k="ns" min="0" max="100" value="90"></label>
+            <label>O — المادة العضوية %<input type="number" data-k="o" min="0" max="100" value="90"></label>
+            <label>A — CEC والطين %<input type="number" data-k="a" min="0" max="100" value="100"></label>
+            <label>M — الاحتياطي المعدني %<input type="number" data-k="m" min="0" max="100" value="95"></label>
+          </div>
+          <div class="presets">
+            <button type="button" class="pchip" data-rp="95,100,100,95,95,95,100,95">إنتاجية ممتازة (Excellent)</button>
+            <button type="button" class="pchip" data-rp="90,90,90,90,90,85,95,95">إنتاجية جيدة (Good)</button>
+            <button type="button" class="pchip" data-rp="80,80,85,80,75,80,90,90">إنتاجية متوسطة (Average)</button>
+            <button type="button" class="pchip" data-rp="60,70,70,70,60,70,80,85">إنتاجية فقيرة (Poor)</button>
+          </div>
+          <div class="tool-out good" data-out></div>`;
+      },
+      bind(el) {
+        const keys = ["h", "d", "p", "t", "ns", "o", "a", "m"];
+        const g = (k) => el.querySelector(`[data-k="${k}"]`);
+        const out = el.querySelector("[data-out]");
+        function update() {
+          const vals = keys.map((k) => parseFloat(g(k).value));
+          if (vals.some((v) => isNaN(v) || v < 0 || v > 100)) {
+            out.className = "tool-out";
+            out.textContent = "دخّل نسب مئوية بين 0 و 100 لكل العوامل ✨";
+            return;
+          }
+          const pi = vals.reduce((acc, v) => acc * (v / 100), 1) * 100;
+          let label, cls;
+          if (pi >= 65) { label = "Excellent — ممتازة الإنتاجية (65 – 100)"; cls = "good"; }
+          else if (pi >= 35) { label = "Good — جيدة الإنتاجية (35 – 64)"; cls = "good"; }
+          else if (pi >= 20) { label = "Average — متوسطة الإنتاجية (20 – 34)"; cls = "warn"; }
+          else if (pi >= 8) { label = "Poor — فقيرة / ضعيفة الإنتاجية (8 – 19)"; cls = "bad"; }
+          else { label = "Extremely poor — شديدة الفقر / ضعيفة جداً (0 – 7)"; cls = "bad"; }
+          out.className = "tool-out " + cls;
+          out.innerHTML = `<b>مؤشر الإنتاجية Pi = ${pi.toFixed(1)}% ← ${label}</b><br>
+            <small dir="ltr">Pi = H × D × P × T × (N or S) × O × A × M</small>`;
+        }
+        keys.forEach((k) => g(k).addEventListener("input", update));
+        el.querySelectorAll("[data-rp]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const arr = btn.dataset.rp.split(",");
+            keys.forEach((k, i) => (g(k).value = arr[i]));
+            update();
+          })
+        );
+        update();
+      }
     }
   };
 

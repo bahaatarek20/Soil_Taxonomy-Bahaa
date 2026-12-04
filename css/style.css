@@ -390,6 +390,7 @@ main#app {
   font-weight: 700;
 }
 .chip.read { background: var(--moss-soft); color: var(--moss); }
+.chip.part1 { background: var(--water-soft); color: var(--water); }
 .chip.exam { background: var(--ochre-soft); color: var(--ochre); }
 .chip.water { background: var(--water-soft); color: var(--water); }
 
@@ -854,7 +855,7 @@ main#app {
    ========================================================= */
 .seg {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 0.55rem;
   margin-bottom: 1.15rem;
 }
@@ -862,17 +863,19 @@ main#app {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 13px;
-  padding: 0.7rem 0.65rem;
+  padding: 0.65rem 0.55rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
+  text-align: center;
+  gap: 0.22rem;
   transition: all 0.16s ease;
   box-shadow: var(--shadow-sm);
 }
-.seg button b { font-family: var(--font-head); font-size: 0.96rem; font-weight: 800; }
-.seg button small { font-size: 0.72rem; font-weight: 700; padding: 0.1rem 0.55rem; border-radius: 999px; }
+.seg button b { font-family: var(--font-head); font-size: 0.88rem; font-weight: 800; line-height: 1.3; }
+.seg button small { font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px; }
 .seg button small.read { background: var(--moss-soft); color: var(--moss); }
+.seg button small.part1 { background: var(--water-soft); color: var(--water); }
 .seg button small.exam { background: var(--ochre-soft); color: var(--ochre); }
 .seg button:hover { border-color: var(--clay); }
 .seg button.active { background: var(--clay); border-color: var(--clay); color: #fff; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.24); }
@@ -1298,8 +1301,21 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 
 .equip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.95rem; }
 .equip-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
-.equip-media { background: var(--bg-soft); aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--border); }
-.equip-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.equip-media { background: #fff; aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; padding: 0.45rem; border-bottom: 1px solid var(--border); }
+.equip-media img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 6px; }
+.eq {
+  direction: ltr;
+  text-align: center;
+  font-family: var(--font-head);
+  font-weight: 900;
+  font-size: 0.96rem;
+  background: var(--water-soft);
+  color: var(--water);
+  border: 1px solid color-mix(in srgb, var(--water) 28%, transparent);
+  border-radius: 11px;
+  padding: 0.65rem 0.9rem;
+  margin: 0.7rem 0;
+}
 .equip-ph { font-size: 2.8rem; opacity: 0.6; }
 .equip-body { padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem; }
 .equip-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }

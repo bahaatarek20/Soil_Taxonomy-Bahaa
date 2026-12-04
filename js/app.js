@@ -487,9 +487,10 @@
             <p>${escapeHTML(c.description || "")}</p>
             <div class="cc-counts">
               <span>📖 ${c.stats?.lectures || 0} محاضرات</span>
+              ${c.stats?.sections ? `<span>🧪 ${c.stats.sections} سكاشن</span>` : ""}
               <span>🃏 ${c.stats?.cards || 0} كارت</span>
               <span>✍️ ${c.stats?.questions || 0} سؤال</span>
-              <span>🎙️ شفوي ومقارنات</span>
+              ${c.stats?.exams ? `<span>🔥 ${c.stats.exams} امتحانات فاينال</span>` : `<span>🎙️ شفوي ومقارنات</span>`}
             </div>
             <div class="cc-prog">
               <div class="bar"><i style="width:${pctKnown}%"></i></div>
@@ -497,7 +498,8 @@
             </div>
             <div class="cc-actions">
               <a class="btn primary" href="#c/${c.id}/plan">افتح المقرر ←</a>
-              <a class="btn ghost sm" href="#c/${c.id}/comparisons">مقارنات</a>
+              <a class="btn ghost sm" href="#c/${c.id}/exams">امتحانات سابقة</a>
+              <a class="btn ghost sm" href="#c/${c.id}/practical">العملي</a>
               <a class="btn ghost sm" href="#c/${c.id}/oral">شفوي</a>
             </div>
           </div>
@@ -507,7 +509,7 @@
         <div class="cc-inner">
           <div class="cc-icon">＋</div>
           <h3>باقي مقررات قسم الأراضي والمياه قريباً</h3>
-          <p>جاري استكمال باقي محاضرات وسكاشن حصر وتصنيف وتقييم الأراضي، وإضافة باقي مقررات القسم تباعاً (كيمياء، فيزياء، خصوبة، ري وصرف، استصلاح...).</p>
+          <p>اكتمل مقرر «حصر وتصنيف وتقييم الأراضي» بالكامل (محاضرات + عملي + شفوي + امتحانات سابقة)، وجاري إضافة باقي مقررات القسم تباعاً (كيمياء، فيزياء، خصوبة، ري وصرف، استصلاح...).</p>
           <div class="cc-counts">
             <span>🤍 مجاناً لوجه الله</span>
             <span>📱 تعمل بدون نت</span>
@@ -684,7 +686,7 @@
 
       (c.cards || []).forEach((card) => {
         items.push({
-          type: "كارت", cid: c.id, cname, badge: `م${card.l}`,
+          type: "كارت", cid: c.id, cname, badge: lecLabel(card.l),
           title: card.f, body: card.b, norm: normAr(card.f + " " + card.b),
           href: `#c/${c.id}/cards`
         });
@@ -704,7 +706,7 @@
       (c.questions || []).forEach((q) => {
         const ans = q.o[q.a] || "";
         items.push({
-          type: "سؤال", cid: c.id, cname, badge: `م${q.l}`,
+          type: "سؤال", cid: c.id, cname, badge: lecLabel(q.l),
           title: q.q, body: `الإجابة: ${ans} — ${q.e}`, norm: normAr(q.q + " " + ans + " " + q.e),
           href: `#c/${c.id}/quiz/${q.l}`
         });
@@ -721,7 +723,7 @@
       });
 
       ((c.practical && c.practical.experiments) || []).forEach((exp) => {
-        const text = stripHTML([exp.aim, exp.principle, ...(exp.steps || [])].join(" "));
+        const text = stripHTML([exp.aim, exp.principle, exp.html, exp.calc, ...(exp.steps || [])].join(" "));
         items.push({
           type: "تجربة عملي", cid: c.id, cname, badge: "عملي",
           title: exp.title, body: text, norm: normAr(exp.title + " " + text),
@@ -838,7 +840,7 @@
   /* =========================================================
      4) الركن 1: المنهج (خطة • ملخص • مقارنات • كبسولة)
      ========================================================= */
-  function lecLabel(id) { return `م${id}`; }
+  function lecLabel(id) { return id === "prac" ? "🧪 عملي" : `م${id}`; }
 
   function renderStats() {
     const C = activeCourse;
@@ -981,7 +983,7 @@
 
     $("#lecture").innerHTML = `
       <div class="lec-head ${L.badgeType}">
-        <div><span class="chip ${L.badgeType}">${L.badgeType === "read" ? "📗" : "🎯"} ${L.badge}</span>
+        <div><span class="chip ${L.badgeType}">${L.badgeType === "read" ? "📗" : L.badgeType === "part1" ? "🗺️" : "🎯"} ${L.badge}</span>
         <h2>${L.topic}</h2>
         <p>${L.note}</p></div>
         <div class="lec-actions">
@@ -1143,6 +1145,13 @@
   const cards = { filter: "all", deck: [], i: 0, flipped: false };
 
   function cardFilterList(C) {
+    if (C.cardFilters && C.cardFilters.length) {
+      return [
+        { id: "all", label: "الكل" },
+        ...C.cardFilters,
+        { id: "todo", label: "📌 اللي لسه مش حافظها" }
+      ];
+    }
     return [
       { id: "all", label: "الكل" },
       ...C.lectures.map((l) => ({ id: String(l.id), label: l.badgeType === "read" ? `م${l.id} (قراءة)` : `م${l.id}` })),
@@ -1150,12 +1159,19 @@
     ];
   }
 
+  function matchCardFilter(C, card, filterId) {
+    if (filterId === "all" || filterId === "todo") return true;
+    const custom = (C.cardFilters || []).find((f) => f.id === filterId);
+    if (custom && typeof custom.filter === "function") return custom.filter(card);
+    return String(card.l) === filterId;
+  }
+
   function buildDeck(doShuffle = false) {
     const C = activeCourse;
     const st = getProgress(C.id, C.defaultLecture);
     let d = C.cards.map((c, idx) => ({ ...c, idx }));
     if (cards.filter === "todo") d = d.filter((c) => !st.known.has(c.idx));
-    else if (cards.filter !== "all") d = d.filter((c) => String(c.l) === cards.filter);
+    else if (cards.filter !== "all") d = d.filter((c) => matchCardFilter(C, c, cards.filter));
     cards.deck = doShuffle ? shuffle(d) : d;
     cards.i = 0;
   }
@@ -1167,7 +1183,7 @@
       let n;
       if (f.id === "all") n = C.cards.length;
       else if (f.id === "todo") n = C.cards.length - st.known.size;
-      else n = C.cards.filter((c) => String(c.l) === f.id).length;
+      else n = C.cards.filter((c) => matchCardFilter(C, c, f.id)).length;
       return `<button class="fchip ${cards.filter === f.id ? "active" : ""}" data-f="${f.id}">${f.label} <small>${n}</small></button>`;
     }).join("");
   }
@@ -1184,7 +1200,7 @@
     const flash = $("#flash"), empty = $("#deckEmpty");
     const scope = cards.filter === "all" || cards.filter === "todo"
       ? C.cards.map((_, i) => i)
-      : C.cards.map((c, i) => (String(c.l) === cards.filter ? i : -1)).filter((i) => i >= 0);
+      : C.cards.map((c, i) => (matchCardFilter(C, c, cards.filter) ? i : -1)).filter((i) => i >= 0);
     const knownInScope = scope.filter((i) => st.known.has(i)).length;
     $("#deckKnown").textContent = `✓ ${knownInScope} / ${scope.length} حافظهم`;
     $("#deckBar").style.width = (scope.length ? (knownInScope / scope.length) * 100 : 0) + "%";
@@ -1324,7 +1340,7 @@
           q: ex.q,
           o: ex.o,
           a: ex.a,
-          e: ex.modelAnswer || "سؤال ورد في: " + (ex.years || []).join("، "),
+          e: stripHTML(ex.modelAnswer) || ("سؤال ورد في: " + (ex.years || []).join("، ")),
           years: ex.years || [],
           isPast: true,
           idx: "past-" + idx
@@ -1607,7 +1623,13 @@
 
     const highCount = raw.filter((x) => x.info.tier === "high").length;
     const midCount = raw.filter((x) => x.info.tier === "mid").length;
-    const allYears = [...new Set(raw.flatMap((x) => x.years || []))].sort().reverse();
+    const yearOrder = (s) => {
+      const m = String(s).match(/20\d{2}/);
+      const y = m ? parseInt(m[0], 10) * 100 : 0;
+      const mo = s.includes("يونيو") ? 6 : s.includes("مايو") ? 5 : s.includes("يناير") ? 1 : 0;
+      return y + mo;
+    };
+    const allYears = [...new Set(raw.flatMap((x) => x.years || []))].sort((a, b) => yearOrder(b) - yearOrder(a));
     const hasMcq = raw.some((x) => Array.isArray(x.o) && x.o.length >= 2 && typeof x.a === "number");
 
     $("#toggleExamAnswers").hidden = false;
@@ -1712,7 +1734,8 @@
               ${exp.principle ? `<p><b>💡 الأساس العلمي:</b> ${exp.principle}</p>` : ""}
               ${(exp.tools || []).length ? `<h4 class="sub">🧰 الأدوات والمحاليل</h4><div class="kw-row">${exp.tools.map((t) => `<span class="tag">${escapeHTML(t)}</span>`).join("")}</div>` : ""}
               ${(exp.steps || []).length ? `<h4 class="sub">📋 خطوات التنفيذ بالترتيب</h4><ol class="lab-steps">${exp.steps.map((s) => `<li><label><input type="checkbox"><span>${s}</span></label></li>`).join("")}</ol>` : ""}
-              ${exp.calc ? `<div class="def"><b>🧮 الحسابات:</b><br>${exp.calc}</div>` : ""}
+              ${exp.html ? exp.html : ""}
+              ${exp.calc ? `<div class="def"><b>🧮 الحسابات والتطبيق:</b><br>${exp.calc}</div>` : ""}
               ${(exp.tips || []).length ? `<div class="tip"><b>⚠️ ملاحظات وأخطاء شائعة في المعمل:</b><ul>${exp.tips.map((t) => `<li>${t}</li>`).join("")}</ul></div>` : ""}
             </div>
           </details>`).join("")}</div>`
