@@ -8,6 +8,13 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  const activeExam = (meta) => {
+    const q = meta && meta.exams;
+    if (!q || !q.length) return null;
+    const now = Date.now();
+    return q.find((e) => !(e.expires && now > new Date(e.expires).getTime())) || null;
+  };
+
   const escapeHTML = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -608,8 +615,7 @@
             <div class="cc-meta">
               ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
               ${(c.statsChips || []).map((t) => `<span class="cc-stat">${escapeHTML(t)}</span>`).join("")}
-              ${c.examTomorrow && !(c.examExpires && Date.now() > new Date(c.examExpires).getTime()) ? `<span class="cc-alert">${escapeHTML(c.examTomorrow)}</span>` : ""}
-              ${c.examDate && !(c.examExpires && Date.now() > new Date(c.examExpires).getTime()) ? `<span class="cc-date">${escapeHTML(c.examDate)}</span>` : ""}
+              ${(() => { const ex = activeExam(c); return ex ? `<span class="cc-alert">${escapeHTML(ex.card || ex.title)}</span>${ex.cardDate ? `<span class="cc-date">${escapeHTML(ex.cardDate)}</span>` : ""}` : ""; })()}
             </div>
           </div>
           <div class="cc-inner">
@@ -1036,7 +1042,7 @@
       <p>${C.hero.desc}</p>
       <div class="scope">${(C.hero.chips || []).map((ch) => `<span class="chip ${ch.type}">${ch.text}</span>`).join("")}</div>`;
 
-    const ea = C.examAlert || (activeMeta && activeMeta.examAlert), eaEl = $("#examAlert");
+    const ea = activeExam(C) || activeExam(activeMeta), eaEl = $("#examAlert");
     if (eaEl) {
       if (ea && !(ea.expires && Date.now() > new Date(ea.expires).getTime())) {
         eaEl.hidden = false;
