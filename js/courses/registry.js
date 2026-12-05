@@ -40,8 +40,8 @@
     },
     {
       id: "irrigation",
-      title: "إدارة الري",
-      en: "Irrigation Management",
+      title: "إدارة الري والصرف",
+      en: "Irrigation & Drainage Management",
       icon: "💧",
       category: "الري والصرف",
       accent: "#0284c7",
@@ -56,8 +56,8 @@
     },
     {
       id: "pollution",
-      title: "تلوث",
-      en: "Pollution",
+      title: "تلوث البيئة",
+      en: "Environmental Pollution",
       icon: "☣️",
       category: "البيئة والتلوث",
       accent: "#d97706",
