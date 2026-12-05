@@ -39,15 +39,15 @@
   const fab = document.createElement("button");
   fab.className = "ai-fab";
   fab.type = "button";
-  fab.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> اسأل المساعد';
+  fab.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> اسأل Bahaa AI';
 
   const panel = document.createElement("section");
   panel.className = "ai-panel";
   panel.hidden = true;
-  panel.setAttribute("aria-label", "مساعد المذاكرة");
+  panel.setAttribute("aria-label", "Bahaa AI");
   panel.innerHTML = `
     <div class="ai-head">
-      <div>مساعد المذاكرة<small>بيجاوب من مادة المقررات وبيقولك المصدر</small></div>
+      <div>Bahaa AI<small>بيجاوب من مادة المقررات وبيقولك المصدر</small></div>
       <button type="button" class="ai-close" aria-label="قفل">×</button>
     </div>
     <div class="ai-log"></div>
