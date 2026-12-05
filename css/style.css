@@ -1748,7 +1748,9 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
     padding: 0.38rem max(0.45rem, env(safe-area-inset-right)) calc(0.42rem + env(safe-area-inset-bottom)) max(0.45rem, env(safe-area-inset-left));
     box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
   }
-  .mob-dock.five { grid-template-columns: repeat(5, 1fr); }
+  .mob-dock.five { display: flex; gap: 0.2rem; }
+  .mob-dock.five a { flex: 1 1 0; min-width: 0; }
+  .mob-dock a span { white-space: nowrap; }
   .mob-dock a {
     display: flex;
     flex-direction: column;
