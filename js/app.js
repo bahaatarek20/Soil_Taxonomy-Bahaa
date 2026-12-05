@@ -613,8 +613,8 @@
           <div class="cc-banner">
             <div class="cc-icon">${c.icon || "📘"}</div>
             <div class="cc-meta">
+              ${(() => { const ex = activeExam(c); return ex ? `<span class="cc-exam">${escapeHTML(ex.card || ex.title)}</span>` : ""; })()}
               ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
-              ${(() => { const ex = activeExam(c); return ex ? `<span class="cc-exam">${escapeHTML(ex.card || ex.title)}${ex.cardDate ? " • " + escapeHTML(ex.cardDate) : ""}</span>` : ""; })()}
               ${(c.statsRow && c.statsRow.length) ? `<div class="cc-stats">${c.statsRow.map((sr) => `<span class="cc-cell">${sr.i} ${escapeHTML(sr.t)}</span>`).join("")}</div>` : ""}
             </div>
           </div>
