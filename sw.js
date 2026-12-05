@@ -1,4 +1,4 @@
-const CACHE = "soil-water-v34";
+const CACHE = "soil-water-v35";
 const CORE = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const CORE = [
   "./css/style.css",
   "./js/courses/registry.js",
   "./js/courses/soil-survey.js",
+  "./js/courses/statistics.js",
   "./js/lab.js",
   "./js/app.js"
 ];
