@@ -1204,10 +1204,9 @@
       rest = C.plan.filter((pl) => !used.has(pl.id));
       restLabel = ea.planRest || "باقي خطة المادة";
     }
-    const total = steps.reduce((s, p) => s + p.time, 0);
-    const left = steps.filter((p) => !st.plan.has(p.id)).reduce((s, p) => s + p.time, 0);
-    $("#planTime").textContent = left
-      ? `⏱ فاضلك حوالي ${fmtTime(left)} من ${fmtTime(total)}`
+    const leftCount = steps.filter((p) => !st.plan.has(p.id)).length;
+    $("#planTime").textContent = leftCount
+      ? `📋 فاضلك ${arD(leftCount)} من ${arD(steps.length)} خطوات`
       : "🎉 خلصت الخطة دي كلها!";
     const firstTodo = steps.find((p) => !st.plan.has(p.id));
 
@@ -1220,7 +1219,7 @@
         <li class="layer hz-${p.hz} ${done ? "done" : ""} ${current ? "current" : ""}">
           <div class="hz-code">${p.hz}</div>
           <div class="layer-body">
-            <div class="layer-top"><span class="step">الخطوة ${i + 1}</span><span class="time">⏱ ${p.time} د</span>${current ? '<span class="now">انت هنا 👈</span>' : ""}</div>
+            <div class="layer-top"><span class="step">الخطوة ${i + 1}</span>${current ? '<span class="now">انت هنا 👈</span>' : ""}</div>
             <h3>${p.title}</h3>
             <p>${p.desc}</p>
             <div class="layer-actions">
@@ -1249,12 +1248,6 @@
     } else {
       refsEl.hidden = true;
     }
-  }
-
-  function fmtTime(m) {
-    const h = Math.floor(m / 60), r = m % 60;
-    if (!h) return `${r} دقيقة`;
-    return `${h} س${r ? " و " + r + " د" : ""}`;
   }
 
   $("#plan").addEventListener("click", (e) => {
