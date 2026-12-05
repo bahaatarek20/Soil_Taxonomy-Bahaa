@@ -22,7 +22,8 @@
     { id: "r1", hz: "A", title: "شرح وملخصات المحاضرات", desc: "كل محاضرة بأقسامها: التعريفات والجداول والأرقام المهمة للشفوي.", time: 90, go: "summary" },
     { id: "r2", hz: "B", title: "المقارنات", desc: "٦ جداول مقارنة: طرق المعالجة الأربع، أنواع المياه، مجموعات المبيدات، وغيرها.", time: 20, go: "comparisons" },
     { id: "r3", hz: "O", title: "بنك الشفوي", desc: "57 سؤال شفوي بإجاباتهم النموذجية، وكل إجابة موسومة بمصدرها. الشفوي الثلاثاء ٨ ديسمبر.", time: 60, go: "oral" },
-    { id: "r4", hz: "C", title: "اختبارات صح/خطأ", desc: "48 سؤالاً مقسمة بسكوب مستقل لكل محاضرة + «كل المتاح».", time: 30, go: "quiz" }
+    { id: "r4", hz: "C", title: "اختبارات صح/خطأ", desc: "48 سؤالاً مقسمة بسكوب مستقل لكل محاضرة + «كل المتاح».", time: 30, go: "quiz" },
+    { id: "r5", hz: "F", title: "كروت الأسئلة (٥٧)", desc: "نفس أسئلة بنك الشفوي على كروت: اسأل نفسك الأول، وبعدين اقلب وقارن بالرد النموذجي.", time: 25, go: "cards" }
   ];
 
   const LECTURES = [
@@ -1289,7 +1290,7 @@
     hero: hero,
     bedrock: { todo: "ابدأ بملخصات المحاضرات ثم بنك الشفوي — المحتوى كامل!", done: "قفّلت شفوي التلوث — بالتوفيق 💪" },
     capsuleNote: "شفوي <mark>تلوث</mark> الثلاثاء ٨ ديسمبر — ملخصات ومقارنات وبنك الشفوي جاهزة.",
-    cardFilters: [{ id: "all", label: "☣️ كل الكروت" }],
+    cardFilters: [...new Set(ORAL.lectures.qa.map((x) => x.tag))].map((t) => ({ id: t, label: t })),
     quizScopes: [
       { id: "all", label: "📚 كل المتاح", sub: "صح/خطأ — 48 سؤالاً من ٦ محاضرات", filter: () => true },
       { id: "l1", label: "🎙️ مح١ تلوث البيئة وأثره على الأراضي والنبات", sub: "صح/خطأ — 8 أسئلة", filter: (q) => q.l === 1 },
@@ -1341,7 +1342,7 @@
 ],
     compareGroups: [],
     references: [],
-    cards: [],
+    cards: ORAL.lectures.qa.map((x) => ({ l: x.tag, f: x.q, b: x.a + "\n\n🔑 " + x.keywords.join(" • ") })),
     questions: QUESTIONS,
     pastExams: [],
     oral: ORAL,
