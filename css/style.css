@@ -1997,3 +1997,6 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 .cat-big.active small { color: rgba(255, 255, 255, 0.85); }
 .card-items { margin-bottom: 0.6rem; }
 @media (max-width: 480px) { .cat-big b { font-size: 0.92rem; } }
+
+.ue-row.static { cursor: default; }
+.ue-row.static:hover { border-color: var(--border); border-inline-start-color: var(--ca, var(--clay)); box-shadow: var(--shadow-sm); }
