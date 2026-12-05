@@ -511,7 +511,7 @@
 
         $$(".cview").forEach((el) => el.classList.toggle("active", el.id === "cv-" + sub));
         if (switched) {
-          cards.filter = "all";
+          cards.cat = null; cards.item = null; cards.todo = false;
           examState.tier = "all";
           examState.year = "all";
           examState.showAll = false;
@@ -1359,50 +1359,80 @@
   /* =========================================================
      5) الركن 2: الكروت (Flashcards + Audio + Swipe)
      ========================================================= */
-  const cards = { filter: "all", deck: [], i: 0, flipped: false };
+  const cards = { cat: null, item: null, todo: false, deck: [], i: 0, flipped: false };
 
-  function cardFilterList(C) {
-    if (C.cardFilters && C.cardFilters.length) {
-      return [
-        { id: "all", label: "الكل" },
-        ...C.cardFilters,
-        { id: "todo", label: "📌 اللي لسه مش حافظها" }
-      ];
+  // ---- منتقي الكروت: اختيارين كبار (نظري / عملي) وبعدين عناصره ----
+  function cardCatsOf(C) {
+    const cf = (id) => (C.cardFilters || []).find((f) => f.id === id);
+    const lecItem = (id) => { const f = cf(id); return f ? { id, label: f.label, fn: f.filter } : null; };
+    const num = (n) => (c) => String(c.l) === String(n);
+    const cats = [];
+    if (C.id === "soil-survey") {
+      const items = ["part1", "part2"].map((id) => { const f = cf(id); return f ? { id, label: id === "part1" ? "الجزء ١ (م١–م٥)" : "الجزء ٢ (م٦–م١٠)", fn: f.filter } : null; }).filter(Boolean);
+      for (let n = 1; n <= 10; n++) items.push({ id: String(n), label: "م" + arD(n), fn: num(n) });
+      cats.push({ id: "theory", label: "📖 المحاضرات", word: "المحاضرة", items });
+      cats.push({ id: "prac", label: "🧪 السكاشن / العملي", word: "السكشن", items: [], fn: (c) => c.l === "prac" });
+    } else if (C.id === "irrigation") {
+      cats.push({ id: "app", label: "🔧 الأجهزة بالصور", items: [], fn: (c) => c.l === "app" });
+      const items = [];
+      [[1, 5], [6, 10], [11, 15]].forEach(([a1, b1]) => items.push({ id: "r" + a1, label: `م${arD(a1)}–م${arD(b1)}`, fn: (c) => { const m = String(c.l).match(/^موديل (\S+) •/); if (!m) return false; const k = m[1].split("").reduce((t, ch) => t * 10 + "٠١٢٣٤٥٦٧٨٩".indexOf(ch), 0); return k >= a1 && k <= b1; } }));
+      for (let n = 1; n <= 15; n++) items.push({ id: "m" + n, label: "م" + arD(n), fn: (c) => String(c.l).startsWith("موديل " + arD(n) + " •") });
+      cats.push({ id: "oralq", label: "🗣 أسئلة الشفوي", word: "الموديل", items });
+    } else {
+      const items = (C.cardFilters || []).map((f, i) => ({ id: f.id, label: "م" + arD(i + 1) + " • " + f.label, fn: f.filter || ((c) => String(c.l) === f.id) }));
+      cats.push({ id: "lec", label: "📖 المحاضرات", word: "المحاضرة", items, flat: true });
     }
-    return [
-      { id: "all", label: "الكل" },
-      ...C.lectures.map((l) => ({ id: String(l.id), label: l.badgeType === "read" ? `م${l.id} (قراءة)` : `م${l.id}` })),
-      { id: "todo", label: "📌 اللي لسه مش حافظها" }
-    ];
+    return cats;
   }
 
-  function matchCardFilter(C, card, filterId) {
-    if (filterId === "all" || filterId === "todo") return true;
-    const custom = (C.cardFilters || []).find((f) => f.id === filterId);
-    if (custom && typeof custom.filter === "function") return custom.filter(card);
-    return String(card.l) === filterId;
+  function activeCardBase(c) {
+    const t = cards.todo; cards.todo = false;
+    const m = cardMatch(); cards.todo = t;
+    return m ? m(c, -1) : false;
+  }
+
+  function cardMatch() {
+    const C = activeCourse, st = getProgress(C.id, C.defaultLecture);
+    const cats = cardCatsOf(C);
+    const cat = cats.find((x) => x.id === cards.cat) || (cats.length === 1 && cats[0].flat ? cats[0] : null);
+    if (!cat) return null;
+    let fn = null;
+    if (cat.fn) fn = cat.fn;
+    else { const it = cat.items.find((x) => x.id === cards.item); if (it) fn = it.fn; }
+    if (!fn) return null;
+    if (cards.todo) return (c, i) => fn(c) && !st.known.has(i);
+    return (c) => fn(c);
   }
 
   function buildDeck(doShuffle = false) {
     const C = activeCourse;
-    const st = getProgress(C.id, C.defaultLecture);
-    let d = C.cards.map((c, idx) => ({ ...c, idx }));
-    if (cards.filter === "todo") d = d.filter((c) => !st.known.has(c.idx));
-    else if (cards.filter !== "all") d = d.filter((c) => matchCardFilter(C, c, cards.filter));
+    const m = cardMatch();
+    let d = m ? C.cards.map((c, idx) => ({ ...c, idx })).filter((c) => m(c, c.idx)) : [];
     cards.deck = doShuffle ? shuffle(d) : d;
     cards.i = 0;
   }
 
   function renderCardFilters() {
     const C = activeCourse;
-    const st = getProgress(C.id, C.defaultLecture);
-    $("#cardFilters").innerHTML = cardFilterList(C).map((f) => {
-      let n;
-      if (f.id === "all") n = C.cards.length;
-      else if (f.id === "todo") n = C.cards.length - st.known.size;
-      else n = C.cards.filter((c) => matchCardFilter(C, c, f.id)).length;
-      return `<button class="fchip ${cards.filter === f.id ? "active" : ""}" data-f="${f.id}">${f.label} <small>${n}</small></button>`;
-    }).join("");
+    const cats = cardCatsOf(C);
+    const flat = cats.length === 1 && cats[0].flat;
+    const cat = flat ? cats[0] : cats.find((x) => x.id === cards.cat);
+    const cnt = (fn) => C.cards.filter((c) => fn(c)).length;
+    let html = "";
+    if (!flat) {
+      html += `<div class="card-cats">${cats.map((x) => {
+        const n = x.fn ? cnt(x.fn) : x.items.reduce((t, it) => t + cnt(it.fn), 0) && C.cards.filter((c) => x.items.some((it) => it.fn(c))).length;
+        return `<button class="cat-big ${cards.cat === x.id ? "active" : ""}" data-cat="${x.id}"><b>${x.label}</b><small>${arD(n)} كارت</small></button>`;
+      }).join("")}</div>`;
+    }
+    if (cat && cat.items.length) {
+      html += `<div class="card-items"><h4 class="label">اختار ${cat.word || "المحاضرة"}</h4><div class="filters">${cat.items.map((it) =>
+        `<button class="fchip ${cards.item === it.id ? "active" : ""}" data-item="${it.id}">${it.label} <small>${cnt(it.fn)}</small></button>`).join("")}</div></div>`;
+    }
+    if (cat && (cat.fn || cards.item)) {
+      html += `<div class="filters"><button class="fchip ${cards.todo ? "active" : ""}" data-todo="1">📌 اللي لسه مش حافظها</button></div>`;
+    }
+    $("#cardFilters").innerHTML = html;
   }
 
   function renderCards(rebuild = true) {
@@ -1415,15 +1445,18 @@
     const C = activeCourse;
     const st = getProgress(C.id, C.defaultLecture);
     const flash = $("#flash"), empty = $("#deckEmpty");
-    const scope = cards.filter === "all" || cards.filter === "todo"
-      ? C.cards.map((_, i) => i)
-      : C.cards.map((c, i) => (matchCardFilter(C, c, cards.filter) ? i : -1)).filter((i) => i >= 0);
+    const mm = cardMatch();
+    const scope = mm ? C.cards.map((c, i) => (activeCardBase(c) ? i : -1)).filter((i) => i >= 0) : [];
     const knownInScope = scope.filter((i) => st.known.has(i)).length;
     $("#deckKnown").textContent = `✓ ${knownInScope} / ${scope.length} حافظهم`;
     $("#deckBar").style.width = (scope.length ? (knownInScope / scope.length) * 100 : 0) + "%";
 
     if (!cards.deck.length) {
       flash.hidden = true; empty.hidden = false;
+      { const eh = empty.querySelector("h3"), ep = empty.querySelector("p"), eb = empty.querySelector(".big");
+        if (!mm) { eb.textContent = "👆"; eh.textContent = "اختار اللي عايز تذاكره من فوق"; ep.textContent = "اختار القسم وبعدها العنصر وهتبدأ الكروت."; }
+        else if (cards.todo) { eb.textContent = "🎉"; eh.textContent = "أتممت كل الكروت في القسم ده!"; ep.textContent = "اختار عنصر تاني أو شيل فلتر المحفوظ."; }
+        else { eb.textContent = "🗂"; eh.textContent = "مفيش كروت هنا"; ep.textContent = "اختار عنصر تاني."; } }
       $("#deckCount").textContent = "0 / 0";
       $$(".card-actions .btn").forEach((b) => (b.disabled = true));
       return;
@@ -1469,7 +1502,7 @@
     touchStreak();
     if (known) st.known.add(c.idx); else st.known.delete(c.idx);
     st.save.known();
-    if (cards.filter === "todo" && known) {
+    if (cards.todo && known) {
       cards.deck.splice(cards.i, 1);
       if (cards.i >= cards.deck.length) cards.i = 0;
       renderCardFilters();
@@ -1491,9 +1524,11 @@
   }
 
   $("#cardFilters").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-f]");
-    if (!b) return;
-    cards.filter = b.dataset.f;
+    const bc = e.target.closest("[data-cat]"), bi = e.target.closest("[data-item]"), bt = e.target.closest("[data-todo]");
+    if (bc) { cards.cat = bc.dataset.cat; cards.item = null; cards.todo = false; }
+    else if (bi) cards.item = bi.dataset.item;
+    else if (bt) cards.todo = !cards.todo;
+    else return;
     renderCards();
   });
   $("#cardSpeak").addEventListener("click", (e) => {
