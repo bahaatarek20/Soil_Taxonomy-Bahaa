@@ -75,7 +75,8 @@
       wrong: new Set(store.get(`c:${cid}:wrong`, [])),
       best: store.get(`c:${cid}:best`, {}),
       lecStats: store.get(`c:${cid}:lecStats`, {}),
-      lecture: store.get(`c:${cid}:lecture`, defaultLec)
+      lecture: store.get(`c:${cid}:lecture`, defaultLec),
+      sumGroup: store.get(`c:${cid}:sumGroup`, "lec")
     };
     p.save = {
       plan: () => store.set(`c:${cid}:plan`, [...p.plan]),
@@ -83,7 +84,8 @@
       wrong: () => store.set(`c:${cid}:wrong`, [...p.wrong]),
       best: () => store.set(`c:${cid}:best`, p.best),
       lecStats: () => store.set(`c:${cid}:lecStats`, p.lecStats),
-      lecture: () => store.set(`c:${cid}:lecture`, p.lecture)
+      lecture: () => store.set(`c:${cid}:lecture`, p.lecture),
+      sumGroup: () => store.set(`c:${cid}:sumGroup`, p.sumGroup)
     };
     progressCache[cid] = p;
     return p;
@@ -491,7 +493,11 @@
         if (sub === "plan") renderPlan();
         if (sub === "summary") {
           const p = getProgress(course.id, course.defaultLecture || 1);
-          if (arg && course.lectures.some((l) => String(l.id) === String(arg))) p.lecture = +arg;
+          if (arg && course.lectures.some((l) => String(l.id) === String(arg))) {
+            const n = +arg; p.lecture = isNaN(n) ? arg : n;
+            p.sumGroup = isSecSummary(arg) ? "sec" : "lec";
+            p.save.sumGroup();
+          }
           renderSummary();
           touchStreak();
         }
@@ -1091,19 +1097,29 @@
     window.print();
   }
 
+  function isSecSummary(id) { return typeof id === "string" && /^s\d+$/.test(id); }
+
   function renderSummary() {
     const C = activeCourse;
     const st = getProgress(C.id, C.defaultLecture);
-    if (!C.lectures.some((l) => l.id === st.lecture)) st.lecture = C.lectures[0].id;
+    const hasSecs = C.lectures.some((l) => isSecSummary(l.id));
+    const toggle = $("#sumToggle");
+    if (toggle) {
+      toggle.hidden = !hasSecs;
+      $$("#sumToggle button").forEach((b) => b.classList.toggle("active", b.dataset.sg === st.sumGroup));
+    }
+    const list = C.lectures.filter((l) => (st.sumGroup === "sec" ? isSecSummary(l.id) : !isSecSummary(l.id)));
+    if (!list.length) list.push(...C.lectures);
+    if (!list.some((l) => l.id === st.lecture)) st.lecture = list[0].id;
     st.save.lecture();
 
-    $("#lecTabs").innerHTML = C.lectures.map((l) => `
+    $("#lecTabs").innerHTML = list.map((l) => `
       <button role="tab" class="${l.id === st.lecture ? "active" : ""}" data-lec="${l.id}" aria-selected="${l.id === st.lecture}">
         <b>${l.title}</b><small class="${l.badgeType}">${l.badge}</small>
       </button>`).join("");
 
-    const idx = C.lectures.findIndex((l) => l.id === st.lecture);
-    const L = C.lectures[idx];
+    const idx = list.findIndex((l) => l.id === st.lecture);
+    const L = list[idx];
     const openIdx = pendingSectionOpen != null ? pendingSectionOpen : 0;
     pendingSectionOpen = null;
 
@@ -1115,7 +1131,7 @@
         <div class="lec-actions">
           <button class="btn sm ghost" id="expandAll">⇕ افتح الكل</button>
           <button class="btn sm ghost" id="printLec">🖨️ طباعة</button>
-          <a class="btn sm primary" href="#c/${C.id}/quiz/${L.id}">✍️ اختبر نفسك في ${lecLabel(L.id)}</a>
+          <a class="btn sm primary" href="#c/${C.id}/quiz/${L.quiz || L.id}">✍️ اختبر نفسك في ${L.quizLabel || lecLabel(L.id)}</a>
         </div>
       </div>
       <div class="sections">
@@ -1126,8 +1142,8 @@
           </details>`).join("")}
       </div>
       <div class="lec-nav">
-        ${idx > 0 ? `<a class="btn ghost" href="#c/${C.id}/summary/${C.lectures[idx - 1].id}">→ ${C.lectures[idx - 1].title}</a>` : "<span></span>"}
-        ${idx + 1 < C.lectures.length ? `<a class="btn ghost" href="#c/${C.id}/summary/${C.lectures[idx + 1].id}">${C.lectures[idx + 1].title} ←</a>` : `<a class="btn primary" href="#c/${C.id}/comparisons">🔗 المقارنات والربط ←</a>`}
+        ${idx > 0 ? `<a class="btn ghost" href="#c/${C.id}/summary/${list[idx - 1].id}">→ ${list[idx - 1].title}</a>` : "<span></span>"}
+        ${idx + 1 < list.length ? `<a class="btn ghost" href="#c/${C.id}/summary/${list[idx + 1].id}">${list[idx + 1].title} ←</a>` : `<a class="btn primary" href="#c/${C.id}/comparisons">🔗 المقارنات والربط ←</a>`}
       </div>`;
 
     attachSummarySpeakers($("#lecture"));
@@ -1146,6 +1162,19 @@
     const b = e.target.closest("[data-lec]");
     if (!b || !activeCourse) return;
     location.hash = `#c/${activeCourse.id}/summary/${b.dataset.lec}`;
+  });
+
+  const sumToggleEl = $("#sumToggle");
+  if (sumToggleEl) sumToggleEl.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sg]");
+    if (!b || !activeCourse) return;
+    const st = getProgress(activeCourse.id, activeCourse.defaultLecture);
+    if (st.sumGroup === b.dataset.sg) return;
+    st.sumGroup = b.dataset.sg;
+    st.save.sumGroup();
+    const first = activeCourse.lectures.find((l) => (st.sumGroup === "sec" ? isSecSummary(l.id) : !isSecSummary(l.id)));
+    if (first) { st.lecture = first.id; st.save.lecture(); }
+    renderSummary();
   });
 
   const cmpState = { groupId: null, a: 0, b: 1 };
@@ -1542,7 +1571,8 @@
 
   function startQuiz(customPool) {
     const C = activeCourse;
-    let pool = shuffle(customPool || scopePool(C, quiz.scope));
+    let pool = customPool || scopePool(C, quiz.scope);
+    pool = C.keepOrder ? pool.slice() : shuffle(pool);
     if (!pool.length) { toast("مفيش أسئلة هنا 👌"); return; }
     if (!customPool && quiz.count) pool = pool.slice(0, quiz.count);
     quiz.list = pool.map((q) => {
