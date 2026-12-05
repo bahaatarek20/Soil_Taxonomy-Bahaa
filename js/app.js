@@ -1052,15 +1052,24 @@
       } else eaEl.hidden = true;
     }
     renderStats();
-    const total = C.plan.reduce((s, p) => s + p.time, 0);
-    const left = C.plan.filter((p) => !st.plan.has(p.id)).reduce((s, p) => s + p.time, 0);
+    let steps = C.plan, rest = null, restLabel = "";
+    if (ea && ea.plan && ea.plan.length) {
+      const byId = {};
+      C.plan.forEach((pl) => (byId[pl.id] = pl));
+      steps = ea.plan.map((x) => (typeof x === "string" ? byId[x] : x)).filter(Boolean);
+      const used = new Set(steps.map((pl) => pl.id));
+      rest = C.plan.filter((pl) => !used.has(pl.id));
+      restLabel = ea.planRest || "باقي خطة المادة";
+    }
+    const total = steps.reduce((s, p) => s + p.time, 0);
+    const left = steps.filter((p) => !st.plan.has(p.id)).reduce((s, p) => s + p.time, 0);
     $("#planTime").textContent = left
       ? `⏱ فاضلك حوالي ${fmtTime(left)} من ${fmtTime(total)}`
-      : "🎉 خلصت خطة المادة كلها!";
-    const firstTodo = C.plan.find((p) => !st.plan.has(p.id));
+      : "🎉 خلصت الخطة دي كلها!";
+    const firstTodo = steps.find((p) => !st.plan.has(p.id));
 
-    $("#plan").innerHTML =
-      C.plan.map((p, i) => {
+    const stepLi = (list) =>
+      list.map((p, i) => {
         const done = st.plan.has(p.id);
         const current = firstTodo && firstTodo.id === p.id;
         const target = `#c/${C.id}/${p.go.replace(/^#/, "")}`;
@@ -1077,11 +1086,16 @@
             </div>
           </div>
         </li>`;
-      }).join("") +
-      `<li class="layer bedrock ${st.plan.size === C.plan.length ? "reached" : ""}">
+      }).join("");
+
+    $("#plan").innerHTML =
+      stepLi(steps) +
+      (rest && rest.length
+        ? `<li class="layer plan-rest"><details><summary>${restLabel}</summary><ul class="plan-rest-list">${stepLi(rest)}</ul></details></li>`
+        : `<li class="layer bedrock ${st.plan.size === C.plan.length ? "reached" : ""}">
         <div class="hz-code">🪨</div>
         <div class="layer-body"><h3>${st.plan.size === C.plan.length ? C.bedrock.done : C.bedrock.todo}</h3></div>
-      </li>`;
+      </li>`);
 
     const refsEl = $("#courseRefs");
     const refs = C.references || [];
