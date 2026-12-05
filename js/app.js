@@ -297,6 +297,7 @@
   const SUB_TITLES = {
     home: "المقررات الدراسية",
     hub: "مقررات الفرقة الأولى والثانية",
+    "exam-dates": "مواعيد الامتحانات",
     lab: "المعمل",
     progress: "مستواك ونقاط الضعف",
     search: "البحث الشامل",
@@ -459,6 +460,18 @@
       $("#topCrumb").innerHTML = `<a href="#home">${SW.DEPT.name}</a><span class="sep">/</span><b>${hubName}</b>`;
       showTopView("hub");
       renderHub(which);
+      window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      return;
+    }
+
+    if (head === "exam-dates") {
+      activeCourse = null;
+      activeMeta = null;
+      applyAccent(null);
+      document.title = `مواعيد الامتحانات | ${SW.DEPT.name}`;
+      setNavMode(false, "exam-dates");
+      showTopView("exam-dates");
+      renderExamsPage();
       window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
       return;
     }
@@ -671,9 +684,7 @@
     const sinceSat = (dow + 1) % 7;
     return Date.UTC(y, m - 1, d) - sinceSat * 86400000;
   };
-  function renderUpcoming() {
-    const el = $("#upcomingExams");
-    if (!el) return;
+  function collectUpcoming() {
     const now = Date.now();
     const items = [];
     SW.REGISTRY.forEach((c) =>
@@ -686,34 +697,51 @@
       if (x.expires && now > new Date(x.expires).getTime()) return;
       items.push({ c: { icon: x.icon || "📘", title: x.subject, accent: x.accent || "#64748b" }, e: x });
     });
-    if (!items.length) { el.hidden = true; el.innerHTML = ""; return; }
     items.sort((a, b) => examWhen(a.e) - examWhen(b.e));
-    const wbNow = weekBucket(now);
+    return items;
+  }
+  function upcomingGroupsHTML(items, fullDate) {
+    const wbNow = weekBucket(Date.now());
     const buckets = [[], [], []];
     items.forEach((it) => {
       const diff = Math.round((weekBucket(examWhen(it.e)) - wbNow) / (7 * 86400000));
       buckets[diff <= 0 ? 0 : diff === 1 ? 1 : 2].push(it);
     });
     const titles = ["هذا الأسبوع", "الأسبوع الجاي", "بعد كده"];
+    return buckets.map((list, i) => {
+      if (!list.length) return "";
+      return (
+        '<div class="ue-group"><h3>' + titles[i] + "</h3>" +
+        list.map(({ c, e }) => {
+          const dateTxt = fullDate ? (e.date || "") : (e.date || "").replace(" ٢٠٢٦", "");
+          const sub = [e.kind, dateTxt].filter(Boolean).join(" • ") || e.title;
+          const inner =
+            '<span class="ue-ic">' + (c.icon || "📘") + "</span>" +
+            '<span class="ue-main"><b>' + escapeHTML(c.title) + "</b><small>" + escapeHTML(sub) + "</small></span>";
+          return c.id
+            ? '<a class="ue-row" style="--ca:' + c.accent + '" href="#c/' + c.id + '/plan">' + inner + '<span class="ue-go">←</span></a>'
+            : '<div class="ue-row static" style="--ca:' + c.accent + '">' + inner + "</div>";
+        }).join("") + "</div>"
+      );
+    }).join("");
+  }
+  function renderUpcoming() {
+    const el = $("#upcomingExams");
+    if (!el) return;
+    const items = collectUpcoming();
+    if (!items.length) { el.hidden = true; el.innerHTML = ""; return; }
     el.hidden = false;
     el.innerHTML =
-      '<div class="plan-head"><h2>📅 الامتحانات الجاية</h2></div>' +
-      buckets.map((list, i) => {
-        if (!list.length) return "";
-        return (
-          '<div class="ue-group"><h3>' + titles[i] + "</h3>" +
-          list.map(({ c, e }) => {
-            const dateShort = (e.date || "").replace(" ٢٠٢٦", "");
-            const sub = [e.kind, dateShort].filter(Boolean).join(" • ") || e.title;
-            const inner =
-              '<span class="ue-ic">' + (c.icon || "📘") + "</span>" +
-              '<span class="ue-main"><b>' + escapeHTML(c.title) + "</b><small>" + escapeHTML(sub) + "</small></span>";
-            return c.id
-              ? '<a class="ue-row" style="--ca:' + c.accent + '" href="#c/' + c.id + '/plan">' + inner + '<span class="ue-go">←</span></a>'
-              : '<div class="ue-row static" style="--ca:' + c.accent + '">' + inner + "</div>";
-          }).join("") + "</div>"
-        );
-      }).join("");
+      '<div class="plan-head"><h2>📅 الامتحانات الجاية</h2><a class="ue-all" href="#exam-dates">كل المواعيد ←</a></div>' +
+      upcomingGroupsHTML(items, false);
+  }
+  function renderExamsPage() {
+    const el = $("#examsPage");
+    if (!el) return;
+    const items = collectUpcoming();
+    el.innerHTML = items.length
+      ? upcomingGroupsHTML(items, true)
+      : '<div class="hub-empty">📅 مفيش امتحانات جاية مسجلة دلوقتي<small>أول ما معاد يتأكد هيظهر هنا وعلى الرئيسية.</small></div>';
   }
   function renderHome() {
     renderUpcoming();
