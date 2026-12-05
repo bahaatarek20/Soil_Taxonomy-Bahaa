@@ -614,8 +614,8 @@
             <div class="cc-icon">${c.icon || "📘"}</div>
             <div class="cc-meta">
               ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
-              ${(c.statsChips || []).map((t) => `<span class="cc-stat">${escapeHTML(t)}</span>`).join("")}
-              ${(() => { const ex = activeExam(c); return ex ? `<span class="cc-alert">${escapeHTML(ex.card || ex.title)}</span>${ex.cardDate ? `<span class="cc-date">${escapeHTML(ex.cardDate)}</span>` : ""}` : ""; })()}
+              ${(() => { const ex = activeExam(c); return ex ? `<span class="cc-exam">${escapeHTML(ex.card || ex.title)}${ex.cardDate ? " • " + escapeHTML(ex.cardDate) : ""}</span>` : ""; })()}
+              ${(c.statsRow && c.statsRow.length) ? `<div class="cc-stats">${c.statsRow.map((sr) => `<span class="cc-cell">${sr.i} ${escapeHTML(sr.t)}</span>`).join("")}</div>` : ""}
             </div>
           </div>
           <div class="cc-inner">
