@@ -7146,17 +7146,6 @@
   window.SW.registerCourse({
     id: "soil-survey",
     defaultLecture: 1,
-  examAlert: {
-    title: "🎯 امتحان بكرة: عملي + شفوي",
-    date: "الأحد ٦ ديسمبر ٢٠٢٦ • ٨:٣٠ صباحاً",
-    expires: "2026-12-06T14:00:00+02:00",
-    note: "المطلوب السكاشن بس (٩ سكاشن). ذاكرهم بالترتيب من س١ لس٩: اقرأ ملخص السكشن، وبعده جرّب كويز العملي عليه. المحاضرات النظرية موجودة تحت عادي لو حبيت تراجع، بس مش مطلوبة في امتحان بكرة.",
-    links: [
-      { label: "س١", go: "summary/s1" }, { label: "س٢", go: "summary/s2" }, { label: "س٣", go: "summary/s3" },
-      { label: "س٤", go: "summary/s4" }, { label: "س٥", go: "summary/s5" }, { label: "س٦", go: "summary/s6" },
-      { label: "س٧", go: "summary/s7" }, { label: "س٨", go: "summary/s8" }, { label: "س٩", go: "summary/s9" }
-    ]
-  },
     hero: {
       eyebrow: "قسم الأراضي والمياه • كود 417 / 318 أرض • المنهج الكامل",
       title: "حصر وتصنيف وتقييم الأراضي<br><span>من أول المحاضرات لحد الفاينال والعملي والشفوي 🌱</span>",
