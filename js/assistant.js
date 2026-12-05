@@ -39,7 +39,7 @@
   const fab = document.createElement("button");
   fab.className = "ai-fab";
   fab.type = "button";
-  fab.innerHTML = "💬 اسأل المساعد";
+  fab.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> اسأل المساعد';
 
   const panel = document.createElement("section");
   panel.className = "ai-panel";
@@ -55,7 +55,7 @@
     <div class="ai-thumb" hidden></div>
     <form class="ai-form">
       <input type="file" accept="image/*" hidden>
-      <button type="button" class="ai-attach" title="أرفق صورة سؤال">📎</button>
+      <button type="button" class="ai-attach" title="أرفق صورة سؤال"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
       <textarea rows="1" placeholder="اكتب سؤالك في أي مادة…"></textarea>
       <button type="submit" class="ai-send">ابعت</button>
     </form>`;
@@ -86,7 +86,7 @@
   }
   function welcome() {
     if (log.children.length) return;
-    addMsg("bot", "أهلاً 👋 اسألني أي حاجة في المواد الخمسة — تعريف، قانون، مسألة، أو ابعت صورة السؤال. بجاوب من المادة وبقولك المصدر تحت.");
+    addMsg("bot", "أهلاً! اسألني أي حاجة في المواد الخمسة — تعريف، قانون، مسألة، أو ابعت صورة السؤال. بجاوب من المادة وبقولك المصدر تحت.");
     const c = currentCourse();
     if (c) { const h = document.createElement("div"); h.className = "ai-hint"; h.textContent = "هجاوب في سياق المادة اللي انت فاتحها دلوقتي"; log.appendChild(h); }
   }
@@ -131,9 +131,9 @@
       const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.reply) addMsg("bot", j.reply);
-      else addMsg("bot err", j.message || "حصلت مشكلة مؤقتة، جرّب تاني 🙏");
+      else addMsg("bot err", j.message || "حصلت مشكلة مؤقتة، جرّب تاني");
     } catch {
-      addMsg("bot err", "مفيش نت أو السيرفر مش متاح دلوقتي — جرّب تاني بعد شوية 🙏");
+      addMsg("bot err", "مفيش نت أو السيرفر مش متاح دلوقتي — جرّب تاني بعد شوية");
     } finally { typing.hidden = true; }
   });
 })();
