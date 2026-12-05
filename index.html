@@ -42,7 +42,7 @@
           </a>
           <a href="#lab" data-dtab="lab">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 15h9"/></svg>
-            <span>المختبر التفاعلي</span>
+            <span>المعمل</span>
           </a>
           <a href="#progress" data-dtab="progress">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
@@ -178,24 +178,24 @@
           <div class="filters" id="catFilters" hidden></div>
           <div class="course-grid" id="courseGrid"></div>
 
-          <!-- بانر المختبر التفاعلي -->
+          <!-- بانر المعمل -->
           <div class="lab-banner">
             <div class="lb-info">
-              <span class="chip water">المختبر التفاعلي للقسم</span>
+              <span class="chip water">المعمل</span>
               <h3>أدوات وحاسبات علمية للسكاشن والعملي</h3>
               <p class="muted">مثلث قوام التربة التفاعلي (USDA)، مصنّف الملوحة والصودية (EC / SAR / ESP)، حاسبة الوحدات السمادية، <b>حاسبة دليل ستوري (Storie Index)</b>، <b>حاسبة ريكييه (Pi)</b>، فحص الأرجيليك، ومحدد النطاق الحراري.</p>
             </div>
-            <a href="#lab" class="btn primary">افتح المختبر ←</a>
+            <a href="#lab" class="btn primary">افتح المعمل ←</a>
           </div>
         </section>
 
         <!-- =====================================================
-             2) المختبر التفاعلي للقسم
+             2) المعمل
              ===================================================== -->
-        <section id="view-lab" class="view" aria-label="المختبر التفاعلي">
+        <section id="view-lab" class="view" aria-label="المعمل">
           <div class="section-head">
-            <h2>المختبر التفاعلي — الأراضي والمياه</h2>
-            <p class="muted">أدوات دقيقة وسريعة لحل مسائل السكاشن والعملي والامتحانات بالخطوات.</p>
+            <h2>المعمل — الأراضي والمياه</h2>
+            <p class="muted">ده مش جزء من المنهج ولا عليه حفظ — ده معمل حسابات سريع بيساعدك في مسائل السكاشن والامتحانات: قوام التربة من نسب الرمل والطين والسلت، الملوحة والصودية من قراءة الـ EC، الوحدات السمادية للفدان، دليل ستوري، ومراجعة الآفاق والنطاق الحراري.<br>جرّبه وقت ما تحتاج تحسب حاجة من دول بدل ما تحسبها بإيدك.</p>
           </div>
           <div class="tools lab-grid" id="labTools"></div>
         </section>
@@ -276,6 +276,7 @@
             </div>
             <div class="plan-head">
               <h2>خطة المذاكرة</h2>
+              <div class="exam-alert" id="examAlert" hidden></div>
               <span class="muted" id="planTime"></span>
             </div>
             <ol class="plan" id="plan"></ol>
@@ -378,7 +379,7 @@
                 <div class="choice" id="catChoice"></div>
               </div>
               <div id="groupRow" hidden>
-                <h4 class="label">الجزء</h4>
+                <h4 class="label" id="grpWord">الجزء</h4>
                 <div class="filters" id="groupChoice"></div>
               </div>
               <div id="secRow" hidden>
@@ -530,7 +531,7 @@
     </a>
     <a href="#lab" data-dtab="lab">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
-      <span>المختبر</span>
+      <span>المعمل</span>
     </a>
     <a href="#progress" data-dtab="progress">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
