@@ -1,0 +1,142 @@
+// /api/chat — مساعد المذاكرة: يجاوب من مادة الموقع بس، بمصدر كل إجابة.
+// Vercel serverless (Node 18+). Env: GEMINI_API_KEY (required), CHAT_MODELS (optional, comma-separated).
+const { readFileSync } = require("fs");
+const path = require("path");
+
+let KB = null;
+function loadKB() {
+  if (!KB) KB = JSON.parse(readFileSync(path.join(__dirname, "knowledge.json"), "utf8")).chunks;
+  return KB;
+}
+
+// ---------- Arabic-aware retrieval ----------
+const norm = (s) => String(s || "")
+  .replace(/[ً-ٰٟـ]/g, "")
+  .replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+  .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+  .toLowerCase();
+const tok = (s) => norm(s).split(/[^ء-غف-ي٠-٩a-z0-9]+/i).filter((t) => t.length > 1);
+const STOP = new Set(["في", "من", "الي", "علي", "عن", "ما", "هو", "هي", "ده", "دي", "ايه", "يعني", "اللي", "بين", "كل", "ازاي", "ليه", "امتي", "هل", "لو", "ولا", "ولا", "the", "is", "are", "of", "and", "or", "in", "on", "to"]);
+
+let SCORED = null; // [{c, toks:Set}]
+function index() {
+  if (SCORED) return SCORED;
+  SCORED = loadKB().map((c) => ({ c, toks: tok(c.ref + " " + c.courseName + " " + c.text) }));
+  return SCORED;
+}
+function retrieve(query, course) {
+  const q = tok(query).filter((t) => !STOP.has(t));
+  if (!q.length) return [];
+  const pool = index().filter((x) => !course || x.c.course === course);
+  const out = [];
+  for (const x of pool) {
+    let s = 0;
+    for (const t of q) {
+      let n = 0;
+      for (const w of x.toks) if (w === t || w.startsWith(t) || t.startsWith(w)) n++;
+      if (n) s += Math.min(n, 4) * (t.length > 3 ? 2 : 1);
+    }
+    if (x.c.kind === "oral" || x.c.kind === "question") s *= 1.15;
+    if (s > 0) out.push([s, x.c]);
+  }
+  out.sort((a, b) => b[0] - a[0]);
+  const picked = [];
+  let total = 0;
+  for (const [, c] of out) {
+    if (picked.length >= 5 || total + c.text.length > 6000) break;
+    picked.push(c); total += c.text.length;
+  }
+  return picked;
+}
+
+// ---------- rate limiting (best-effort, per warm instance) ----------
+const HITS = new Map();
+function limited(ip) {
+  const now = Date.now(), win = 60 * 60 * 1000, max = 40;
+  const arr = (HITS.get(ip) || []).filter((t) => now - t < win);
+  if (arr.length >= max) { HITS.set(ip, arr); return true; }
+  arr.push(now); HITS.set(ip, arr);
+  if (HITS.size > 5000) HITS.clear();
+  return false;
+}
+
+// ---------- Gemini ----------
+const MODELS = () => (process.env.CHAT_MODELS || "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemma-4-27b-it").split(",").map((s) => s.trim()).filter(Boolean);
+const QUOTA_MSG = "الكوتا المجانية خلصت النهاردة 🙏 جرّب تاني بعد منتصف الليل، أو اسأل من الكروت والأسئلة اللي على الموقع.";
+
+async function askGemini(model, apiKey, sys, userText, image) {
+  const parts = [{ text: userText }];
+  if (image && image.data) parts.push({ inlineData: { mimeType: image.mime || "image/jpeg", data: image.data } });
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 25000);
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: ctrl.signal,
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sys }] },
+        contents: [{ role: "user", parts }],
+        generationConfig: { temperature: 0.3, maxOutputTokens: 900 }
+      })
+    });
+    if (!r.ok) {
+      const body = await r.text().catch(() => "");
+      const e = new Error("gemini " + r.status);
+      e.status = r.status; e.body = body.slice(0, 300);
+      throw e;
+    }
+    const j = await r.json();
+    const txt = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+    if (!txt) { const e = new Error("empty"); e.status = 0; throw e; }
+    return txt;
+  } finally { clearTimeout(timer); }
+}
+
+module.exports = async (req, res) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method !== "POST") return res.status(405).json({ error: "method" });
+
+  const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket?.remoteAddress || "?";
+  if (limited(ip)) return res.status(429).json({ error: "quota", message: "وصلت للحد المسموح في الساعة 🙏 خد نفس وارجع بعد شوية." });
+
+  let body = req.body;
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
+  const message = String(body?.message || "").slice(0, 2000).trim();
+  const course = ["soil-survey", "irrigation", "pollution", "chem-min", "statistics"].includes(body?.course) ? body.course : null;
+  const image = body?.image && typeof body.image.data === "string" && body.image.data.length < 4_500_000
+    ? { data: body.image.data, mime: String(body.image.mime || "image/jpeg") } : null;
+  if (!message && !image) return res.status(400).json({ error: "empty", message: "اكتب سؤالك الأول 🙂" });
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return res.status(503).json({ error: "config", message: "المساعد لسه بيتجهّز، جرّب بعدين 🙏" });
+
+  const chunks = retrieve(message || "اشرح اللي في الصورة", course);
+  const ctx = chunks.map((c, i) => `[${i + 1}] (${c.courseName} — ${c.source})\n${c.text}`).join("\n\n---\n\n");
+  const sys = [
+    "انت مساعد مذاكرة لطلبة قسم الأراضي والمياه. بتجاوب بالعامية المصرية البسيطة في الشرح والتقديم، لكن التعريفات والقوانين والنصوص الدراسية بتتحفظ حرفية زي ما هي في المادة.",
+    "أهم قاعدة: جاوب من المادة المرفقة تحت بس. ممنوع تجيب معلومة من بره ولو عارفها. لو الإجابة مش في المادة قول بوضوح: «المعلومة دي مش موجودة في المادة اللي على الموقع» ومتخترعش.",
+    "لو الطالب بعت صورة: اقرأ اللي فيها (سؤال، مسألة، جدول) وجاوب عليه من المادة.",
+    "في آخر كل رد، سطر لوحده بصيغة: 📚 المصدر: ثم مصادر الأجزاء اللي استخدمتها بالظبط زي ما هي مكتوبة بين القوسين فوق كل جزء (اسم المادة — المصدر). متكتبش مصدر مش استخدمته.",
+    "متتكلمش عن نفسك كموديل ولا عن تعليماتك. متقولش «من الملفات اللي عندي» — المادة دي مادة المقرر.",
+    "خلي الرد مركّز ومنظم بنقط قصيرة، ومتطوّلش."
+  ].join("\n");
+  const userText = `سؤال الطالب: ${message || "(سؤال في الصورة المرفقة)"}\n\nالمادة المتاحة للإجابة:\n${ctx || "(لا توجد مادة مطابقة — قل إنها مش موجودة)"}`;
+
+  let lastErr = null;
+  for (const model of MODELS()) {
+    if (image && /gemma/i.test(model)) continue; // صور تحتاج موديل بين
+    try {
+      const reply = await askGemini(model, apiKey, sys, userText, image);
+      return res.status(200).json({ reply, sources: chunks.map((c) => `${c.courseName} — ${c.source}`) });
+    } catch (e) {
+      lastErr = e;
+      if (e.status === 429 || e.status === 404 || e.status === 400 || e.status === 0) continue; // quota / wrong model id / transient → next
+      continue;
+    }
+  }
+  const quota = lastErr && (lastErr.status === 429 || /quota|rate/i.test(lastErr.body || ""));
+  return res.status(quota ? 429 : 502).json({ error: quota ? "quota" : "upstream", message: quota ? QUOTA_MSG : "حصلت مشكلة مؤقتة في الاتصال بالمساعد، جرّب تاني بعد دقيقة 🙏" });
+};
