@@ -1524,7 +1524,7 @@
       for (let n = 1; n <= 15; n++) items.push({ id: "m" + n, label: "م" + arD(n), fn: (c) => String(c.l).startsWith("موديل " + arD(n) + " •") });
       cats.push({ id: "oralq", label: "🗣 أسئلة الشفوي", word: "الموديل", items });
     } else {
-      const items = (C.cardFilters || []).map((f, i) => ({ id: f.id, label: "م" + arD(i + 1) + " • " + f.label, fn: f.filter || ((c) => String(c.l) === f.id) }));
+      const items = (C.cardFilters || []).map((f, i) => ({ id: f.id, label: f.label, fn: f.filter || ((c) => String(c.l) === f.id) }));
       cats.push({ id: "lec", label: "📖 المحاضرات", word: "المحاضرة", items, flat: true });
     }
     return cats;
