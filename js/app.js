@@ -945,7 +945,7 @@
   /* =========================================================
      4) الركن 1: المنهج (خطة • ملخص • مقارنات • كبسولة)
      ========================================================= */
-  function lecLabel(id) { if (id === "prac") return "🧪 عملي"; if (id === "app") return "🔧 الأجهزة"; return `م${id}`; }
+  function lecLabel(id) { if (id === "prac") return "🧪 عملي"; if (id === "app") return "🔧 الأجهزة"; if (typeof id === "string" && !/^\d+$/.test(id)) return id; return `م${id}`; }
 
   function renderStats() {
     const C = activeCourse;
