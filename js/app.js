@@ -1510,6 +1510,13 @@
       const pitems = [];
       for (let n = 1; n <= 9; n++) pitems.push({ id: "s" + n, label: "س" + arD(n), fn: (c) => c.l === "prac" && c.s === n });
       cats.push({ id: "prac", label: "🧪 السكاشن / العملي", word: "السكشن", items: pitems.filter((it) => (C.cards || []).some((c) => it.fn(c))) });
+    } else if (C.id === "statistics") {
+      const items = [];
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 11].forEach((n) => items.push({ id: "l" + n, label: "م" + arD(n), fn: (c) => c.l === n }));
+      cats.push({ id: "theory", label: "📖 المحاضرات", word: "المحاضرة", items });
+      const pitems = [];
+      for (let n = 1; n <= 9; n++) pitems.push({ id: "s" + n, label: "س" + arD(n), fn: (c) => c.l === "prac" && c.s === n });
+      cats.push({ id: "prac", label: "🧪 السكاشن / العملي", word: "السكشن", items: pitems.filter((it) => (C.cards || []).some((c) => it.fn(c))) });
     } else if (C.id === "irrigation") {
       cats.push({ id: "app", label: "🔧 الأجهزة بالصور", items: [], fn: (c) => c.l === "app" });
       const items = [];
