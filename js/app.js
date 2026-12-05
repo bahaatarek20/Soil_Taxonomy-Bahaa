@@ -296,6 +296,7 @@
 
   const SUB_TITLES = {
     home: "المقررات الدراسية",
+    hub: "مقررات الفرقة الأولى والثانية",
     lab: "المعمل",
     progress: "مستواك ونقاط الضعف",
     search: "البحث الشامل",
@@ -353,7 +354,7 @@
     $("#sideCourseWrap").hidden = !inCourse;
 
     $$("#deptTabs a, #sideDeptNav a").forEach((a) =>
-      a.classList.toggle("active", !inCourse && a.dataset.dtab === subName)
+      a.classList.toggle("active", !inCourse && (a.dataset.dtab === subName || (subName === "hub" && a.dataset.dtab === "home")))
     );
 
     if (!inCourse) {
@@ -443,6 +444,21 @@
       setNavMode(false, "home");
       showTopView("home");
       renderHome();
+      window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      return;
+    }
+
+    if (head === "hub") {
+      const which = parts[1] === "year" ? "year" : "dept";
+      const hubName = which === "year" ? "مقررات الفرقة الأولى والثانية" : "مقررات قسم أراضي";
+      activeCourse = null;
+      activeMeta = null;
+      applyAccent(null);
+      document.title = `${hubName} | ${SW.DEPT.name}`;
+      setNavMode(false, "hub");
+      $("#topCrumb").innerHTML = `<a href="#home">${SW.DEPT.name}</a><span class="sep">/</span><b>${hubName}</b>`;
+      showTopView("hub");
+      renderHub(which);
       window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
       return;
     }
@@ -577,6 +593,65 @@
      1) الصفحة الرئيسية — مواد قسم الأراضي والمياه
      ========================================================= */
 
+  const arDigits = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const courseCount = (n) =>
+    n === 1 ? "مقرر واحد" : n === 2 ? "مقرران" : n <= 10 ? `${arDigits(n)} مقررات` : `${arDigits(n)} مقرراً`;
+
+  const cardHTML = (c) => {
+      const p = getProgress(c.id);
+      const totalCardsC = c.stats?.cards || 0;
+      const pctKnown = totalCardsC ? Math.round((p.known.size / totalCardsC) * 100) : 0;
+      const bestVals = Object.values(p.best || {});
+      const bestScore = bestVals.length ? Math.max(...bestVals) : null;
+      return `
+      <article class="course-card ${c.ready ? "" : "soon"}" style="--ca:${c.accent}">
+        <div class="cc-banner">
+          <div class="cc-icon">${c.icon || "📘"}</div>
+          <div class="cc-meta">
+            ${(() => { const ex = activeExam(c); return ex ? `<span class="cc-exam">${escapeHTML(ex.card || ex.title)}</span>` : ""; })()}
+            ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
+            ${(c.statsRow && c.statsRow.length) ? `<div class="cc-stats">${c.statsRow.map((sr) => `<span class="cc-cell">${sr.i} ${escapeHTML(sr.t)}</span>`).join("")}</div>` : ""}
+          </div>
+        </div>
+        <div class="cc-inner">
+          <h3>${escapeHTML(c.title)} <small dir="ltr">${escapeHTML(c.en || "")}</small></h3>
+          <p>${escapeHTML(c.description || "")}</p>
+          <div class="cc-actions">
+            <a class="btn primary" href="#c/${c.id}/plan">افتح المقرر ←</a>
+            ${c.group ? "" : `<a class="btn ghost sm" href="#c/${c.id}/exams">امتحانات سابقة</a>
+            <a class="btn ghost sm" href="#c/${c.id}/practical">العملي</a>
+            <a class="btn ghost sm" href="#c/${c.id}/oral">شفوي</a>`}
+          </div>
+        </div>
+      </article>`;
+  };
+
+  function renderHub(which) {
+    const isYear = which === "year";
+    const list = SW.REGISTRY.filter((c) => (isYear ? !!c.group : !c.group));
+    const name = isYear ? (list.length ? list[0].group : "مقررات الفرقة الأولى والثانية") : "مقررات قسم أراضي";
+    $("#hubTitle").textContent = name;
+    $("#hubCount").textContent = courseCount(list.length);
+    const catEl = $("#catFilters");
+    if (!isYear) {
+      const cats = [...new Set(list.map((c) => c.category).filter(Boolean))];
+      if (cats.length > 1) {
+        catEl.hidden = false;
+        catEl.innerHTML = ["الكل", ...cats]
+          .map((c) => `<button class="fchip ${activeCategory === c ? "active" : ""}" data-cat="${escapeHTML(c)}">${escapeHTML(c)}</button>`)
+          .join("");
+      } else {
+        catEl.hidden = true;
+        activeCategory = "الكل";
+      }
+      const visible = list.filter((c) => activeCategory === "الكل" || c.category === activeCategory);
+      $("#hubGrid").innerHTML = visible.map(cardHTML).join("");
+    } else {
+      catEl.hidden = true;
+      $("#hubGrid").innerHTML = list.map(cardHTML).join("");
+    }
+  }
+
   // سكشن «الامتحانات الجاية» في الهوم — من نفس قائمة exams في الفهرس
   const examWhen = (e) => {
     const w = e.when || e.expires;
@@ -640,72 +715,33 @@
   }
   function renderHome() {
     renderUpcoming();
-    const ready = SW.REGISTRY.filter((c) => c.ready && !c.group);
-    const totalCards = ready.reduce((s, c) => s + (c.stats?.cards || 0), 0);
-    const totalQuestions = ready.reduce((s, c) => s + (c.stats?.questions || 0), 0);
-    const knownAll = ready.reduce((s, c) => s + getProgress(c.id).known.size, 0);
-    const wrongAll = ready.reduce((s, c) => s + getProgress(c.id).wrong.size, 0);
-
-
-
-    const cats = [...new Set(SW.REGISTRY.filter((c) => !c.group).map((c) => c.category).filter(Boolean))];
-    const catEl = $("#catFilters");
-    if (cats.length > 1) {
-      catEl.hidden = false;
-      const allCats = ["الكل", ...cats];
-      catEl.innerHTML = allCats
-        .map((c) => `<button class="fchip ${activeCategory === c ? "active" : ""}" data-cat="${escapeHTML(c)}">${escapeHTML(c)}</button>`)
-        .join("");
-    } else {
-      catEl.hidden = true;
-      activeCategory = "الكل";
-    }
-
-    const visible = SW.REGISTRY.filter((c) => !c.group && (activeCategory === "الكل" || c.category === activeCategory));
-    $("#coursesCount").textContent = "";
-
-    const cardHTML = (c) => {
-        const p = getProgress(c.id);
-        const totalCardsC = c.stats?.cards || 0;
-        const pctKnown = totalCardsC ? Math.round((p.known.size / totalCardsC) * 100) : 0;
-        const bestVals = Object.values(p.best || {});
-        const bestScore = bestVals.length ? Math.max(...bestVals) : null;
-        return `
-        <article class="course-card ${c.ready ? "" : "soon"}" style="--ca:${c.accent}">
-          <div class="cc-banner">
-            <div class="cc-icon">${c.icon || "📘"}</div>
-            <div class="cc-meta">
-              ${(() => { const ex = activeExam(c); return ex ? `<span class="cc-exam">${escapeHTML(ex.card || ex.title)}</span>` : ""; })()}
-              ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
-              ${(c.statsRow && c.statsRow.length) ? `<div class="cc-stats">${c.statsRow.map((sr) => `<span class="cc-cell">${sr.i} ${escapeHTML(sr.t)}</span>`).join("")}</div>` : ""}
-            </div>
-          </div>
-          <div class="cc-inner">
-            <h3>${escapeHTML(c.title)} <small dir="ltr">${escapeHTML(c.en || "")}</small></h3>
-            <p>${escapeHTML(c.description || "")}</p>
-            <div class="cc-actions">
-              <a class="btn primary" href="#c/${c.id}/plan">افتح المقرر ←</a>
-              ${c.group ? "" : `<a class="btn ghost sm" href="#c/${c.id}/exams">امتحانات سابقة</a>
-              <a class="btn ghost sm" href="#c/${c.id}/practical">العملي</a>
-              <a class="btn ghost sm" href="#c/${c.id}/oral">شفوي</a>`}
-            </div>
-          </div>
-        </article>`;
-    };
-    $("#courseGrid").innerHTML = visible.map(cardHTML).join("");
+    const deptCourses = SW.REGISTRY.filter((c) => !c.group);
     const yearCourses = SW.REGISTRY.filter((c) => c.group);
-    const ys = $("#yearSection");
-    if (ys) {
-      ys.hidden = !yearCourses.length;
-      $("#yearGrid").innerHTML = yearCourses.map(cardHTML).join("");
-    }
+    const groupName = yearCourses.length ? yearCourses[0].group : "مقررات الفرقة الأولى والثانية";
+    $("#coursesCount").textContent = "";
+    const secCard = (icon, title, count, href, accent) => `
+      <article class="course-card hub-card" style="--ca:${accent}">
+        <div class="cc-banner">
+          <div class="cc-icon">${icon}</div>
+        </div>
+        <div class="cc-inner">
+          <h3>${escapeHTML(title)}</h3>
+          <p>${courseCount(count)}</p>
+          <div class="cc-actions">
+            <a class="btn primary" href="${href}">افتح المقررات ←</a>
+          </div>
+        </div>
+      </article>`;
+    $("#homeSections").innerHTML =
+      secCard("🌍", "مقررات قسم أراضي", deptCourses.length, "#hub/dept", "#059669") +
+      (yearCourses.length ? secCard("🎓", groupName, yearCourses.length, "#hub/year", "#0f766e") : "");
   }
 
   $("#catFilters").addEventListener("click", (e) => {
     const b = e.target.closest("[data-cat]");
     if (!b) return;
     activeCategory = b.dataset.cat;
-    renderHome();
+    renderHub("dept");
   });
 
   $("#homeSearchForm").addEventListener("submit", (e) => {
@@ -1045,8 +1081,16 @@
      ========================================================= */
   function renderCourseBar() {
     if (!activeMeta) return;
+    const grp = activeMeta.group;
+    const backHref = grp ? "#hub/year" : "#hub/dept";
+    const backTxt = grp ? `→ ${grp}` : "→ مقررات قسم أراضي";
+    const bh = $("#backHomeBtn");
+    if (bh) {
+      bh.setAttribute("href", backHref);
+      bh.textContent = grp ? grp : "مقررات قسم أراضي";
+    }
     $("#courseBar").innerHTML = `
-      <a class="cb-back" href="#home">→ كل مواد القسم</a>
+      <a class="cb-back" href="${backHref}">${escapeHTML(backTxt)}</a>
       <div class="cb-title">
         <span class="cb-ic">${activeMeta.icon || "📘"}</span>
         <div><b>${escapeHTML(activeMeta.title)}</b><small dir="ltr">${escapeHTML(activeMeta.en || "")}</small></div>
