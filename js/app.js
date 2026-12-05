@@ -1371,7 +1371,9 @@
       const items = ["part1", "part2"].map((id) => { const f = cf(id); return f ? { id, label: id === "part1" ? "الجزء ١ (م١–م٥)" : "الجزء ٢ (م٦–م١٠)", fn: f.filter } : null; }).filter(Boolean);
       for (let n = 1; n <= 10; n++) items.push({ id: String(n), label: "م" + arD(n), fn: num(n) });
       cats.push({ id: "theory", label: "📖 المحاضرات", word: "المحاضرة", items });
-      cats.push({ id: "prac", label: "🧪 السكاشن / العملي", word: "السكشن", items: [], fn: (c) => c.l === "prac" });
+      const pitems = [];
+      for (let n = 1; n <= 9; n++) pitems.push({ id: "s" + n, label: "س" + arD(n), fn: (c) => c.l === "prac" && c.s === n });
+      cats.push({ id: "prac", label: "🧪 السكاشن / العملي", word: "السكشن", items: pitems.filter((it) => (C.cards || []).some((c) => it.fn(c))) });
     } else if (C.id === "irrigation") {
       cats.push({ id: "app", label: "🔧 الأجهزة بالصور", items: [], fn: (c) => c.l === "app" });
       const items = [];
@@ -1620,7 +1622,10 @@
     const C = activeCourse;
     const st = getProgress(C.id, C.defaultLecture);
     const cats = quizCatsOf(C);
-    const cat = activeCat(C);
+    const needPick = cats.length > 1 && !quiz.cat && !quiz.wrongOnly;
+    const cat = needPick ? { ...cats[0], groups: [], sections: [] } : activeCat(C);
+    $("#quizRest").hidden = needPick;
+    $("#pickHint").hidden = !needPick;
 
     // صف الأقسام — يظهر فقط لو فيه أكتر من قسم
     $("#catRow").hidden = cats.length < 2;
@@ -1636,7 +1641,7 @@
     $("#groupRow").hidden = !groups.length;
     if (groups.length) {
       if (quiz.group !== "all" && !groups.some((g) => g.id === quiz.group)) quiz.group = "all";
-      $("#groupChoice").innerHTML = [`<button class="fchip ${quiz.group === "all" ? "active" : ""}" data-group="all">الكل</button>`,
+      $("#groupChoice").innerHTML = [
         ...groups.map((g) => `<button class="fchip ${quiz.group === g.id ? "active" : ""}" data-group="${g.id}">${g.label}</button>`)].join("");
     }
 
@@ -1649,7 +1654,7 @@
       $("#secWord").textContent = cat.secWord || "المحاضرة";
       const gw = $("#grpWord"); if (gw) gw.textContent = cat.groupWord || "الجزء";
       quiz.secs.forEach((id) => { if (!secs.some((s) => s.id === id)) quiz.secs.delete(id); });
-      $("#sectionChoice").innerHTML = [`<button class="fchip ${quiz.secs.size === 0 ? "active" : ""}" data-sec="all">الكل</button>`,
+      $("#sectionChoice").innerHTML = [
         ...secsShown.map((s) => `<button class="fchip ${quiz.secs.has(s.id) ? "active" : ""}" data-sec="${s.id}">${s.label}</button>`)].join("");
     }
 
@@ -1713,7 +1718,7 @@
   });
   $("#groupChoice").addEventListener("click", (e) => {
     const b = e.target.closest("[data-group]"); if (!b) return;
-    quiz.group = b.dataset.group; quiz.secs = new Set();
+    quiz.group = quiz.group === b.dataset.group ? "all" : b.dataset.group; quiz.secs = new Set();
     renderSetup();
   });
   $("#sectionChoice").addEventListener("click", (e) => {
