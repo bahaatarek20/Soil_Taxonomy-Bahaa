@@ -323,6 +323,21 @@
     if (e.key === "Escape" && document.body.classList.contains("drawer-open")) setDrawer(false);
   });
 
+  function courseHas(C, sub) {
+    if (!C) return true;
+    switch (sub) {
+      case "summary": return (C.lectures || []).length > 0;
+      case "comparisons": return (C.comparisons || []).length > 0 || (C.compareGroups || []).length > 0;
+      case "numbers": return (C.golden || []).length > 0;
+      case "cards": return (C.cards || []).length > 0;
+      case "quiz": return (C.questions || []).length > 0;
+      case "exams": return (C.pastExams || []).length > 0;
+      case "practical": { const P = C.practical || {}; return (P.experiments || []).length > 0 || (P.equipment || []).length > 0; }
+      case "oral": { const O = C.oral || {}; const L = O.lectures || {}; return (L.qa || []).length > 0 || (L.tf || []).length > 0 || (O.sections || []).length > 0; }
+      default: return true;
+    }
+  }
+
   function setNavMode(inCourse, subName) {
     updateSidebarStreak();
     $("#deptTabs").hidden = inCourse;
@@ -377,6 +392,15 @@
         a.classList.toggle("active", a.dataset.sub === subName);
       });
     }
+
+    $$("#sideCourseNav a[data-sub], #studySubbar a[data-sub], #quizSubbar a[data-sub]").forEach((a) => {
+      a.style.display = courseHas(activeCourse, a.dataset.sub) ? "" : "none";
+    });
+    const ctabSub = { cards: "cards", quiz: "quiz", practical: "practical", oral: "oral" };
+    $$("#courseTabs a[data-ctab]").forEach((a) => {
+      const s = ctabSub[a.dataset.ctab];
+      a.style.display = !s || courseHas(activeCourse, s) ? "" : "none";
+    });
   }
 
   $("#cmdSearchBtn").addEventListener("click", () => { location.hash = "#search"; });
@@ -1229,7 +1253,7 @@
     const list = C.comparisons || [];
     const wrap = $("#comparisonsWrap");
     if (!list.length) {
-      wrap.innerHTML = `<div class="empty"><div class="big">🔗</div><h3>المقارنات قريباً</h3><p>جاري تجهيز جداول المقارنة والربط للمادة دي.</p></div>`;
+      wrap.innerHTML = `<div class="empty"><div class="big">🔗</div><h3>المادة دي مفيهاش مقارنات</h3><p>ماتريال المادة دي مفيهوش جداول مقارنة — كل المحتوى المتاح موجود في باقي الأقسام.</p></div>`;
       return;
     }
     wrap.innerHTML = list.map((cmp, i) => `
@@ -1750,8 +1774,8 @@
       listEl.innerHTML = `
         <div class="empty">
           <div class="big">📂</div>
-          <h3>بانتظار رفع امتحانات السنين السابقة للمادة دي</h3>
-          <p class="muted">أول ما نضيف امتحانات الفاينال والميدتيرم السابقة لـ <b>${escapeHTML(activeMeta.title)}</b>، النظام الذكي هيحسبلك عدد مرات تكرار كل سؤال ويرتبهم من الأكثر أهمية وتكراراً — من غير ما نسيب ولا سؤال واحد.</p>
+          <h3>مفيش امتحانات سابقة متاحة للمادة دي</h3>
+          <p class="muted">المتاح لـ <b>${escapeHTML(activeMeta.title)}</b> حاليًا: بنك الأسئلة التفاعلي بإجابات فورية.</p>
           <div class="result-actions"><a class="btn primary sm" href="#c/${C.id}/quiz">✍️ جرّب بنك الأسئلة التفاعلي دلوقتي</a></div>
         </div>`;
       return;
@@ -1963,7 +1987,7 @@
 
     if (!part || (!part.summary && !(part.qa || []).length)) {
       sumEl.hidden = true;
-      listEl.innerHTML = `<div class="empty"><div class="big">🎙️</div><h3>محتوى الجزء ده قيد التجهيز</h3><p class="muted">هيتضاف قريباً ملخص مستقل وأسئلة الشفوي المتوقعة بالكلمات المفتاحية.</p></div>`;
+      listEl.innerHTML = `<div class="empty"><div class="big">🎙️</div><h3>مفيش محتوى متاح في الجزء ده</h3><p class="muted">المادة دي مفيهاش محتوى شفوي في القسم ده — المحتوى المتاح موجود في باقي الأقسام.</p></div>`;
       return;
     }
 
