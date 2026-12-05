@@ -609,6 +609,7 @@
               ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
               ${(c.statsChips || []).map((t) => `<span class="cc-stat">${escapeHTML(t)}</span>`).join("")}
               ${c.examTomorrow ? `<span class="cc-alert">${escapeHTML(c.examTomorrow)}</span>` : ""}
+              ${c.examDate ? `<span class="cc-date">${escapeHTML(c.examDate)}</span>` : ""}
             </div>
           </div>
           <div class="cc-inner">
@@ -1039,7 +1040,7 @@
     if (eaEl) {
       if (ea) {
         eaEl.hidden = false;
-        eaEl.innerHTML = '<div class="ea-title">' + ea.title + '</div><p>' + ea.note + '</p><div class="ea-chips">' +
+        eaEl.innerHTML = '<div class="ea-title"><span>' + ea.title + '</span>' + (ea.date ? '<span class="ea-date">' + ea.date + '</span>' : '') + '</div><p>' + ea.note + '</p><div class="ea-chips">' +
           (ea.links || []).map((l) => '<a class="fchip" href="#c/' + C.id + '/' + l.go + '">' + l.label + '</a>').join("") + '</div>';
       } else eaEl.hidden = true;
     }
