@@ -174,7 +174,7 @@ mark {
   box-shadow: 0 6px 16px rgba(6, 95, 70, 0.22);
   flex-shrink: 0;
 }
-.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.4; gap: 2px; }
 .brand-text b { font-size: 1.06rem; font-weight: 900; letter-spacing: -0.01em; }
 .brand-text small { font-size: 0.73rem; color: var(--muted); font-weight: 600; }
 
@@ -785,7 +785,7 @@ main#app {
 }
 .course-card.add-more .cc-icon { color: var(--water); font-weight: 900; margin-bottom: 0.2rem; }
 
-/* بانر المختبر */
+/* بانر المعمل */
 .lab-banner {
   background: linear-gradient(135deg, var(--surface) 0%, var(--water-soft) 100%);
   border: 1px solid color-mix(in srgb, var(--water) 28%, var(--border));
@@ -1850,3 +1850,11 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- تنبيه امتحان بكرة ---------- */
+.exam-alert { margin: 10px 0 14px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--accent, #059669); background: color-mix(in srgb, var(--accent, #059669) 7%, var(--card, #fff)); }
+.exam-alert .ea-title { font-weight: 900; font-size: 1.02rem; margin-bottom: 4px; }
+.exam-alert p { margin: 0 0 10px; font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+.exam-alert .ea-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-alert { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; }
+.dark .cc-alert { color: #fca5a5; background: rgba(185,28,28,.15); border-color: rgba(248,113,113,.35); }
