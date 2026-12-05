@@ -577,7 +577,7 @@
      1) الصفحة الرئيسية — مواد قسم الأراضي والمياه
      ========================================================= */
   function renderHome() {
-    const ready = SW.REGISTRY.filter((c) => c.ready);
+    const ready = SW.REGISTRY.filter((c) => c.ready && !c.group);
     const totalCards = ready.reduce((s, c) => s + (c.stats?.cards || 0), 0);
     const totalQuestions = ready.reduce((s, c) => s + (c.stats?.questions || 0), 0);
     const knownAll = ready.reduce((s, c) => s + getProgress(c.id).known.size, 0);
@@ -585,7 +585,7 @@
 
 
 
-    const cats = [...new Set(SW.REGISTRY.map((c) => c.category).filter(Boolean))];
+    const cats = [...new Set(SW.REGISTRY.filter((c) => !c.group).map((c) => c.category).filter(Boolean))];
     const catEl = $("#catFilters");
     if (cats.length > 1) {
       catEl.hidden = false;
@@ -598,11 +598,10 @@
       activeCategory = "الكل";
     }
 
-    const visible = SW.REGISTRY.filter((c) => activeCategory === "الكل" || c.category === activeCategory);
+    const visible = SW.REGISTRY.filter((c) => !c.group && (activeCategory === "الكل" || c.category === activeCategory));
     $("#coursesCount").textContent = "";
 
-    $("#courseGrid").innerHTML =
-      visible.map((c) => {
+    const cardHTML = (c) => {
         const p = getProgress(c.id);
         const totalCardsC = c.stats?.cards || 0;
         const pctKnown = totalCardsC ? Math.round((p.known.size / totalCardsC) * 100) : 0;
@@ -623,13 +622,20 @@
             <p>${escapeHTML(c.description || "")}</p>
             <div class="cc-actions">
               <a class="btn primary" href="#c/${c.id}/plan">افتح المقرر ←</a>
-              <a class="btn ghost sm" href="#c/${c.id}/exams">امتحانات سابقة</a>
+              ${c.group ? "" : `<a class="btn ghost sm" href="#c/${c.id}/exams">امتحانات سابقة</a>
               <a class="btn ghost sm" href="#c/${c.id}/practical">العملي</a>
-              <a class="btn ghost sm" href="#c/${c.id}/oral">شفوي</a>
+              <a class="btn ghost sm" href="#c/${c.id}/oral">شفوي</a>`}
             </div>
           </div>
         </article>`;
-      }).join("");
+    };
+    $("#courseGrid").innerHTML = visible.map(cardHTML).join("");
+    const yearCourses = SW.REGISTRY.filter((c) => c.group);
+    const ys = $("#yearSection");
+    if (ys) {
+      ys.hidden = !yearCourses.length;
+      $("#yearGrid").innerHTML = yearCourses.map(cardHTML).join("");
+    }
   }
 
   $("#catFilters").addEventListener("click", (e) => {
