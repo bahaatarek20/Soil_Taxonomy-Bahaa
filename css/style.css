@@ -1869,7 +1869,7 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 }
 
 /* ---------- تنبيه امتحان بكرة ---------- */
-.exam-alert { margin: 10px 0 14px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--accent, #059669); background: color-mix(in srgb, var(--accent, #059669) 7%, var(--card, #fff)); }
+.exam-alert { color: #064e3b; margin: 10px 0 14px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--accent, #059669); background: color-mix(in srgb, var(--accent, #059669) 7%, var(--card, #fff)); }
 .exam-alert .ea-title { font-weight: 900; font-size: 1.02rem; margin-bottom: 4px; }
 .exam-alert p { margin: 0 0 10px; font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
 .exam-alert .ea-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1888,8 +1888,9 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 .ea-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
 .ea-date {
   display: inline-block;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  color: #064e3b;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(5, 150, 105, 0.35);
   border-radius: 999px;
   padding: 0.1rem 0.6rem;
   font-size: 0.78rem;
