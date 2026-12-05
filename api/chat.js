@@ -138,5 +138,5 @@ module.exports = async (req, res) => {
     }
   }
   const quota = lastErr && (lastErr.status === 429 || /quota|rate/i.test(lastErr.body || ""));
-  return res.status(quota ? 429 : 502).json({ error: quota ? "quota" : "upstream", message: quota ? QUOTA_MSG : "حصلت مشكلة مؤقتة في الاتصال بالمساعد، جرّب تاني بعد دقيقة", debug: lastErr ? { st: lastErr.status, b: lastErr.body || String(lastErr.message||"") } : null });
+  return res.status(quota ? 429 : 502).json({ error: quota ? "quota" : "upstream", message: quota ? QUOTA_MSG : "حصلت مشكلة مؤقتة في الاتصال بالمساعد، جرّب تاني بعد دقيقة" });
 };
