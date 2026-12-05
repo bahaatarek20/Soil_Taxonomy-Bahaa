@@ -1369,6 +1369,20 @@ details.sec[open] .chev { transform: rotate(180deg); color: var(--clay); }
 .exam-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; margin-bottom: 1.05rem; }
 .exam-stats:empty { display: none; }
 
+/* مدخل اختبار السنين السابقة + منتقي نطاق الاختبار التفاعلي */
+.scope-line { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: -0.35rem 0 1rem; }
+.exam-entry { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 1.1rem 1.15rem; box-shadow: var(--shadow-sm); margin-bottom: 1rem; }
+.exam-entry .filters { margin-bottom: 0.6rem; }
+.exam-entry-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.7rem; }
+.exam-entry .muted { margin: 0.55rem 0 0; }
+.exam-archive { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.exam-archive > summary { list-style: none; cursor: pointer; padding: 1rem 1.15rem; font-family: var(--font-head); font-weight: 800; }
+.exam-archive > summary::-webkit-details-marker { display: none; }
+.exam-archive > summary:hover { background: var(--surface-2); }
+.exam-archive-head { display: flex; justify-content: flex-end; padding: 0.6rem 1.15rem 0; }
+.exam-archive .filters { padding: 0 1.15rem; }
+.exam-archive #examList { padding: 0 1.15rem 1rem; }
+
 .exam-card { background: var(--surface); border: 1px solid var(--border); border-right: 4px solid var(--border-strong); border-radius: 15px; margin-bottom: 0.75rem; box-shadow: var(--shadow-sm); overflow: hidden; }
 .exam-card.tier-high { border-right-color: var(--danger); }
 .exam-card.tier-mid { border-right-color: var(--ochre); }
