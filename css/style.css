@@ -136,6 +136,7 @@ mark {
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  scrollbar-width: thin;
   background: var(--surface);
   border-left: 1px solid var(--border);
   padding: 1.15rem 0.9rem 1rem;
@@ -370,6 +371,7 @@ mark {
 
 .mob-brand { display: none; }
 .mob-only { display: none; }
+.icon-btn.mob-only { display: none; }
 
 .crumb {
   display: flex;
@@ -967,6 +969,13 @@ main#app {
 /* =========================================================
    3) الملخصات والمقارنات
    ========================================================= */
+.sum-toggle { display: flex; gap: 0.6rem; margin-bottom: 0.9rem; }
+.sum-toggle button {
+  flex: 1; padding: 0.6rem 1rem; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--surface); font-family: var(--font-head); font-weight: 800; font-size: 0.95rem;
+  color: var(--muted); cursor: pointer; transition: all 0.15s ease;
+}
+.sum-toggle button.active { background: var(--clay); border-color: var(--clay); color: #fff; }
 .seg {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -1598,6 +1607,7 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 
   .mob-brand { display: flex; }
   .mob-only { display: grid; }
+  .icon-btn.mob-only { display: grid; }
   .top-streak.mob-only { display: inline-flex; }
   .crumb, .cmd-search { display: none; }
   .topbar {
@@ -1642,6 +1652,7 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
     scroll-snap-type: x proximity;
   }
   .subbar::-webkit-scrollbar { display: none; }
+  .subbar { padding-inline-end: 1.6rem; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 1.6rem); mask-image: linear-gradient(to right, transparent 0, #000 1.6rem); }
   .subbar a, .subbar button {
     flex: 1 0 auto;
     scroll-snap-align: start;
@@ -1683,7 +1694,8 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 
   main#app { padding: 1.1rem 1rem 5.9rem; }
   .foot { padding-bottom: 5.5rem; }
-  .toast { bottom: calc(5.2rem + env(safe-area-inset-bottom)); max-width: calc(100vw - 2rem); text-align: center; }
+  .toast { bottom: auto; top: calc(4.6rem + env(safe-area-inset-top)); transform: translate(-50%, -160%); max-width: calc(100vw - 2rem); text-align: center; }
+  .toast.show { transform: translate(-50%, 0); }
   .pillars-strip { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -1821,4 +1833,4 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
+   }
