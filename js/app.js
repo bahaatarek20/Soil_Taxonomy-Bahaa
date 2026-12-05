@@ -576,7 +576,66 @@
   /* =========================================================
      1) الصفحة الرئيسية — مواد قسم الأراضي والمياه
      ========================================================= */
+
+  // سكشن «الامتحانات الجاية» في الهوم — من نفس قائمة exams في الفهرس
+  const examWhen = (e) => {
+    const w = e.when || e.expires;
+    return w ? new Date(w).getTime() : 0;
+  };
+  const cairoYMD = (t) => {
+    const s = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t));
+    const [y, m, d] = s.split("-").map(Number);
+    return { y, m, d };
+  };
+  // بداية الأسبوع (السبت) لتوقيت القاهرة
+  const weekBucket = (t) => {
+    const { y, m, d } = cairoYMD(t);
+    const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0=أحد .. 6=سبت
+    const sinceSat = (dow + 1) % 7;
+    return Date.UTC(y, m - 1, d) - sinceSat * 86400000;
+  };
+  function renderUpcoming() {
+    const el = $("#upcomingExams");
+    if (!el) return;
+    const now = Date.now();
+    const items = [];
+    SW.REGISTRY.forEach((c) =>
+      (c.exams || []).forEach((e) => {
+        if (e.expires && now > new Date(e.expires).getTime()) return; // اللي فات بيختفي لوحده
+        items.push({ c, e });
+      })
+    );
+    if (!items.length) { el.hidden = true; el.innerHTML = ""; return; }
+    items.sort((a, b) => examWhen(a.e) - examWhen(b.e));
+    const wbNow = weekBucket(now);
+    const buckets = [[], [], []];
+    items.forEach((it) => {
+      const diff = Math.round((weekBucket(examWhen(it.e)) - wbNow) / (7 * 86400000));
+      buckets[diff <= 0 ? 0 : diff === 1 ? 1 : 2].push(it);
+    });
+    const titles = ["هذا الأسبوع", "الأسبوع الجاي", "بعد كده"];
+    el.hidden = false;
+    el.innerHTML =
+      '<div class="plan-head"><h2>📅 الامتحانات الجاية</h2></div>' +
+      buckets.map((list, i) => {
+        if (!list.length) return "";
+        return (
+          '<div class="ue-group"><h3>' + titles[i] + "</h3>" +
+          list.map(({ c, e }) => {
+            const dateShort = (e.date || "").replace(" ٢٠٢٦", "");
+            const sub = [e.kind, dateShort].filter(Boolean).join(" • ") || e.title;
+            return (
+              '<a class="ue-row" style="--ca:' + c.accent + '" href="#c/' + c.id + '/plan">' +
+              '<span class="ue-ic">' + (c.icon || "📘") + "</span>" +
+              '<span class="ue-main"><b>' + escapeHTML(c.title) + "</b><small>" + escapeHTML(sub) + "</small></span>" +
+              '<span class="ue-go">←</span></a>'
+            );
+          }).join("") + "</div>"
+        );
+      }).join("");
+  }
   function renderHome() {
+    renderUpcoming();
     const ready = SW.REGISTRY.filter((c) => c.ready && !c.group);
     const totalCards = ready.reduce((s, c) => s + (c.stats?.cards || 0), 0);
     const totalQuestions = ready.reduce((s, c) => s + (c.stats?.questions || 0), 0);
