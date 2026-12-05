@@ -289,7 +289,7 @@
 
   const SUB_TITLES = {
     home: "المقررات الدراسية",
-    lab: "المختبر التفاعلي",
+    lab: "المعمل",
     progress: "مستواك ونقاط الضعف",
     search: "البحث الشامل",
     plan: "خطة المذاكرة",
@@ -444,7 +444,7 @@
       activeCourse = null;
       activeMeta = null;
       applyAccent(null);
-      document.title = `المختبر التفاعلي | ${SW.DEPT.name}`;
+      document.title = `المعمل | ${SW.DEPT.name}`;
       setNavMode(false, "lab");
       showTopView("lab");
       if (!labMounted) {
@@ -607,6 +607,7 @@
             <div class="cc-icon">${c.icon || "📘"}</div>
             <div class="cc-meta">
               ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
+              ${c.examTomorrow ? `<span class="cc-alert">${escapeHTML(c.examTomorrow)}</span>` : ""}
             </div>
           </div>
           <div class="cc-inner">
@@ -1005,6 +1006,14 @@
       <p>${C.hero.desc}</p>
       <div class="scope">${(C.hero.chips || []).map((ch) => `<span class="chip ${ch.type}">${ch.text}</span>`).join("")}</div>`;
 
+    const ea = C.examAlert, eaEl = $("#examAlert");
+    if (eaEl) {
+      if (ea) {
+        eaEl.hidden = false;
+        eaEl.innerHTML = '<div class="ea-title">' + ea.title + '</div><p>' + ea.note + '</p><div class="ea-chips">' +
+          (ea.links || []).map((l) => '<a class="fchip" href="#c/' + C.id + '/' + l.go + '">' + l.label + '</a>').join("") + '</div>';
+      } else eaEl.hidden = true;
+    }
     renderStats();
     const total = C.plan.reduce((s, p) => s + p.time, 0);
     const left = C.plan.filter((p) => !st.plan.has(p.id)).reduce((s, p) => s + p.time, 0);
@@ -1555,12 +1564,15 @@
 
     // صف المحاضرات / الموديلات — اختيار متعدد
     const secs = (cat.sections || []).filter((s) => !s.group || quiz.group === "all" || s.group === quiz.group);
-    $("#secRow").hidden = !secs.length;
-    if (secs.length) {
+    const basePool4Count = C.questions.filter(cat.base || (() => true));
+    const secsShown = secs.filter((s) => !s.filter || basePool4Count.some(s.filter));
+    $("#secRow").hidden = !secsShown.length;
+    if (secsShown.length) {
       $("#secWord").textContent = cat.secWord || "المحاضرة";
+      const gw = $("#grpWord"); if (gw) gw.textContent = cat.groupWord || "الجزء";
       quiz.secs.forEach((id) => { if (!secs.some((s) => s.id === id)) quiz.secs.delete(id); });
       $("#sectionChoice").innerHTML = [`<button class="fchip ${quiz.secs.size === 0 ? "active" : ""}" data-sec="all">الكل</button>`,
-        ...secs.map((s) => `<button class="fchip ${quiz.secs.has(s.id) ? "active" : ""}" data-sec="${s.id}">${s.label}</button>`)].join("");
+        ...secsShown.map((s) => `<button class="fchip ${quiz.secs.has(s.id) ? "active" : ""}" data-sec="${s.id}">${s.label}</button>`)].join("");
     }
 
     // ملخص النطاق + زرار الأخطاء
@@ -2079,7 +2091,7 @@
           <p class="muted">أول ما تترفع ملفات العملي لـ <b>${escapeHTML(activeMeta.title)}</b> هتلاقي هنا كل تجربة بالخطوات المرقّمة والحسابات وأهم الملاحظات العملية.</p>
           <div class="result-actions">
             <button type="button" class="btn primary sm" data-jump-prac="calculators">⚙️ جرّب حاسبات المادة دلوقتي</button>
-            <a class="btn ghost sm" href="#lab">🧪 المختبر التفاعلي للقسم</a>
+            <a class="btn ghost sm" href="#lab">🧪 المعمل</a>
           </div>
         </div>`;
 
@@ -2108,7 +2120,7 @@
           <div class="big">🧰</div>
           <h3>دليل الأجهزة والأدوات المعملية قيد التجهيز</h3>
           <p class="muted">هيتضاف هنا صور الأجهزة والأدوات المعملية بأسمائها بالعربي والإنجليزي (مع النطق الصوتي) وطريقة استخدامها خطوة بخطوة.</p>
-          <div class="result-actions"><a class="btn primary sm" href="#lab">🧪 افتح المختبر التفاعلي للقسم</a></div>
+          <div class="result-actions"><a class="btn primary sm" href="#lab">🧪 افتح المعمل</a></div>
         </div>`;
 
     // 3) حاسبات المادة
@@ -2117,7 +2129,7 @@
       if (activeMeta && activeMeta.tools && activeMeta.tools.length) {
         SWLab.mount($("#pracTools"), activeMeta.tools);
       } else {
-        $("#pracTools").innerHTML = `<div class="empty"><div class="big">🧪</div><h3>جرّب حاسبات القسم الكاملة</h3><p class="muted">مثلث القوام، الملوحة والصودية، وحاسبة التسميد في المختبر التفاعلي.</p><div class="result-actions"><a class="btn primary sm" href="#lab">افتح المختبر ←</a></div></div>`;
+        $("#pracTools").innerHTML = `<div class="empty"><div class="big">🧪</div><h3>جرّب حاسبات القسم الكاملة</h3><p class="muted">مثلث القوام، الملوحة والصودية، وحاسبة التسميد في المعمل.</p><div class="result-actions"><a class="btn primary sm" href="#lab">افتح المعمل ←</a></div></div>`;
       }
     }
   }
@@ -2206,7 +2218,7 @@
   });
   $("#printOral").addEventListener("click", () => printAllDetailsIn("#oralList"));
 
-  /* ---------- تسجيل نشاط المذاكرة التلقائي عند التفاعل مع الملخصات والامتحانات والمختبر ---------- */
+  /* ---------- تسجيل نشاط المذاكرة التلقائي عند التفاعل مع الملخصات والامتحانات والمعمل ---------- */
   ["#lecture", "#examList", "#oralList", "#comparisonsWrap"].forEach((sel) => {
     const el = $(sel);
     if (el) el.addEventListener("click", (e) => { if (e.target.closest("summary")) touchStreak(); });
