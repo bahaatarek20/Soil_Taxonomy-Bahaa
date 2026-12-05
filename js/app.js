@@ -1346,14 +1346,6 @@
     const C = activeCourse;
     if (!C) return;
     $("#capsuleNote").innerHTML = C.capsuleNote || "أهم الأرقام والشروط والحدود في المادة.";
-    const toolsWrap = $("#courseTools");
-    if (activeMeta && activeMeta.tools && activeMeta.tools.length) {
-      toolsWrap.hidden = false;
-      SWLab.mount(toolsWrap, activeMeta.tools);
-    } else {
-      toolsWrap.hidden = true;
-      toolsWrap.innerHTML = "";
-    }
     $("#golden").innerHTML = (C.golden || []).map((g) => `
       <div class="gcard">
         <h3>${g.title}</h3>
