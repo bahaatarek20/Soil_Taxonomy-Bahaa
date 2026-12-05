@@ -945,7 +945,7 @@
   /* =========================================================
      4) الركن 1: المنهج (خطة • ملخص • مقارنات • كبسولة)
      ========================================================= */
-  function lecLabel(id) { return id === "prac" ? "🧪 عملي" : `م${id}`; }
+  function lecLabel(id) { if (id === "prac") return "🧪 عملي"; if (id === "app") return "🔧 الأجهزة"; return `م${id}`; }
 
   function renderStats() {
     const C = activeCourse;
@@ -1355,6 +1355,9 @@
     $("#cardTag2").textContent = tag;
     $("#cardFront").textContent = c.f;
     $("#cardBack").textContent = c.b;
+    const fimg = $("#cardFrontImg"), bimg = $("#cardBackImg");
+    if (fimg) { if (c.img) { fimg.src = c.img; fimg.hidden = false; } else { fimg.hidden = true; fimg.removeAttribute("src"); } }
+    if (bimg) { if (c.img) { bimg.src = c.img; bimg.hidden = false; } else { bimg.hidden = true; bimg.removeAttribute("src"); } }
     $("#deckCount").textContent = `${cards.i + 1} / ${cards.deck.length}`;
     const enTerm = extractEnglish(c.f);
     $("#cardSpeak").hidden = !enTerm;
