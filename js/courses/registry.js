@@ -140,6 +140,29 @@
       stats: {},
       tools: [],
       ready: true
+    },
+    {
+      id: "chem-min",
+      title: "كيمياء ومعادن",
+      en: "Soil Chemistry & Minerals",
+      icon: "🧪",
+      category: "كيمياء ومعادن",
+      group: "مقررات الفرقة الأولى والثانية",
+      accent: "#7c3aed",
+      accentDark: "#a78bfa",
+      status: "الجزء الكيميائي • ميدتيرم",
+      statsRow: [
+        { i: "📖", t: "٣ محاضرات" },
+        { i: "🃏", t: "٦٥ كارت" },
+        { i: "✅", t: "٥٨ سؤال" }
+      ],
+      exams: [],
+      description: "الجزء الكيميائي من المقرر: ملخصات م١ م٢ م٣ وجداول مقارنة وكروت وأسئلة.",
+      hasLab: false,
+      file: "js/courses/chem-min.js",
+      stats: { cards: 65, questions: 58 },
+      tools: [],
+      ready: true
     }
   ];
 
