@@ -543,11 +543,7 @@
     const knownAll = ready.reduce((s, c) => s + getProgress(c.id).known.size, 0);
     const wrongAll = ready.reduce((s, c) => s + getProgress(c.id).wrong.size, 0);
 
-    $("#deptStats").innerHTML = `
-      <div class="stat"><span class="sv">${ready.length}</span><span class="sl">مادة متاحة الآن</span></div>
-      <div class="stat"><span class="sv">${knownAll}<small>/${totalCards}</small></span><span class="sl">كارت حافظه</span></div>
-      <div class="stat"><span class="sv">${totalQuestions}</span><span class="sl">سؤال اختبار</span></div>
-      <div class="stat"><span class="sv">${wrongAll}</span><span class="sl">سؤال للمراجعة</span></div>`;
+
 
     const cats = [...new Set(SW.REGISTRY.map((c) => c.category).filter(Boolean))];
     const catEl = $("#catFilters");
@@ -563,7 +559,7 @@
     }
 
     const visible = SW.REGISTRY.filter((c) => activeCategory === "الكل" || c.category === activeCategory);
-    $("#coursesCount").textContent = `${ready.length} مادة جاهزة للمذاكرة • وباقي مواد القسم بتتضاف تباعاً`;
+    $("#coursesCount").textContent = "";
 
     $("#courseGrid").innerHTML =
       visible.map((c) => {
@@ -578,23 +574,11 @@
             <div class="cc-icon">${c.icon || "📘"}</div>
             <div class="cc-meta">
               ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
-              ${bestScore != null ? `<span class="cc-best">🏆 ${bestScore}%</span>` : ""}
             </div>
           </div>
           <div class="cc-inner">
             <h3>${escapeHTML(c.title)} <small dir="ltr">${escapeHTML(c.en || "")}</small></h3>
             <p>${escapeHTML(c.description || "")}</p>
-            <div class="cc-counts">
-              <span>📖 ${c.stats?.lectures || 0} محاضرات</span>
-              ${c.stats?.sections ? `<span>🧪 ${c.stats.sections} سكاشن</span>` : ""}
-              <span>🃏 ${c.stats?.cards || 0} كارت</span>
-              <span>✍️ ${c.stats?.questions || 0} سؤال</span>
-              ${c.stats?.exams ? `<span>🔥 ${c.stats.exams} امتحانات فاينال</span>` : `<span>🎙️ شفوي ومقارنات</span>`}
-            </div>
-            <div class="cc-prog">
-              <div class="bar"><i style="width:${pctKnown}%"></i></div>
-              <small>أتممت حفظ ${p.known.size} من ${totalCardsC} كارت (${pctKnown}%)</small>
-            </div>
             <div class="cc-actions">
               <a class="btn primary" href="#c/${c.id}/plan">افتح المقرر ←</a>
               <a class="btn ghost sm" href="#c/${c.id}/exams">امتحانات سابقة</a>
@@ -603,18 +587,7 @@
             </div>
           </div>
         </article>`;
-      }).join("") +
-      `<article class="course-card add-more">
-        <div class="cc-inner">
-          <div class="cc-icon">＋</div>
-          <h3>باقي مقررات قسم الأراضي والمياه قريباً</h3>
-          <p>اكتمل مقرر «حصر وتصنيف وتقييم الأراضي» بالكامل (محاضرات + عملي + شفوي + امتحانات سابقة)، وجاري إضافة باقي مقررات القسم تباعاً (كيمياء، فيزياء، خصوبة، ري وصرف، استصلاح...).</p>
-          <div class="cc-counts">
-            <span>🤍 مجاناً لوجه الله</span>
-            <span>📱 تعمل بدون نت</span>
-          </div>
-        </div>
-      </article>`;
+      }).join("");
   }
 
   $("#catFilters").addEventListener("click", (e) => {
