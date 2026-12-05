@@ -1,4 +1,4 @@
-const CACHE = "soil-water-v41";
+const CACHE = "soil-water-v42";
 const CORE = [
   "./",
   "./index.html",
@@ -9,7 +9,8 @@ const CORE = [
   "./js/courses/soil-survey.js",
   "./js/courses/statistics.js",
   "./js/lab.js",
-  "./js/app.js"
+  "./js/app.js",
+  "./js/assistant.js"
 ];
 
 self.addEventListener("install", (e) => {
