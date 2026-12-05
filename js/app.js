@@ -981,6 +981,34 @@
      ========================================================= */
   function lecLabel(id) { if (id === "prac") return "🧪 عملي"; if (id === "app") return "🔧 الأجهزة"; if (typeof id === "string" && !/^\d+$/.test(id)) return id; return `م${id}`; }
 
+  // سطر المصدر — كل سؤال/كارت متتبع لملف المادة اللي جاي منه
+  function arD(n) { return String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]); }
+  function srcLabel(C, q) {
+    if (!C || !q) return "";
+    if (C.id === "soil-survey") {
+      if (q.s) return "من ملف السكشن " + arD(String(q.s).replace(/\D/g, ""));
+      const l = q.l != null ? q.l : q.lecture;
+      if (l === "prac") return "من ملف العملي والسكاشن";
+      if (typeof l === "number") return "من ملف المحاضرة " + arD(l);
+    } else if (C.id === "irrigation") {
+      if (q.l === "app") return "من ملف الأجهزة والعدد";
+      if (typeof q.m === "number") return q.l === "oral" ? "من ملف موديل الشفوي " + arD(q.m) : "من ملف موديل السكشن " + arD(q.m);
+    } else if (C.id === "pollution") {
+      if (typeof q.l === "number") return "من ملف المحاضرة " + arD(q.l);
+      if (typeof q.l === "string") {
+        const lec = (C.lectures || []).find((x) => typeof x.title === "string" && x.title.includes(q.l));
+        if (lec && typeof lec.id === "number") return "من ملف المحاضرة " + arD(lec.id);
+      }
+    }
+    return "";
+  }
+  function srcLine(C, q, withSubject) {
+    const sl = srcLabel(C, q);
+    if (!sl) return "";
+    const subj = withSubject && activeMeta && activeMeta.id === C.id ? " • " + activeMeta.title : "";
+    return "📄 المصدر: " + sl + subj;
+  }
+
   function renderStats() {
     const C = activeCourse;
     const st = getProgress(C.id, C.defaultLecture);
@@ -1392,7 +1420,7 @@
     cards.flipped = false;
     flash.classList.remove("flipped");
     flash.classList.toggle("is-known", st.known.has(c.idx));
-    const tag = `${lecLabel(c.l)}${st.known.has(c.idx) ? " • ✓ حافظها" : ""}`;
+    const tag = `${srcLabel(C, c) || lecLabel(c.l)}${st.known.has(c.idx) ? " • ✓ حافظها" : ""}`;
     $("#cardTag").textContent = tag;
     $("#cardTag2").textContent = tag;
     $("#cardFront").textContent = c.f;
@@ -1756,7 +1784,8 @@
     const ex = $("#qExplain");
     ex.hidden = false;
     ex.className = "explain " + (ok ? "good" : "bad");
-    ex.innerHTML = `<b>${ok ? "✓ إجابة صح! " : "✗ مش دي. "}</b>${escapeHTML(q.e)}`;
+    const qSrc = srcLine(C, q, true);
+    ex.innerHTML = `<b>${ok ? "✓ إجابة صح! " : "✗ مش دي. "}</b>${escapeHTML(q.e)}${qSrc ? `<div class="src-line">${escapeHTML(qSrc)}</div>` : ""}`;
     const nb = $("#nextQ");
     nb.hidden = false;
     nb.textContent = quiz.i + 1 < quiz.list.length ? "السؤال اللي بعده ←" : "شوف النتيجة 🏁";
@@ -1879,6 +1908,8 @@
         a: ex.a,
         e: stripHTML(ex.modelAnswer) || ("سؤال ورد في: " + (ex.years || []).join("، ")),
         years: ex.years || [],
+        s: ex.s,
+        m: ex.m,
         isPast: true,
         idx: "past-" + idx
       }));
@@ -2011,6 +2042,7 @@
               ${ex.o ? `<ul class="ex-opts">${ex.o.map((opt, oi) => `<li class="${oi === ex.a ? "right" : ""}">${oi === ex.a ? "✓ " : ""}${escapeHTML(opt)}</li>`).join("")}</ul>` : ""}
               ${ansText ? `<div class="ex-ans">${ansText}</div>` : ""}
               ${(ex.keywords || []).length ? `<div class="kw-row"><span>🔑 كلمات مفتاحية:</span>${ex.keywords.map((k) => `<span class="kw">${escapeHTML(k)}</span>`).join("")}</div>` : ""}
+              ${srcLine(C, ex, true) ? `<div class="src-line">${escapeHTML(srcLine(C, ex, true))}</div>` : ""}
             </div>
           </details>`;
         }).join("")
