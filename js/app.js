@@ -618,7 +618,7 @@
           <p>${escapeHTML(c.description || "")}</p>
           <div class="cc-actions">
             <a class="btn primary" href="#c/${c.id}/plan">افتح المقرر ←</a>
-            ${c.group ? "" : `<a class="btn ghost sm" href="#c/${c.id}/exams">امتحانات سابقة</a>
+            ${(c.group || c.bare) ? "" : `<a class="btn ghost sm" href="#c/${c.id}/exams">امتحانات سابقة</a>
             <a class="btn ghost sm" href="#c/${c.id}/practical">العملي</a>
             <a class="btn ghost sm" href="#c/${c.id}/oral">شفوي</a>`}
           </div>
@@ -648,7 +648,9 @@
       $("#hubGrid").innerHTML = visible.map(cardHTML).join("");
     } else {
       catEl.hidden = true;
-      $("#hubGrid").innerHTML = list.map(cardHTML).join("");
+      $("#hubGrid").innerHTML = list.length
+        ? list.map(cardHTML).join("")
+        : `<div class="hub-empty">🌱 لسه ما اتضافش حاجة هنا<small>أول ما مقررات الفرقة الأولى والتانية تتضاف هتلاقيها في المكان ده.</small></div>`;
     }
   }
 
@@ -734,7 +736,7 @@
       </article>`;
     $("#homeSections").innerHTML =
       secCard("🌍", "مقررات قسم أراضي", deptCourses.length, "#hub/dept", "#059669") +
-      (yearCourses.length ? secCard("🎓", groupName, yearCourses.length, "#hub/year", "#0f766e") : "");
+      secCard("🎓", groupName, yearCourses.length, "#hub/year", "#0f766e");
   }
 
   $("#catFilters").addEventListener("click", (e) => {
