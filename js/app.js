@@ -2130,10 +2130,9 @@
           <div class="big">🧪</div>
           <h3>تجارب السكاشن قيد الإضافة</h3>
           <p class="muted">أول ما تترفع ملفات العملي لـ <b>${escapeHTML(activeMeta.title)}</b> هتلاقي هنا كل تجربة بالخطوات المرقّمة والحسابات وأهم الملاحظات العملية.</p>
-          <div class="result-actions">
+          ${(activeMeta && activeMeta.tools && activeMeta.tools.length) ? `<div class="result-actions">
             <button type="button" class="btn primary sm" data-jump-prac="calculators">⚙️ جرّب حاسبات المادة دلوقتي</button>
-            <a class="btn ghost sm" href="#lab">🧪 المعمل</a>
-          </div>
+          </div>` : ""}
         </div>`;
 
     // 2) دليل الأجهزة والأدوات المعملية بالصور
@@ -2161,7 +2160,6 @@
           <div class="big">🧰</div>
           <h3>دليل الأجهزة والأدوات المعملية قيد التجهيز</h3>
           <p class="muted">هيتضاف هنا صور الأجهزة والأدوات المعملية بأسمائها بالعربي والإنجليزي (مع النطق الصوتي) وطريقة استخدامها خطوة بخطوة.</p>
-          <div class="result-actions"><a class="btn primary sm" href="#lab">🧪 افتح المعمل</a></div>
         </div>`;
 
     // 3) حاسبات المادة
@@ -2170,7 +2168,7 @@
       if (activeMeta && activeMeta.tools && activeMeta.tools.length) {
         SWLab.mount($("#pracTools"), activeMeta.tools);
       } else {
-        $("#pracTools").innerHTML = `<div class="empty"><div class="big">🧪</div><h3>جرّب حاسبات القسم الكاملة</h3><p class="muted">مثلث القوام، الملوحة والصودية، وحاسبة التسميد في المعمل.</p><div class="result-actions"><a class="btn primary sm" href="#lab">افتح المعمل ←</a></div></div>`;
+        $("#pracTools").innerHTML = `<div class="empty"><div class="big">🧪</div><h3>مفيش حاسبات خاصة بالمقرر ده لسه</h3></div>`;
       }
     }
   }
