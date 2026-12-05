@@ -158,7 +158,7 @@
       en: "Soil Chemistry & Minerals",
       icon: "🧪",
       category: "كيمياء ومعادن",
-      group: "مقررات الفرقة الأولى والثانية",
+      bare: true,
       accent: "#7c3aed",
       accentDark: "#a78bfa",
       status: "الجزء الكيميائي • ميدتيرم",
