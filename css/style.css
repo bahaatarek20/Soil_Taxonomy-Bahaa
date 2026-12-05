@@ -1961,3 +1961,14 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 @media (max-width: 480px) {
   .ea-date { font-size: 0.72rem; padding: 0.08rem 0.5rem; }
 }
+
+/* منتقي الكروت: اختيارين كبار */
+.card-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.8rem; }
+.card-cats:has(> :only-child) { grid-template-columns: 1fr; }
+.cat-big { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.85rem 0.5rem; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-family: var(--font-head); cursor: pointer; text-align: center; }
+.cat-big b { font-size: 1rem; font-weight: 900; }
+.cat-big small { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+.cat-big.active { background: var(--clay); border-color: var(--clay); color: #fff; }
+.cat-big.active small { color: rgba(255, 255, 255, 0.85); }
+.card-items { margin-bottom: 0.6rem; }
+@media (max-width: 480px) { .cat-big b { font-size: 0.92rem; } }
