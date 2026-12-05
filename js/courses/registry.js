@@ -161,7 +161,7 @@
       bare: true,
       accent: "#7c3aed",
       accentDark: "#a78bfa",
-      status: "الجزء الكيميائي • ميدتيرم",
+      status: "جزء كيميا • ميدتيرم",
       statsRow: [
         { i: "📖", t: "٣ محاضرات" },
         { i: "🃏", t: "٦٥ كارت" },
@@ -181,7 +181,7 @@
           expires: "2026-12-06T23:59:00+02:00"
         }
       ],
-      description: "الجزء الكيميائي من المقرر: ملخصات م١ م٢ م٣ وجداول مقارنة وكروت وأسئلة.",
+      description: "جزء كيميا من المقرر: ملخصات م١ م٢ م٣ وجداول مقارنة وكروت وأسئلة.",
       hasLab: false,
       file: "js/courses/chem-min.js",
       stats: { cards: 65, questions: 58 },
