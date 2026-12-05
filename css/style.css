@@ -1011,7 +1011,13 @@ main#app {
 .layer-body p { color: var(--text-2); font-size: 0.89rem; margin-bottom: 0.72rem; }
 .layer-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
-.layer.bedrock { --hz: #64748b; align-items: center; background: var(--surface-2); }
+.layer.plan-rest { background: transparent; border-style: dashed; }
+.plan-rest details { width: 100%; }
+.plan-rest summary { cursor: pointer; font-family: var(--font-head); font-weight: 800; font-size: 0.88rem; color: var(--muted); padding: 0.4rem 0.2rem; list-style: none; }
+.plan-rest summary::before { content: "▸ "; }
+.plan-rest details[open] summary::before { content: "▾ "; }
+.plan-rest-list { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.bedrock { --hz: #64748b; align-items: center; background: var(--surface-2); }
 .layer.bedrock h3 { margin: 0; font-size: 0.98rem; color: var(--text-2); }
 .layer.bedrock.reached { --hz: var(--moss); background: var(--moss-soft); border-color: var(--moss); }
 .layer.bedrock.reached h3 { color: var(--moss); }
