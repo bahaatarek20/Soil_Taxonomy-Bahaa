@@ -508,10 +508,13 @@
           examState.tier = "all";
           examState.year = "all";
           examState.showAll = false;
+          examState.part = "all";
+          examState.lec = "all";
+          examState.qtype = "all";
           oralState.tab = "lectures";
           oralState.hideAnswers = false;
           pracState.tab = "experiments";
-          quiz.scope = course.quizScopes[0] ? course.quizScopes[0].id : "all";
+          resetQuizSelection();
           showQuizPane("setup");
         }
         if (sub === "plan") renderPlan();
@@ -529,7 +532,13 @@
         if (sub === "numbers") { renderCapsule(); touchStreak(); }
         if (sub === "cards") { renderCards(); touchStreak(); }
         if (sub === "quiz") {
-          if (arg) presetQuiz(arg);
+          if (pendingPool) {
+            const p = pendingPool, o = pendingOpts;
+            pendingPool = null; pendingOpts = null;
+            showQuizPane("setup");
+            startQuiz(p, o);
+          }
+          else if (arg) presetQuiz(arg);
           else if (!$("#quizSetup").hidden) renderSetup();
         }
         if (sub === "exams") { renderExams(); touchStreak(); }
@@ -1474,62 +1483,118 @@
   /* =========================================================
      6) الركن 3: الاختبارات + النظام الذكي لامتحانات السنين السابقة
      ========================================================= */
-  const quiz = { scope: "exam", count: 15, list: [], i: 0, score: 0, wrongNow: [], answered: false, timerId: null, secsLeft: 0 };
+  const quiz = { cat: null, group: "all", secs: new Set(), wrongOnly: false, scope: "all", count: 15, list: [], i: 0, score: 0, wrongNow: [], answered: false, timerId: null, secsLeft: 0 };
   const COUNTS = [10, 15, 25, 0];
+  let pendingPool = null, pendingOpts = null;
 
-  function allScopes(C) {
-    const scopes = [
-      ...(C.quizScopes || [{ id: "all", label: "📚 كل الأسئلة", sub: "شامل", filter: () => true }])
-    ];
-    const pastMcq = (C.pastExams || []).filter((ex) => Array.isArray(ex.o) && ex.o.length >= 2 && typeof ex.a === "number");
-    if (pastMcq.length) {
-      scopes.push({ id: "past", label: "🔥 أسئلة السنين السابقة", sub: "أسئلة امتحانات سابقة" });
-    }
-    scopes.push({ id: "wrong", label: "📌 أخطائي", sub: "الأسئلة اللي غلطت فيها" });
-    return scopes;
+  function quizCatsOf(C) {
+    if (Array.isArray(C.quizCats) && C.quizCats.length) return C.quizCats;
+    return [{ id: "all", label: "📚 كل الأسئلة", sub: "شامل", base: () => true }];
   }
 
-  function scopePool(C, scopeId) {
-    const st = getProgress(C.id, C.defaultLecture);
-    if (scopeId === "past") {
-      return (C.pastExams || [])
-        .filter((ex) => Array.isArray(ex.o) && ex.o.length >= 2 && typeof ex.a === "number")
-        .map((ex, idx) => ({
-          l: ex.lecture || "سابق",
-          q: ex.q,
-          o: ex.o,
-          a: ex.a,
-          e: stripHTML(ex.modelAnswer) || ("سؤال ورد في: " + (ex.years || []).join("، ")),
-          years: ex.years || [],
-          isPast: true,
-          idx: "past-" + idx
-        }));
+  function resetQuizSelection() {
+    quiz.cat = null; quiz.group = "all"; quiz.secs = new Set(); quiz.wrongOnly = false;
+  }
+
+  function activeCat(C) {
+    const cats = quizCatsOf(C);
+    let cat = cats.find((c) => c.id === quiz.cat && C.questions.some(c.base || (() => true)));
+    if (!cat) { cat = cats.find((c) => C.questions.some(c.base || (() => true))) || cats[0]; quiz.cat = cat.id; }
+    return cat;
+  }
+
+  function currentPool(C) {
+    const cat = activeCat(C);
+    let pool = C.questions.map((q, idx) => ({ ...q, idx })).filter(cat.base || (() => true));
+    if (cat.groups && quiz.group !== "all") {
+      const g = cat.groups.find((x) => x.id === quiz.group);
+      if (g) pool = pool.filter(g.filter);
     }
-    const all = C.questions.map((q, idx) => ({ ...q, idx }));
-    if (scopeId === "wrong") return all.filter((q) => st.wrong.has(q.idx));
-    const found = (C.quizScopes || []).find((s) => s.id === scopeId);
-    if (found && found.filter) return all.filter(found.filter);
-    return all;
+    if (cat.sections && quiz.secs.size) {
+      const fs = cat.sections.filter((s) => quiz.secs.has(s.id)).map((s) => s.filter);
+      pool = pool.filter((q) => fs.some((f) => f(q)));
+    }
+    if (quiz.wrongOnly) {
+      const st = getProgress(C.id, C.defaultLecture);
+      pool = pool.filter((q) => st.wrong.has(q.idx));
+    }
+    return pool;
+  }
+
+  function scopeId() {
+    if (quiz.wrongOnly) return "wrong";
+    let id = quiz.cat || "all";
+    if (quiz.group !== "all") id += "/" + quiz.group;
+    if (quiz.secs.size) id += ":" + [...quiz.secs].sort().join(",");
+    return id;
   }
 
   function renderSetup() {
     const C = activeCourse;
     const st = getProgress(C.id, C.defaultLecture);
-    const scopes = allScopes(C);
-    if (!scopes.some((s) => s.id === quiz.scope)) quiz.scope = scopes[0].id;
-    $("#scopeChoice").innerHTML = scopes.map((s) => {
-      const n = scopePool(C, s.id).length;
-      const best = st.best[s.id] != null && s.id !== "wrong" ? `<em>🏆 ${st.best[s.id]}%</em>` : "";
-      return `<button class="opt-card ${quiz.scope === s.id ? "active" : ""}" data-scope="${s.id}" ${n ? "" : "disabled"}>
-        <b>${s.label}</b><small>${s.sub} • ${n} سؤال</small>${best}</button>`;
+    const cats = quizCatsOf(C);
+    const cat = activeCat(C);
+
+    // صف الأقسام — يظهر فقط لو فيه أكتر من قسم
+    $("#catRow").hidden = cats.length < 2;
+    $("#catChoice").innerHTML = cats.map((c) => {
+      const n = C.questions.filter(c.base || (() => true)).length;
+      const best = st.best[c.id] != null ? `<em>🏆 ${st.best[c.id]}%</em>` : "";
+      return `<button class="opt-card ${quiz.cat === c.id ? "active" : ""}" data-cat="${c.id}" ${n ? "" : "disabled"}>
+        <b>${c.label}</b><small>${c.sub} • ${n} سؤال</small>${best}</button>`;
     }).join("");
+
+    // صف الأجزاء (لو القسم متقسم لجزأين)
+    const groups = cat.groups || [];
+    $("#groupRow").hidden = !groups.length;
+    if (groups.length) {
+      if (quiz.group !== "all" && !groups.some((g) => g.id === quiz.group)) quiz.group = "all";
+      $("#groupChoice").innerHTML = [`<button class="fchip ${quiz.group === "all" ? "active" : ""}" data-group="all">الكل</button>`,
+        ...groups.map((g) => `<button class="fchip ${quiz.group === g.id ? "active" : ""}" data-group="${g.id}">${g.label}</button>`)].join("");
+    }
+
+    // صف المحاضرات / الموديلات — اختيار متعدد
+    const secs = (cat.sections || []).filter((s) => !s.group || quiz.group === "all" || s.group === quiz.group);
+    $("#secRow").hidden = !secs.length;
+    if (secs.length) {
+      $("#secWord").textContent = cat.secWord || "المحاضرة";
+      quiz.secs.forEach((id) => { if (!secs.some((s) => s.id === id)) quiz.secs.delete(id); });
+      $("#sectionChoice").innerHTML = [`<button class="fchip ${quiz.secs.size === 0 ? "active" : ""}" data-sec="all">الكل</button>`,
+        ...secs.map((s) => `<button class="fchip ${quiz.secs.has(s.id) ? "active" : ""}" data-sec="${s.id}">${s.label}</button>`)].join("");
+    }
+
+    // ملخص النطاق + زرار الأخطاء
+    const pool = currentPool(C);
+    const wrongN = C.questions.map((q, idx) => ({ ...q, idx })).filter(cat.base || (() => true)).filter((q) => st.wrong.has(q.idx)).length;
+    const wc = $("#wrongChip");
+    wc.hidden = wrongN === 0;
+    wc.classList.toggle("active", quiz.wrongOnly);
+    wc.textContent = `📌 أخطائي بس (${wrongN})`;
+    $("#scopeSummary").innerHTML = `النطاق المختار: <b>${pool.length} سؤال</b>`;
+
     $("#countChoice").innerHTML = COUNTS.map((c) =>
       `<button class="fchip ${quiz.count === c ? "active" : ""}" data-count="${c}">${c || "الكل"}</button>`).join("");
+    $("#startQuiz").disabled = pool.length === 0;
   }
 
   function presetQuiz(arg) {
     showQuizPane("setup");
-    if (activeCourse && allScopes(activeCourse).some((s) => s.id === arg)) quiz.scope = arg;
+    const C = activeCourse;
+    resetQuizSelection();
+    if (!C) { renderSetup(); return; }
+    if (arg === "past") { location.hash = `#c/${C.id}/exams`; return; }
+    if (arg === "wrong") { quiz.wrongOnly = true; renderSetup(); return; }
+    if (arg !== "all") {
+      const cats = quizCatsOf(C);
+      const cat = cats.find((c) => c.id === arg);
+      if (cat) quiz.cat = cat.id;
+      else {
+        for (const c of cats) {
+          const s = (c.sections || []).find((x) => x.id === arg || x.id === "l" + arg);
+          if (s) { quiz.cat = c.id; quiz.group = s.group || "all"; quiz.secs = new Set([s.id]); break; }
+        }
+      }
+    }
     renderSetup();
   }
 
@@ -1551,11 +1616,25 @@
     t.classList.toggle("low", quiz.secsLeft <= 60);
   }
 
-  $("#scopeChoice").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-scope]"); if (!b) return;
-    quiz.scope = b.dataset.scope;
+  $("#catChoice").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cat]"); if (!b) return;
+    quiz.cat = b.dataset.cat; quiz.group = "all"; quiz.secs = new Set();
     renderSetup();
   });
+  $("#groupChoice").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-group]"); if (!b) return;
+    quiz.group = b.dataset.group; quiz.secs = new Set();
+    renderSetup();
+  });
+  $("#sectionChoice").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sec]"); if (!b) return;
+    const id = b.dataset.sec;
+    if (id === "all") quiz.secs.clear();
+    else if (quiz.secs.has(id)) quiz.secs.delete(id);
+    else quiz.secs.add(id);
+    renderSetup();
+  });
+  $("#wrongChip").addEventListener("click", () => { quiz.wrongOnly = !quiz.wrongOnly; renderSetup(); });
   $("#countChoice").addEventListener("click", (e) => {
     const b = e.target.closest("[data-count]"); if (!b) return;
     quiz.count = +b.dataset.count;
@@ -1569,12 +1648,13 @@
     return { tier: "once", n, label: "📄 ورد مرة" };
   }
 
-  function startQuiz(customPool) {
+  function startQuiz(customPool, opts) {
     const C = activeCourse;
-    let pool = customPool || scopePool(C, quiz.scope);
+    let pool = customPool || currentPool(C);
     pool = C.keepOrder ? pool.slice() : shuffle(pool);
-    if (!pool.length) { toast("مفيش أسئلة هنا 👌"); return; }
+    if (!pool.length) { toast("مفيش أسئلة في النطاق ده 👌"); return; }
     if (!customPool && quiz.count) pool = pool.slice(0, quiz.count);
+    quiz.scope = customPool ? ((opts && opts.scopeId) || "past") : scopeId();
     quiz.list = pool.map((q) => {
       const isTF = q.o === C.tf || (q.o.length === 2 && q.o[0].includes("صح"));
       const order = isTF ? [0, 1] : shuffle(q.o.map((_, i) => i));
@@ -1582,7 +1662,7 @@
     });
     quiz.i = 0; quiz.score = 0; quiz.wrongNow = [];
     stopQuizTimer();
-    const timed = $("#timerToggle").checked;
+    const timed = opts && typeof opts.timed === "boolean" ? opts.timed : $("#timerToggle").checked;
     $("#qTimer").hidden = !timed;
     if (timed) {
       quiz.secsLeft = quiz.list.length * 45;
@@ -1739,7 +1819,7 @@
     renderSetup();
   });
   $("#retryQuiz").addEventListener("click", () => { showQuizPane("setup"); renderSetup(); });
-  $("#reviewWrong").addEventListener("click", () => { quiz.scope = "wrong"; quiz.count = 0; startQuiz(); });
+  $("#reviewWrong").addEventListener("click", () => { quiz.wrongOnly = true; quiz.count = 0; if (!quiz.cat && activeCourse) activeCat(activeCourse); startQuiz(); });
   $("#shareResult").addEventListener("click", async (e) => {
     const text = e.currentTarget.dataset.share;
     if (!text) return;
@@ -1755,7 +1835,82 @@
   });
 
   /* ---------- محرك امتحانات السنين السابقة + التكرار الذكي ---------- */
-  const examState = { tier: "all", year: "all", showAll: false };
+  const examState = { tier: "all", year: "all", showAll: false, part: "all", lec: "all", qtype: "all" };
+
+  function exIsMcq(ex) { return Array.isArray(ex.o) && ex.o.length >= 2 && typeof ex.a === "number"; }
+  function exType(C, ex) {
+    if (!exIsMcq(ex) || ex.type === "essay") return "essay";
+    if (ex.type === "tf" || (C.tf && ex.o === C.tf) || (ex.o.length === 2 && String(ex.o[0]).includes("صح"))) return "tf";
+    return "mcq";
+  }
+
+  // بنك اختبار السنين السابقة — أسئلة اختيارية/صح-غلط فقط (المقالي للتصفح في الأرشيف)
+  function examPool(C, ignoreFilters) {
+    const cats = quizCatsOf(C);
+    const cat = cats.find((c) => c.id === examState.part);
+    return (C.pastExams || [])
+      .filter(exIsMcq)
+      .filter((ex) => {
+        if (ignoreFilters) return true;
+        if (examState.qtype !== "all" && exType(C, ex) !== examState.qtype) return false;
+        if (cat && !(cat.base || (() => true))({ l: ex.lecture, m: ex.m })) return false;
+        if (cat && examState.lec !== "all") {
+          const s = (cat.sections || []).find((x) => x.id === examState.lec);
+          if (s && !s.filter({ l: ex.lecture, m: ex.m })) return false;
+        }
+        return true;
+      })
+      .map((ex, idx) => ({
+        l: ex.lecture != null ? ex.lecture : "سابق",
+        q: ex.q,
+        o: ex.o,
+        a: ex.a,
+        e: stripHTML(ex.modelAnswer) || ("سؤال ورد في: " + (ex.years || []).join("، ")),
+        years: ex.years || [],
+        isPast: true,
+        idx: "past-" + idx
+      }));
+  }
+
+  function renderExamEntry(C, raw) {
+    const mcqTotal = raw.filter(exIsMcq).length;
+    const essayCount = raw.length - mcqTotal;
+    const cats = quizCatsOf(C);
+
+    // منتقي القسم — يظهر فقط لو فيه أكتر من قسم عنده أسئلة سنين
+    const catCounts = cats.map((c) => ({ c, n: raw.filter(exIsMcq).filter((ex) => (c.base || (() => true))({ l: ex.lecture, m: ex.m })).length }));
+    $("#examPartRow").hidden = cats.length < 2;
+    if (examState.part !== "all" && !cats.some((c) => c.id === examState.part)) examState.part = "all";
+    $("#examPartFilters").innerHTML = [`<button class="fchip ${examState.part === "all" ? "active" : ""}" data-epart="all">كل الأقسام</button>`,
+      ...catCounts.map(({ c, n }) => `<button class="fchip ${examState.part === c.id ? "active" : ""}" data-epart="${c.id}">${c.label} <small>${n}</small></button>`)].join("");
+
+    // منتقي المحاضرة / الموديل — بيتبع القسم المختار
+    const cat = cats.find((c) => c.id === examState.part);
+    const secs = cat ? (cat.sections || []) : cats.flatMap((c) => (c.sections || []));
+    $("#examLecRow").hidden = !secs.length;
+    if (secs.length) {
+      if (examState.lec !== "all" && !secs.some((s) => s.id === examState.lec)) examState.lec = "all";
+      const allWord = cat && cat.secWord === "الموديل" ? "كل الموديلات" : "كل المحاضرات";
+      $("#examLecFilters").innerHTML = [`<button class="fchip ${examState.lec === "all" ? "active" : ""}" data-elec="all">${allWord}</button>`,
+        ...secs.map((s) => `<button class="fchip ${examState.lec === s.id ? "active" : ""}" data-elec="${s.id}">${s.label}</button>`)].join("");
+    }
+
+    // منتقي نوع الأسئلة
+    const tfN = raw.filter((ex) => exType(C, ex) === "tf").length;
+    const mcqN = raw.filter((ex) => exType(C, ex) === "mcq").length;
+    $("#examTypeFilters").innerHTML = [
+      { id: "all", label: `الكل <small>${mcqTotal}</small>` },
+      { id: "mcq", label: `اختيار من متعدد <small>${mcqN}</small>` },
+      { id: "tf", label: `صح وغلط <small>${tfN}</small>` }
+    ].map((t) => `<button class="fchip ${examState.qtype === t.id ? "active" : ""}" data-eqtype="${t.id}">${t.label}</button>`).join("");
+
+    const n = examPool(C, false).length;
+    $("#startExamQuiz").disabled = n === 0;
+    $("#examEntryNote").innerHTML = `النطاق المختار: <b>${n} سؤال</b> جاهز للاختبار${essayCount ? ` • 📝 الأسئلة المقالية (${essayCount}) للمذاكرة من الأرشيف تحت` : ""}.`;
+    const all = examPool(C, true).length;
+    $("#startFinalSim").textContent = `🎯 محاكاة فاينل كامل (${all} سؤال • وضع اللجنة)`;
+    $("#startFinalSim").disabled = all === 0;
+  }
 
   function renderExams() {
     const C = activeCourse;
@@ -1766,8 +1921,8 @@
     const listEl = $("#examList");
 
     if (!raw.length) {
-      $("#toggleExamAnswers").hidden = true;
-      $("#quizFromExams").hidden = true;
+      $("#examEntry").hidden = true;
+      $("#examArchive").hidden = true;
       statsEl.innerHTML = "";
       tierEl.innerHTML = "";
       yearEl.innerHTML = "";
@@ -1780,6 +1935,9 @@
         </div>`;
       return;
     }
+    $("#examEntry").hidden = false;
+    $("#examArchive").hidden = false;
+    renderExamEntry(C, raw);
 
     const highCount = raw.filter((x) => x.info.tier === "high").length;
     const midCount = raw.filter((x) => x.info.tier === "mid").length;
@@ -1790,11 +1948,8 @@
       return y + mo;
     };
     const allYears = [...new Set(raw.flatMap((x) => x.years || []))].sort((a, b) => yearOrder(b) - yearOrder(a));
-    const hasMcq = raw.some((x) => Array.isArray(x.o) && x.o.length >= 2 && typeof x.a === "number");
 
-    $("#toggleExamAnswers").hidden = false;
     $("#toggleExamAnswers").textContent = examState.showAll ? "🙈 إخفاء كل الإجابات" : "👁️ إظهار كل الإجابات";
-    $("#quizFromExams").hidden = !hasMcq;
 
     statsEl.innerHTML = `
       <div class="stat"><span class="sv">${raw.length}</span><span class="sl">إجمالي الأسئلة</span></div>
@@ -1862,10 +2017,29 @@
     examState.showAll = !examState.showAll;
     renderExams();
   });
-  $("#quizFromExams").addEventListener("click", () => {
+  $("#examPartFilters").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-epart]"); if (!b) return;
+    examState.part = b.dataset.epart; examState.lec = "all"; renderExams();
+  });
+  $("#examLecFilters").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-elec]"); if (!b) return;
+    examState.lec = b.dataset.elec; renderExams();
+  });
+  $("#examTypeFilters").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-eqtype]"); if (!b) return;
+    examState.qtype = b.dataset.eqtype; renderExams();
+  });
+  $("#startExamQuiz").addEventListener("click", () => {
     if (!activeCourse) return;
-    quiz.scope = "past";
-    location.hash = `#c/${activeCourse.id}/quiz/past`;
+    pendingPool = examPool(activeCourse, false);
+    pendingOpts = { timed: $("#examTimerToggle").checked, scopeId: "past" };
+    location.hash = `#c/${activeCourse.id}/quiz`;
+  });
+  $("#startFinalSim").addEventListener("click", () => {
+    if (!activeCourse) return;
+    pendingPool = examPool(activeCourse, true);
+    pendingOpts = { timed: true, scopeId: "past-final" };
+    location.hash = `#c/${activeCourse.id}/quiz`;
   });
 
   /* =========================================================
