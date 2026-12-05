@@ -605,6 +605,10 @@
         items.push({ c, e });
       })
     );
+    (SW.EXTRA_EXAMS || []).forEach((x) => {
+      if (x.expires && now > new Date(x.expires).getTime()) return;
+      items.push({ c: { icon: x.icon || "📘", title: x.subject, accent: x.accent || "#64748b" }, e: x });
+    });
     if (!items.length) { el.hidden = true; el.innerHTML = ""; return; }
     items.sort((a, b) => examWhen(a.e) - examWhen(b.e));
     const wbNow = weekBucket(now);
@@ -624,12 +628,12 @@
           list.map(({ c, e }) => {
             const dateShort = (e.date || "").replace(" ٢٠٢٦", "");
             const sub = [e.kind, dateShort].filter(Boolean).join(" • ") || e.title;
-            return (
-              '<a class="ue-row" style="--ca:' + c.accent + '" href="#c/' + c.id + '/plan">' +
+            const inner =
               '<span class="ue-ic">' + (c.icon || "📘") + "</span>" +
-              '<span class="ue-main"><b>' + escapeHTML(c.title) + "</b><small>" + escapeHTML(sub) + "</small></span>" +
-              '<span class="ue-go">←</span></a>'
-            );
+              '<span class="ue-main"><b>' + escapeHTML(c.title) + "</b><small>" + escapeHTML(sub) + "</small></span>";
+            return c.id
+              ? '<a class="ue-row" style="--ca:' + c.accent + '" href="#c/' + c.id + '/plan">' + inner + '<span class="ue-go">←</span></a>'
+              : '<div class="ue-row static" style="--ca:' + c.accent + '">' + inner + "</div>";
           }).join("") + "</div>"
         );
       }).join("");
