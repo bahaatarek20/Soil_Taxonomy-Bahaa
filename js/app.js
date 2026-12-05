@@ -608,8 +608,8 @@
             <div class="cc-meta">
               ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
               ${(c.statsChips || []).map((t) => `<span class="cc-stat">${escapeHTML(t)}</span>`).join("")}
-              ${c.examTomorrow ? `<span class="cc-alert">${escapeHTML(c.examTomorrow)}</span>` : ""}
-              ${c.examDate ? `<span class="cc-date">${escapeHTML(c.examDate)}</span>` : ""}
+              ${c.examTomorrow && !(c.examExpires && Date.now() > new Date(c.examExpires).getTime()) ? `<span class="cc-alert">${escapeHTML(c.examTomorrow)}</span>` : ""}
+              ${c.examDate && !(c.examExpires && Date.now() > new Date(c.examExpires).getTime()) ? `<span class="cc-date">${escapeHTML(c.examDate)}</span>` : ""}
             </div>
           </div>
           <div class="cc-inner">
@@ -1036,11 +1036,12 @@
       <p>${C.hero.desc}</p>
       <div class="scope">${(C.hero.chips || []).map((ch) => `<span class="chip ${ch.type}">${ch.text}</span>`).join("")}</div>`;
 
-    const ea = C.examAlert, eaEl = $("#examAlert");
+    const ea = C.examAlert || (activeMeta && activeMeta.examAlert), eaEl = $("#examAlert");
     if (eaEl) {
-      if (ea) {
+      if (ea && !(ea.expires && Date.now() > new Date(ea.expires).getTime())) {
         eaEl.hidden = false;
-        eaEl.innerHTML = '<div class="ea-title"><span>' + ea.title + '</span>' + (ea.date ? '<span class="ea-date">' + ea.date + '</span>' : '') + '</div><p>' + ea.note + '</p><div class="ea-chips">' +
+        const datePills = (ea.dates || (ea.date ? [ea.date] : [])).map((d) => '<span class="ea-date">' + d + '</span>').join("");
+        eaEl.innerHTML = '<div class="ea-title"><span>' + ea.title + '</span>' + datePills + '</div><p>' + ea.note + '</p><div class="ea-chips">' +
           (ea.links || []).map((l) => '<a class="fchip" href="#c/' + C.id + '/' + l.go + '">' + l.label + '</a>').join("") + '</div>';
       } else eaEl.hidden = true;
     }
