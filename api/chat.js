@@ -62,6 +62,7 @@ function limited(ip) {
 
 // ---------- Gemini ----------
 const MODELS = () => (process.env.CHAT_MODELS || "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemma-4-27b-it").split(",").map((s) => s.trim()).filter(Boolean);
+const DOWN_MSG = "لحظة واحدة، بشمهندس بهاء بيعمل تحديث للتطبيق";
 const QUOTA_MSG = "الكوتا المجانية خلصت النهاردة جرّب تاني بعد منتصف الليل، أو اسأل من الكروت والأسئلة اللي على الموقع.";
 
 async function askGemini(model, apiKey, sys, userText, image) {
@@ -111,7 +112,7 @@ module.exports = async (req, res) => {
   if (!message && !image) return res.status(400).json({ error: "empty", message: "اكتب سؤالك الأول 🙂" });
 
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: "config", message: "المساعد لسه بيتجهّز، جرّب بعدين" });
+  if (!apiKey) return res.status(200).json({ reply: DOWN_MSG, sources: [] });
 
   const chunks = retrieve(message || "اشرح اللي في الصورة", course);
   const ctx = chunks.map((c, i) => `[${i + 1}] (${c.courseName} — ${c.source})\n${c.text}`).join("\n\n---\n\n");
@@ -137,6 +138,5 @@ module.exports = async (req, res) => {
       continue;
     }
   }
-  const quota = lastErr && (lastErr.status === 429 || /quota|rate/i.test(lastErr.body || ""));
-  return res.status(quota ? 429 : 502).json({ error: quota ? "quota" : "upstream", message: quota ? QUOTA_MSG : "حصلت مشكلة مؤقتة في الاتصال بالمساعد، جرّب تاني بعد دقيقة"});
+  return res.status(200).json({ reply: DOWN_MSG, sources: [] });
 };
