@@ -7049,21 +7049,28 @@
       { id: "1", label: "م١" }, { id: "2", label: "م٢" }, { id: "3", label: "م٣" }, { id: "4", label: "م٤" }, { id: "5", label: "م٥" },
       { id: "6", label: "م٦" }, { id: "7", label: "م٧" }, { id: "8", label: "م٨" }, { id: "9", label: "م٩" }, { id: "10", label: "م١٠" }
     ],
-    quizScopes: [
-      { id: "all",   label: "📚 شامل المقرر كله", sub: "ج١ + ج٢ + العملي", filter: () => true },
-      { id: "part1", label: "🗺️ ج١: حصر الأراضي", sub: "محاضرات م١ – م٥", filter: (q) => typeof q.l === "number" && q.l <= 5 },
-      { id: "part2", label: "🧬 ج٢: تصنيف وتقييم وتدهور", sub: "محاضرات م٦ – م١٠", filter: (q) => typeof q.l === "number" && q.l >= 6 },
-      { id: "prac",  label: "🧪 السكاشن والعملي", sub: "Storie • Riquier • DEM • Systematics", filter: (q) => q.l === "prac" },
-      { id: "1",  label: "م١: مقدمة الحصر", sub: "المستويات والتحاليل", filter: (q) => q.l === 1 },
-      { id: "2",  label: "م٢: العينات والخريطة", sub: "الأدوات والغربلة والتقرير", filter: (q) => q.l === 2 },
-      { id: "3",  label: "م٣: الخرائط والملاحظات", sub: "أرقام الخريطة النهائية", filter: (q) => q.l === 3 },
-      { id: "4",  label: "م٤: التصوير الجوي", sub: "التفسير والعناصر والمقاييس", filter: (q) => q.l === 4 },
-      { id: "5",  label: "م٥: التراكب والتقرير", sub: "التحليل التكتيكي والقطاعات", filter: (q) => q.l === 5 },
-      { id: "6",  label: "م٦: تاريخ التقسيم", sub: "المدارس ورموز الآفاق", filter: (q) => q.l === 6 },
-      { id: "7",  label: "م٧: الآفاق والنطاقات", sub: "Epipedons • Subsurface • Regimes", filter: (q) => q.l === 7 },
-      { id: "8",  label: "م٨: الرتب والمفتاح", sub: "الـ 12 رتبة وتحت رتب مصر", filter: (q) => q.l === 8 },
-      { id: "9",  label: "م٩: تقييم الأراضي", sub: "إطار الفاو والنماذج الكمية", filter: (q) => q.l === 9 },
-      { id: "10", label: "م١٠: تدهور الأراضي", sub: "NDVI • Red Edge • GLASOD", filter: (q) => q.l === 10 }
+    quizCats: [
+      {
+        id: "theory", label: "📖 نظري", sub: "محاضرات المقرر", secWord: "المحاضرة",
+        base: (q) => typeof q.l === "number",
+        groups: [
+          { id: "g1", label: "ج١: حصر الأراضي (م١–م٥)", filter: (q) => q.l <= 5 },
+          { id: "g2", label: "ج٢: تصنيف وتقييم (م٦–م١٠)", filter: (q) => q.l >= 6 }
+        ],
+        sections: [
+          { id: "1", label: "م١", group: "g1", filter: (q) => q.l === 1 },
+          { id: "2", label: "م٢", group: "g1", filter: (q) => q.l === 2 },
+          { id: "3", label: "م٣", group: "g1", filter: (q) => q.l === 3 },
+          { id: "4", label: "م٤", group: "g1", filter: (q) => q.l === 4 },
+          { id: "5", label: "م٥", group: "g1", filter: (q) => q.l === 5 },
+          { id: "6", label: "م٦", group: "g2", filter: (q) => q.l === 6 },
+          { id: "7", label: "م٧", group: "g2", filter: (q) => q.l === 7 },
+          { id: "8", label: "م٨", group: "g2", filter: (q) => q.l === 8 },
+          { id: "9", label: "م٩", group: "g2", filter: (q) => q.l === 9 },
+          { id: "10", label: "م١٠", group: "g2", filter: (q) => q.l === 10 }
+        ]
+      },
+      { id: "prac", label: "🧪 عملي", sub: "أسئلة السكاشن والعملي", base: (q) => q.l === "prac" }
     ],
     plan: PLAN,
     lectures: LECTURES.concat(SECTION_THEORY),

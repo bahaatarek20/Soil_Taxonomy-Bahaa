@@ -1291,14 +1291,19 @@
     bedrock: { todo: "ابدأ بملخصات المحاضرات ثم بنك الشفوي — المحتوى كامل!", done: "قفّلت شفوي التلوث — بالتوفيق 💪" },
     capsuleNote: "شفوي <mark>تلوث</mark> الثلاثاء ٨ ديسمبر — ملخصات ومقارنات وبنك الشفوي جاهزة.",
     cardFilters: [...new Set(ORAL.lectures.qa.map((x) => x.tag))].map((t) => ({ id: t, label: t })),
-    quizScopes: [
-      { id: "all", label: "📚 كل المتاح", sub: "صح/خطأ — 48 سؤالاً من ٦ محاضرات", filter: () => true },
-      { id: "l1", label: "🎙️ مح١ تلوث البيئة وأثره على الأراضي والنبات", sub: "صح/خطأ — 8 أسئلة", filter: (q) => q.l === 1 },
-      { id: "l2", label: "🎙️ مح٢ تلوث المياه", sub: "صح/خطأ — 8 أسئلة", filter: (q) => q.l === 2 },
-      { id: "l3", label: "🎙️ مح٣ تلوث التربة بالعناصر النادرة", sub: "صح/خطأ — 8 أسئلة", filter: (q) => q.l === 3 },
-      { id: "l4", label: "🎙️ مح٤ التلوث بالمبيدات وجودة البيئة", sub: "صح/خطأ — 9 أسئلة", filter: (q) => q.l === 4 },
-      { id: "l5", label: "🎙️ مح٥ معالجة كيميائية وفيزيائية", sub: "صح/خطأ — 7 أسئلة", filter: (q) => q.l === 5 },
-      { id: "l6", label: "🎙️ مح٦ معالجة حرارية وحيوية", sub: "صح/خطأ — 8 أسئلة", filter: (q) => q.l === 6 },
+    quizCats: [
+      {
+        id: "oral", label: "🎙️ شفوي", sub: "صح وغلط — ٦ محاضرات", secWord: "المحاضرة",
+        base: () => true,
+        sections: [
+        { id: "l1", label: "مح١", filter: (q) => q.l === 1 },
+        { id: "l2", label: "مح٢", filter: (q) => q.l === 2 },
+        { id: "l3", label: "مح٣", filter: (q) => q.l === 3 },
+        { id: "l4", label: "مح٤", filter: (q) => q.l === 4 },
+        { id: "l5", label: "مح٥", filter: (q) => q.l === 5 },
+        { id: "l6", label: "مح٦", filter: (q) => q.l === 6 }
+        ]
+      }
     ],
     plan: PLAN,
     lectures: LECTURES,
