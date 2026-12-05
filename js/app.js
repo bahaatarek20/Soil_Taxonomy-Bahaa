@@ -1909,10 +1909,10 @@
       .filter((ex) => {
         if (ignoreFilters) return true;
         if (examState.qtype !== "all" && exType(C, ex) !== examState.qtype) return false;
-        if (cat && !(cat.base || (() => true))({ l: ex.lecture, m: ex.m })) return false;
+        if (cat && !(cat.base || (() => true))({ l: ex.lecture, m: ex.m, s: ex.s })) return false;
         if (cat && examState.lec !== "all") {
           const s = (cat.sections || []).find((x) => x.id === examState.lec);
-          if (s && !s.filter({ l: ex.lecture, m: ex.m })) return false;
+          if (s && !s.filter({ l: ex.lecture, m: ex.m, s: ex.s })) return false;
         }
         return true;
       })
@@ -1942,22 +1942,30 @@
     $("#examPartFilters").innerHTML = [`<button class="fchip ${examState.part === "all" ? "active" : ""}" data-epart="all">كل الأقسام</button>`,
       ...catCounts.map(({ c, n }) => `<button class="fchip ${examState.part === c.id ? "active" : ""}" data-epart="${c.id}">${c.label} <small>${n}</small></button>`)].join("");
 
-    // منتقي المحاضرة / الموديل — بيتبع القسم المختار
+    // منتقي المحاضرة / السكشن / الموديل — بيتبع القسم المختار
     const cat = cats.find((c) => c.id === examState.part);
-    const secs = cat ? (cat.sections || []) : cats.flatMap((c) => (c.sections || []));
+    const secs = cat ? (cat.sections || []) : [];
     $("#examLecRow").hidden = !secs.length;
     if (secs.length) {
       if (examState.lec !== "all" && !secs.some((s) => s.id === examState.lec)) examState.lec = "all";
-      const allWord = cat && cat.secWord === "الموديل" ? "كل الموديلات" : "كل المحاضرات";
+      const sw = cat.secWord || "المحاضرة";
+      const allWord = sw === "الموديل" ? "كل الموديلات" : sw === "السكشن" ? "كل السكاشن" : "كل المحاضرات";
+      const h = $("#examLecRow h4"); if (h) h.textContent = sw;
       $("#examLecFilters").innerHTML = [`<button class="fchip ${examState.lec === "all" ? "active" : ""}" data-elec="all">${allWord}</button>`,
         ...secs.map((s) => `<button class="fchip ${examState.lec === s.id ? "active" : ""}" data-elec="${s.id}">${s.label}</button>`)].join("");
-    }
+    } else examState.lec = "all";
 
-    // منتقي نوع الأسئلة
-    const tfN = raw.filter((ex) => exType(C, ex) === "tf").length;
-    const mcqN = raw.filter((ex) => exType(C, ex) === "mcq").length;
+    // منتقي نوع الأسئلة — الأعداد بتتبع القسم/الجزء المختار
+    const inScope = raw.filter(exIsMcq).filter((ex) => {
+      const it = { l: ex.lecture, m: ex.m, s: ex.s };
+      if (cat && !(cat.base || (() => true))(it)) return false;
+      if (cat && examState.lec !== "all") { const sc = (cat.sections || []).find((x) => x.id === examState.lec); if (sc && !sc.filter(it)) return false; }
+      return true;
+    });
+    const tfN = inScope.filter((ex) => exType(C, ex) === "tf").length;
+    const mcqN = inScope.filter((ex) => exType(C, ex) === "mcq").length;
     $("#examTypeFilters").innerHTML = [
-      { id: "all", label: `الكل <small>${mcqTotal}</small>` },
+      { id: "all", label: `الكل <small>${inScope.length}</small>` },
       { id: "mcq", label: `اختيار من متعدد <small>${mcqN}</small>` },
       { id: "tf", label: `صح وغلط <small>${tfN}</small>` }
     ].map((t) => `<button class="fchip ${examState.qtype === t.id ? "active" : ""}" data-eqtype="${t.id}">${t.label}</button>`).join("");
