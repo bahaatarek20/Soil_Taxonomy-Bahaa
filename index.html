@@ -24,7 +24,9 @@
         <a class="brand" href="#home" aria-label="قسم الأراضي والمياه - الرئيسية">
           <img class="brand-img" src="assets/icon.svg" alt="" width="40" height="40">
           <span class="brand-text">
+            
             <b>الأراضي والمياه</b>
+            
             <small>المنصة التعليمية للقسم</small>
           </span>
         </a>
@@ -286,6 +288,10 @@
 
           <!-- ===== الملخصات ===== -->
           <div id="cv-summary" class="cview">
+            <div class="sum-toggle" id="sumToggle" role="tablist">
+              <button type="button" data-sg="lec" class="active" role="tab">📖 المحاضرات</button>
+              <button type="button" data-sg="sec" role="tab">🧪 السكاشن</button>
+            </div>
             <div class="seg" id="lecTabs" role="tablist"></div>
             <div id="lecture"></div>
           </div>
@@ -435,7 +441,7 @@
           <!-- ===== العملي والسكاشن ===== -->
           <div id="cv-practical" class="cview">
             <div class="section-head">
-              <h2>المعمل العملي والسكاشن</h2>
+              <h2 id="practicalTitle">المعمل العملي والسكاشن</h2>
               <p class="muted" id="practicalIntro">التجارب بخطوات تنفيذها الصحيحة، وصور الأجهزة والأدوات المعملية وطريقة استخدامها بسهولة.</p>
             </div>
             <div class="subbar inline" id="practicalTabs">
