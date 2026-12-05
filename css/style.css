@@ -737,8 +737,9 @@ main#app {
   font-size: 1.4rem;
   box-shadow: var(--shadow-sm);
 }
-.cc-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.35rem; }
+.cc-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; }
 .cc-status {
+  align-self: flex-start;
   background: var(--surface);
   color: var(--ca);
   border: 1px solid color-mix(in srgb, var(--ca) 30%, var(--border));
@@ -747,6 +748,38 @@ main#app {
   font-weight: 800;
   padding: 0.18rem 0.6rem;
   border-radius: 999px;
+  white-space: nowrap;
+}
+.cc-exam {
+  display: block;
+  text-align: center;
+  padding: 0.24rem 0.6rem;
+  border-radius: 10px;
+  font-family: var(--font-head);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.8;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+.dark .cc-exam { color: #fca5a5; background: rgba(185,28,28,.15); border-color: rgba(248,113,113,.35); }
+.cc-stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.3rem; }
+.cc-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.2rem 0.15rem;
+  font-family: var(--font-head);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
 }
 .cc-stat {
   background: var(--surface);
@@ -759,11 +792,11 @@ main#app {
   border-radius: 999px;
   white-space: nowrap;
 }
-.cc-status, .cc-alert { white-space: nowrap; }
 @media (max-width: 480px) {
-  .cc-meta { gap: 0.28rem; }
+  .cc-meta { gap: 0.32rem; }
   .cc-status { font-size: 0.7rem; padding: 0.16rem 0.5rem; }
-  .cc-stat { font-size: 0.66rem; padding: 0.14rem 0.45rem; }
+  .cc-exam { font-size: 0.7rem; }
+  .cc-cell { font-size: 0.64rem; }
 }
 .cc-best {
   background: var(--ochre-soft);
@@ -1910,5 +1943,4 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 }
 @media (max-width: 480px) {
   .ea-date { font-size: 0.72rem; padding: 0.08rem 0.5rem; }
-  .cc-date { font-size: 0.66rem; padding: 0.14rem 0.45rem; }
 }
