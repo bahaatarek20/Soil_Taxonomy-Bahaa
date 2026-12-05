@@ -43,8 +43,8 @@
   --r-lg: 22px;
   --side-w: 268px;
 
-  --font-head: "Cairo", system-ui, -apple-system, sans-serif;
-  --font-body: "IBM Plex Sans Arabic", "Cairo", system-ui, -apple-system, sans-serif;
+  --font-head: "Cairo", system-ui, -apple-system, "Noto Color Emoji", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Cairo", system-ui, -apple-system, "Noto Color Emoji", sans-serif;
 }
 
 [data-theme="dark"] {
