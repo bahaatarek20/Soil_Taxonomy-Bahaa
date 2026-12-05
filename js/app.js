@@ -607,6 +607,7 @@
             <div class="cc-icon">${c.icon || "📘"}</div>
             <div class="cc-meta">
               ${c.status ? `<span class="cc-status">${escapeHTML(c.status)}</span>` : `<span class="tag">${escapeHTML(c.category || "مقرر")}</span>`}
+              ${(c.statsChips || []).map((t) => `<span class="cc-stat">${escapeHTML(t)}</span>`).join("")}
               ${c.examTomorrow ? `<span class="cc-alert">${escapeHTML(c.examTomorrow)}</span>` : ""}
             </div>
           </div>
