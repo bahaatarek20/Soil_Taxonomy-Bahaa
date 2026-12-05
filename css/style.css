@@ -1858,3 +1858,11 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 .exam-alert .ea-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .cc-alert { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; }
 .dark .cc-alert { color: #fca5a5; background: rgba(185,28,28,.15); border-color: rgba(248,113,113,.35); }
+
+/* سطر المصدر تحت الإجابة */
+.src-line {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
