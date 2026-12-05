@@ -753,17 +753,17 @@ main#app {
 .cc-exam {
   display: block;
   text-align: center;
-  padding: 0.24rem 0.6rem;
+  padding: 0.32rem 0.7rem;
   border-radius: 10px;
   font-family: var(--font-head);
-  font-size: 0.76rem;
-  font-weight: 800;
+  font-size: 0.82rem;
+  font-weight: 900;
   line-height: 1.8;
   color: #b91c1c;
   background: #fef2f2;
-  border: 1px solid #fecaca;
+  border: 1.5px solid #fca5a5;
 }
-.dark .cc-exam { color: #fca5a5; background: rgba(185,28,28,.15); border-color: rgba(248,113,113,.35); }
+.dark .cc-exam { color: #fca5a5; background: rgba(185,28,28,.22); border-color: rgba(248,113,113,.45); }
 .cc-stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.3rem; }
 .cc-cell {
   display: flex;
