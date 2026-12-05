@@ -1,0 +1,139 @@
+/* مساعد المذاكرة — دردشة بتجاوب من مادة الموقع */
+(() => {
+  "use strict";
+
+  const css = `
+.ai-fab{position:fixed;bottom:5.2rem;inset-inline-start:1rem;z-index:60;display:flex;align-items:center;gap:.45rem;
+ background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;border:none;border-radius:999px;padding:.6rem 1rem;
+ font:inherit;font-weight:800;font-size:.92rem;box-shadow:0 6px 22px rgba(14,165,233,.35);cursor:pointer}
+.ai-panel{position:fixed;inset-inline-start:1rem;bottom:5.2rem;z-index:61;width:min(26rem,calc(100vw - 2rem));height:min(34rem,calc(100dvh - 8rem));
+ display:flex;flex-direction:column;background:var(--bg-soft,#162033);border:1px solid rgba(148,163,184,.25);border-radius:1rem;overflow:hidden;
+ box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:'Cairo','IBM Plex Sans Arabic','Noto Color Emoji',sans-serif}
+.ai-panel[hidden]{display:none}
+.ai-head{display:flex;align-items:center;justify-content:space-between;padding:.7rem .9rem;border-bottom:1px solid rgba(148,163,184,.2);font-weight:800}
+.ai-head small{display:block;font-weight:600;opacity:.7;font-size:.72rem}
+.ai-close{background:none;border:none;color:inherit;font-size:1.3rem;cursor:pointer;line-height:1}
+.ai-log{flex:1;overflow-y:auto;padding:.8rem;display:flex;flex-direction:column;gap:.6rem}
+.ai-msg{max-width:88%;padding:.55rem .75rem;border-radius:.9rem;font-size:.9rem;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.ai-msg.user{align-self:flex-start;background:#1d4ed8;color:#fff;border-end-start-radius:.2rem}
+.ai-msg.bot{align-self:flex-end;background:rgba(148,163,184,.14);border-end-end-radius:.2rem}
+.ai-msg.bot.err{background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35)}
+.ai-msg img{max-width:100%;border-radius:.5rem;margin-bottom:.35rem;display:block}
+.ai-hint{text-align:center;opacity:.65;font-size:.78rem;margin:.4rem 0}
+.ai-typing{align-self:flex-end;opacity:.7;font-size:.85rem;padding:.3rem .6rem}
+.ai-form{display:flex;align-items:flex-end;gap:.45rem;padding:.6rem;border-top:1px solid rgba(148,163,184,.2)}
+.ai-form textarea{flex:1;resize:none;max-height:6rem;background:rgba(148,163,184,.1);border:1px solid rgba(148,163,184,.25);
+ border-radius:.7rem;color:inherit;font:inherit;font-size:.9rem;padding:.5rem .65rem}
+.ai-form button{border:none;border-radius:.7rem;padding:.55rem .7rem;font:inherit;font-weight:800;cursor:pointer}
+.ai-send{background:#16a34a;color:#fff}
+.ai-attach{background:rgba(148,163,184,.15);color:inherit}
+.ai-thumb{display:flex;align-items:center;gap:.4rem;padding:.35rem .6rem;font-size:.75rem;opacity:.85}
+.ai-thumb img{height:2.2rem;border-radius:.35rem}
+@media (max-width:480px){.ai-panel{inset-inline-start:.5rem;bottom:4.8rem;width:calc(100vw - 1rem);height:calc(100dvh - 7rem)}.ai-fab{bottom:4.8rem}}
+`;
+
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  const fab = document.createElement("button");
+  fab.className = "ai-fab";
+  fab.type = "button";
+  fab.innerHTML = "💬 اسأل المساعد";
+
+  const panel = document.createElement("section");
+  panel.className = "ai-panel";
+  panel.hidden = true;
+  panel.setAttribute("aria-label", "مساعد المذاكرة");
+  panel.innerHTML = `
+    <div class="ai-head">
+      <div>مساعد المذاكرة<small>بيجاوب من مادة المقررات وبيقولك المصدر</small></div>
+      <button type="button" class="ai-close" aria-label="قفل">×</button>
+    </div>
+    <div class="ai-log"></div>
+    <div class="ai-typing" hidden>بيفكر…</div>
+    <div class="ai-thumb" hidden></div>
+    <form class="ai-form">
+      <input type="file" accept="image/*" hidden>
+      <button type="button" class="ai-attach" title="أرفق صورة سؤال">📎</button>
+      <textarea rows="1" placeholder="اكتب سؤالك في أي مادة…"></textarea>
+      <button type="submit" class="ai-send">ابعت</button>
+    </form>`;
+
+  document.body.appendChild(fab);
+  document.body.appendChild(panel);
+
+  const log = panel.querySelector(".ai-log");
+  const typing = panel.querySelector(".ai-typing");
+  const form = panel.querySelector(".ai-form");
+  const ta = form.querySelector("textarea");
+  const file = form.querySelector("input[type=file]");
+  const thumb = panel.querySelector(".ai-thumb");
+  let imgData = null;
+
+  function currentCourse() {
+    const m = location.hash.match(/^#c\/([a-z-]+)\//);
+    return m ? m[1] : null;
+  }
+  function addMsg(cls, text, imgUrl) {
+    const d = document.createElement("div");
+    d.className = "ai-msg " + cls;
+    if (imgUrl) { const im = document.createElement("img"); im.src = imgUrl; d.appendChild(im); }
+    d.appendChild(document.createTextNode(text));
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function welcome() {
+    if (log.children.length) return;
+    addMsg("bot", "أهلاً 👋 اسألني أي حاجة في المواد الخمسة — تعريف، قانون، مسألة، أو ابعت صورة السؤال. بجاوب من المادة وبقولك المصدر تحت.");
+    const c = currentCourse();
+    if (c) { const h = document.createElement("div"); h.className = "ai-hint"; h.textContent = "هجاوب في سياق المادة اللي انت فاتحها دلوقتي"; log.appendChild(h); }
+  }
+
+  fab.addEventListener("click", () => { panel.hidden = !panel.hidden; if (!panel.hidden) { welcome(); ta.focus(); } });
+  panel.querySelector(".ai-close").addEventListener("click", () => { panel.hidden = true; });
+
+  panel.querySelector(".ai-attach").addEventListener("click", () => file.click());
+  file.addEventListener("change", () => {
+    const f = file.files[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const max = 1024, sc = Math.min(1, max / Math.max(im.width, im.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc);
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+        imgData = { data: cv.toDataURL("image/jpeg", 0.8).split(",")[1], mime: "image/jpeg", url: cv.toDataURL("image/jpeg", 0.8) };
+        thumb.hidden = false;
+        thumb.innerHTML = "";
+        const t = document.createElement("img"); t.src = imgData.url; thumb.appendChild(t);
+        const s = document.createElement("span"); s.textContent = "الصورة جاهزة — ابعت سؤالك"; thumb.appendChild(s);
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+    file.value = "";
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = ta.value.trim();
+    if (!msg && !imgData) return;
+    addMsg("user", msg || "جاوب على السؤال اللي في الصورة", imgData && imgData.url);
+    ta.value = "";
+    const payload = { message: msg, course: currentCourse(), image: imgData ? { data: imgData.data, mime: imgData.mime } : null };
+    imgData = null; thumb.hidden = true;
+    typing.hidden = false;
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.reply) addMsg("bot", j.reply);
+      else addMsg("bot err", j.message || "حصلت مشكلة مؤقتة، جرّب تاني 🙏");
+    } catch {
+      addMsg("bot err", "مفيش نت أو السيرفر مش متاح دلوقتي — جرّب تاني بعد شوية 🙏");
+    } finally { typing.hidden = true; }
+  });
+})();
