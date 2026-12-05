@@ -1260,7 +1260,7 @@ details.sec[open] .chev { transform: rotate(180deg); color: var(--clay); }
 }
 .flash.is-known .face { border-color: var(--moss); }
 .face-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.face .txt { font-family: var(--font-head); font-size: clamp(1.22rem, 2.8vw, 1.55rem); font-weight: 800; line-height: 1.55; margin: auto 0; padding: 0.75rem 0; }
+.face .txt { font-family: var(--font-head); font-size: clamp(1.22rem, 2.8vw, 1.55rem); font-weight: 800; line-height: 1.55; margin: auto 0; padding: 0.75rem 0; white-space: pre-line; }
 .face.back .txt { font-family: var(--font-body); font-size: clamp(1.02rem, 2.3vw, 1.16rem); font-weight: 600; }
 .face .hint { font-size: 0.81rem; color: var(--muted); font-weight: 600; }
 .face .card-img { display: block; max-width: 100%; max-height: 170px; object-fit: contain; border-radius: 10px; margin: 0.3rem auto 0; }
