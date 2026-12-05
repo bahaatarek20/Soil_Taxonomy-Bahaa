@@ -373,15 +373,29 @@
                 <h2>الاختبار التفاعلي</h2>
                 <p class="muted">اختر نطاق الأسئلة وعددها، مع تصحيح فوري وشرح مفصل لكل إجابة.</p>
               </div>
-              <h4 class="label">نطاق الاختبار</h4>
-              <div class="choice" id="scopeChoice"></div>
+              <div id="catRow" hidden>
+                <h4 class="label">القسم</h4>
+                <div class="choice" id="catChoice"></div>
+              </div>
+              <div id="groupRow" hidden>
+                <h4 class="label">الجزء</h4>
+                <div class="filters" id="groupChoice"></div>
+              </div>
+              <div id="secRow" hidden>
+                <h4 class="label"><span id="secWord">المحاضرة</span> <span class="muted">— ممكن تختار أكثر من واحدة</span></h4>
+                <div class="filters" id="sectionChoice"></div>
+              </div>
+              <div class="scope-line">
+                <span class="muted" id="scopeSummary"></span>
+                <button type="button" class="fchip" id="wrongChip" hidden>📌 أخطائي بس</button>
+              </div>
               <h4 class="label">عدد الأسئلة</h4>
               <div class="choice" id="countChoice"></div>
               <label class="timer-toggle">
                 <input type="checkbox" id="timerToggle">
                 <span>⏱️ تفعيل <b>وضع اللجنة</b> (45 ثانية لكل سؤال)</span>
               </label>
-              <button class="btn primary big" id="startQuiz">ابدأ الاختبار الآن ←</button>
+              <button class="btn primary big" id="startQuiz">ابدأ الاختبار ←</button>
             </div>
 
             <div id="quizRun" hidden>
@@ -426,17 +440,40 @@
             <div class="section-head capsule-head">
               <div>
                 <h2>امتحانات الفاينال والسنين السابقة</h2>
-                <p class="muted">نظام ذكي يرصد تكرار كل سؤال ويوضح أهميته، مع إدراج جميع الأسئلة دون استثناء.</p>
-              </div>
-              <div class="lec-actions">
-                <button type="button" class="btn ghost sm" id="toggleExamAnswers" hidden>إظهار كل الإجابات</button>
-                <button type="button" class="btn primary sm" id="quizFromExams" hidden>امتحن نفسك فيها</button>
+                <p class="muted">امتحن نفسك بالنطاق اللي يناسبك، أو تصفح أرشيف الأسئلة بإجاباتها النموذجية.</p>
               </div>
             </div>
             <div class="exam-stats" id="examStats"></div>
-            <div class="filters" id="examTierFilters"></div>
-            <div class="filters" id="examYearFilters"></div>
-            <div id="examList"></div>
+            <div class="exam-entry" id="examEntry">
+              <div id="examPartRow" hidden>
+                <h4 class="label">القسم</h4>
+                <div class="filters" id="examPartFilters"></div>
+              </div>
+              <div id="examLecRow" hidden>
+                <h4 class="label">المحاضرة</h4>
+                <div class="filters" id="examLecFilters"></div>
+              </div>
+              <h4 class="label">نوع الأسئلة</h4>
+              <div class="filters" id="examTypeFilters"></div>
+              <label class="timer-toggle">
+                <input type="checkbox" id="examTimerToggle">
+                <span>⏱️ تفعيل <b>وضع اللجنة</b> (45 ثانية لكل سؤال)</span>
+              </label>
+              <div class="exam-entry-actions">
+                <button type="button" class="btn primary big" id="startExamQuiz">ابدأ الاختبار ←</button>
+                <button type="button" class="btn ghost" id="startFinalSim">🎯 محاكاة فاينل كامل • وضع اللجنة</button>
+              </div>
+              <p class="muted" id="examEntryNote"></p>
+            </div>
+            <details class="exam-archive" id="examArchive">
+              <summary>📂 تصفح الأرشيف كامل بالإجابات النموذجية ⌄</summary>
+              <div class="exam-archive-head">
+                <button type="button" class="btn ghost sm" id="toggleExamAnswers">إظهار كل الإجابات</button>
+              </div>
+              <div class="filters" id="examTierFilters"></div>
+              <div class="filters" id="examYearFilters"></div>
+              <div id="examList"></div>
+            </details>
           </div>
 
           <!-- ===== العملي والسكاشن ===== -->
