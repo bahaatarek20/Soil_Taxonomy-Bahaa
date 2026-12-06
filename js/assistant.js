@@ -163,18 +163,20 @@
     }
     return out.join(" ");
   };
+  let resetMic = () => {};
   if (SR && micBtn) {
     micBtn.hidden = false;
-    let rec = null, active = false, base = "", committed = "", sessFinal = "", fastEnds = 0, startedAt = 0;
+    let gotAny = false, rec = null, active = false, base = "", committed = "", sessFinal = "", fastEnds = 0, startedAt = 0;
     const render = (interim) => { ta.value = joinTxt(base, committed, sessFinal, interim); grow(); ta.scrollTop = ta.scrollHeight; };
     const finish = () => { active = false; micBtn.classList.remove("on"); micBtn.setAttribute("aria-pressed", "false"); rec = null; ta.focus(); };
     const stopMic = () => { active = false; if (rec) { try { rec.stop(); } catch (e) {} } };
+    resetMic = () => { active = false; base = ""; committed = ""; sessFinal = ""; if (rec) { try { rec.abort(); } catch (e) {} } finish(); };
     const begin = () => {
       const r = new SR();
       r.lang = "ar-EG"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
       sessFinal = "";
       r.onresult = (ev) => {
-        const fin = []; let interim = "";
+        gotAny = true; const fin = []; let interim = "";
         for (let k = 0; k < ev.results.length; k++) {
           const res = ev.results[k];
           if (res.isFinal) fin.push(res[0].transcript); else interim += res[0].transcript;
@@ -185,6 +187,7 @@
       r.onerror = (ev) => {
         if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
           active = false;
+          if (gotAny) return; // اشتغل قبل كده في نفس الضغطة: الخطأ جاي من إعادة تشغيل الجلسة، مش من الإذن
           addMsg("bot err", "المايك مش مسموح. فعّل إذن المايك للموقع من إعدادات المتصفح وجرّب تاني.");
         } else if (ev.error === "audio-capture") { active = false; addMsg("bot err", "مفيش مايك شغال على الجهاز."); }
       };
@@ -201,7 +204,7 @@
     };
     micBtn.addEventListener("click", () => {
       if (active) return stopMic();
-      base = ta.value.trim(); committed = ""; sessFinal = ""; fastEnds = 0;
+      base = ta.value.trim(); committed = ""; sessFinal = ""; fastEnds = 0; gotAny = false;
       try { active = true; startedAt = Date.now(); rec = begin(); micBtn.classList.add("on"); micBtn.setAttribute("aria-pressed", "true"); }
       catch (e) { active = false; rec = null; }
     });
@@ -213,7 +216,7 @@
     const msg = ta.value.trim();
     if (!msg && !imgData) return;
     addMsg("user", (imgData && imgData.mime === "application/pdf" ? "[PDF: " + imgData.name + "]\n" : "") + (msg || (imgData && imgData.mime === "application/pdf" ? "اشرحلي الملف ده" : "جاوب على السؤال اللي في الصورة")), imgData && imgData.url);
-    ta.value = ""; ta.style.height = "auto";
+    resetMic(); ta.value = ""; ta.style.height = "auto";
     const payload = { message: msg || (imgData && imgData.mime === "application/pdf" ? "اشرحلي الملف ده" : ""), course: currentCourse(), history: hist.slice(-6), lastSources, image: imgData ? { data: imgData.data, mime: imgData.mime } : null };
     hist.push({ role: "user", text: String(msg || "").slice(0, 500) });
     imgData = null; thumb.hidden = true;

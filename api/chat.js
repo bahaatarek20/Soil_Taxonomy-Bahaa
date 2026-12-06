@@ -50,6 +50,13 @@ function retrieve(query, course) {
   return picked;
 }
 
+// تنضيف حروف لاتينية شاردة لاصقة في الحروف العربية (عيب معروف في مخرجات الموديل)
+function cleanStray(t) {
+  return String(t || "")
+    .replace(/[\u0250-\u02AF\u1D00-\u1DBF]/g, "")
+    .replace(/(?<=[\u0600-\u06FF])[A-Za-z](?![A-Za-z0-9])/g, "")
+    .replace(/(?<![A-Za-z0-9])[A-Za-z](?=[\u0600-\u06FF])/g, "");
+}
 const WEAK_SCORE = 6;
 const CHAT_RE = /^[\s\p{P}\p{S}]*(سلام|السلام عليكم|سلام عليكم|السلام عليكم ورحمه الله|السلام عليكم ورحمة الله|اهلا|أهلا|اهلا بيك|مرحبا|هاي|هلا|صباح الخير|مساء الخير|شكرا|شكرًا|تسلم|تسلم ايدك|تسلم إيدك|الله يبارك فيك|ميرسي|جزاك الله خيرا|ازيك|إزيك|عامل ايه|عامل إيه|hi|hello|hey|thanks|thank you)[\s\p{P}\p{S}\w]{0,12}$/iu;
 const isChat = (m) => m.length <= 40 && CHAT_RE.test(m);
@@ -225,7 +232,7 @@ module.exports = async (req, res) => {
           const srcLine = !wantSources ? "" : good.length ? "📚 المصدر: " + good.map(lab).join(" | ") : "(مفيش جزء مطابق في المادة للسؤال ده، الإجابة من خارج المادة)";
           return `${i + 1}) ${String(it.answer || "ملقيتش إجابة للسؤال ده").trim()}` + (srcLine ? "\n" + srcLine : "");
         });
-        return res.status(200).json({ reply: parts.join("\n\n"), sources: wantSources ? [...used] : [] });
+        return res.status(200).json({ reply: cleanStray(parts.join("\n\n")), sources: wantSources ? [...used] : [] });
       } catch (e) { continue; }
     }
     // لو فشل الوضع ده، كمّل بالوضع العادي تحت
@@ -239,9 +246,9 @@ module.exports = async (req, res) => {
     try {
       let reply = await askGemini(model, apiKey, sys + sysSrc, userText + histTxt, image);
       let sources = chunks.map((c) => `${c.courseName} — ${c.source}`);
-      if (!wantSources) { reply = stripSource(reply) || reply; sources = []; return res.status(200).json({ reply, sources }); }
+      if (!wantSources) { reply = stripSource(reply) || reply; sources = []; return res.status(200).json({ reply: cleanStray(reply), sources }); }
       if (!chunks.length || /مالقيتش|مش موجود[ةه]? في (المادة|المقررات)|من خارج المادة/.test(reply)) { reply = stripSource(reply) || reply; sources = []; }
-      return res.status(200).json({ reply, sources });
+      return res.status(200).json({ reply: cleanStray(reply), sources });
     } catch (e) {
       lastErr = e;
       if (e.status === 429 || e.status === 404 || e.status === 400 || e.status === 0) continue; // quota / wrong model id / transient → next
