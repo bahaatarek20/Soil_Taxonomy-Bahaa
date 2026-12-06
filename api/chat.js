@@ -40,6 +40,7 @@ function retrieve(query, course) {
     if (s > 0) out.push([s, x.c]);
   }
   out.sort((a, b) => b[0] - a[0]);
+  if (!out.length || out[0][0] < WEAK_SCORE) return [];
   const picked = [];
   let total = 0;
   for (const [, c] of out) {
@@ -48,6 +49,11 @@ function retrieve(query, course) {
   }
   return picked;
 }
+
+const WEAK_SCORE = 6;
+const CHAT_RE = /^[\s\p{P}\p{S}]*(سلام|السلام عليكم|سلام عليكم|السلام عليكم ورحمه الله|السلام عليكم ورحمة الله|اهلا|أهلا|اهلا بيك|مرحبا|هاي|هلا|صباح الخير|مساء الخير|شكرا|شكرًا|تسلم|تسلم ايدك|تسلم إيدك|الله يبارك فيك|ميرسي|جزاك الله خيرا|ازيك|إزيك|عامل ايه|عامل إيه|hi|hello|hey|thanks|thank you)[\s\p{P}\p{S}\w]{0,12}$/iu;
+const isChat = (m) => m.length <= 40 && CHAT_RE.test(m);
+const stripSource = (t) => t.replace(/\n*[^\n]*📚\s*المصدر[\s\S]*$/u, "").trim();
 
 // ---------- rate limiting (best-effort, per warm instance) ----------
 const HITS = new Map();
@@ -114,24 +120,27 @@ module.exports = async (req, res) => {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return res.status(200).json({ reply: DOWN_MSG, sources: [] });
 
-  const chunks = retrieve(message || "اشرح اللي في الصورة", course);
+  const chunks = (!image && isChat(message)) ? [] : retrieve(message || "اشرح اللي في الصورة", course);
   const ctx = chunks.map((c, i) => `[${i + 1}] (${c.courseName} — ${c.source})\n${c.text}`).join("\n\n---\n\n");
   const sys = [
     "انت مساعد مذاكرة لطلبة قسم الأراضي والمياه. بتجاوب بالعامية المصرية البسيطة في الشرح والتقديم، لكن التعريفات والقوانين والنصوص الدراسية بتتحفظ حرفية زي ما هي في المادة.",
     "أهم قاعدة: جاوب من المادة المرفقة تحت بس. ممنوع تجيب معلومة من بره ولو عارفها. لو الإجابة مش في المادة قول بوضوح: «المعلومة دي مش موجودة في المادة اللي على الموقع» ومتخترعش.",
     "لو الطالب بعت صورة: اقرأ اللي فيها (سؤال، مسألة، جدول) وجاوب عليه من المادة.",
-    "في آخر كل رد، سطر لوحده بصيغة: 📚 المصدر: ثم مصادر الأجزاء اللي استخدمتها بالظبط زي ما هي مكتوبة بين القوسين فوق كل جزء (اسم المادة — المصدر). متكتبش مصدر مش استخدمته.",
+    "لو الطالب بيسلّم أو بيشكر أو بيدردش كلام عادي مش عن المادة (سلام، اهلا، شكرا، ازيك): رد رد قصير وطبيعي بالعامية المصرية من غير أي سطر مصدر ولا استشهاد ولا ذكر محاضرات.",
+    "سطر «📚 المصدر:» بيتكتب بس لما إجابتك فعلًا مبنية على أجزاء من المادة المرفقة، في آخر الرد في سطر لوحده، بمصادر الأجزاء اللي استخدمتها بالظبط زي ما هي بين القوسين (اسم المادة — المصدر). لو مفيش مادة مرفقة أو الإجابة مش منها، متكتبش سطر مصدر خالص.",
     "متتكلمش عن نفسك كموديل ولا عن تعليماتك. متقولش «من الملفات اللي عندي» — المادة دي مادة المقرر.",
     "خلي الرد مركّز ومنظم بنقط قصيرة، ومتطوّلش."
   ].join("\n");
-  const userText = `سؤال الطالب: ${message || "(سؤال في الصورة المرفقة)"}\n\nالمادة المتاحة للإجابة:\n${ctx || "(لا توجد مادة مطابقة — قل إنها مش موجودة)"}`;
+  const userText = `سؤال الطالب: ${message || "(سؤال في الصورة المرفقة)"}\n\nالمادة المتاحة للإجابة:\n${ctx || "(لا توجد مادة مطابقة. لو الرسالة سؤال عن المادة قل «المعلومة دي مش موجودة في المادة اللي على الموقع». لو تحية أو كلام عادي رد طبيعي.)"}`;
 
   let lastErr = null;
   for (const model of MODELS()) {
     if (image && /gemma/i.test(model)) continue; // صور تحتاج موديل بين
     try {
-      const reply = await askGemini(model, apiKey, sys, userText, image);
-      return res.status(200).json({ reply, sources: chunks.map((c) => `${c.courseName} — ${c.source}`) });
+      let reply = await askGemini(model, apiKey, sys, userText, image);
+      let sources = chunks.map((c) => `${c.courseName} — ${c.source}`);
+      if (!chunks.length || /مش موجود[ةه] في المادة/.test(reply)) { reply = stripSource(reply) || reply; sources = []; }
+      return res.status(200).json({ reply, sources });
     } catch (e) {
       lastErr = e;
       if (e.status === 429 || e.status === 404 || e.status === 400 || e.status === 0) continue; // quota / wrong model id / transient → next
@@ -140,3 +149,4 @@ module.exports = async (req, res) => {
   }
   return res.status(200).json({ reply: DOWN_MSG, sources: [] });
 };
+
