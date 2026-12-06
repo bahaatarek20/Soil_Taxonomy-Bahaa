@@ -8,11 +8,19 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  // الامتحان خلص؟ لو له ساعة محددة: بعد ساعتين من البداية. لو تاريخ بس (٠٠:٠٠): بعد expires
+  const examOver = (e) => {
+    const now = Date.now();
+    const exp = e.expires ? new Date(e.expires).getTime() : 0;
+    const w = e.when ? new Date(e.when).getTime() : 0;
+    if (w && !/T00:00:00/.test(e.when)) return now > w + 2 * 3600000;
+    return exp ? now > exp : false;
+  };
   const activeExam = (meta) => {
     const q = meta && meta.exams;
     if (!q || !q.length) return null;
     const now = Date.now();
-    return q.find((e) => !(e.expires && now > new Date(e.expires).getTime())) || null;
+    return q.find((e) => !examOver(e)) || null;
   };
 
   const escapeHTML = (s) =>
@@ -689,12 +697,12 @@
     const items = [];
     SW.REGISTRY.forEach((c) =>
       (c.exams || []).forEach((e) => {
-        if (e.expires && now > new Date(e.expires).getTime()) return; // اللي فات بيختفي لوحده
+        if (e.expires && now > new Date(e.expires).getTime() + 2 * 86400000) return; // بعد يومين من الانتهاء بيتشال
         items.push({ c, e });
       })
     );
     (SW.EXTRA_EXAMS || []).forEach((x) => {
-      if (x.expires && now > new Date(x.expires).getTime()) return;
+      if (x.expires && now > new Date(x.expires).getTime() + 2 * 86400000) return;
       items.push({ c: { icon: x.icon || "📘", title: x.subject, accent: x.accent || "#64748b" }, e: x });
     });
     items.sort((a, b) => examWhen(a.e) - examWhen(b.e));
@@ -714,10 +722,11 @@
         '<div class="ue-group"><h3>' + titles[i] + "</h3>" +
         list.map(({ c, e }) => {
           const dateTxt = fullDate ? (e.date || "") : (e.date || "").replace(" ٢٠٢٦", "");
-          const sub = [e.kind, dateTxt].filter(Boolean).join(" • ") || e.title;
+          const done = examOver(e);
+          const sub = [e.kind, dateTxt, done ? "الامتحان خلص ✓" : ""].filter(Boolean).join(" • ") || e.title;
           const inner =
             '<span class="ue-ic">' + (c.icon || "📘") + "</span>" +
-            '<span class="ue-main"><b>' + escapeHTML(c.title) + "</b><small>" + escapeHTML(sub) + "</small></span>";
+            '<span class="ue-main"><b' + (done ? ' style="text-decoration:line-through;opacity:.6"' : "") + ">" + escapeHTML(c.title) + "</b><small>" + escapeHTML(sub) + "</small></span>";
           return c.id
             ? '<a class="ue-row" style="--ca:' + c.accent + '" href="#c/' + c.id + '/plan">' + inner + '<span class="ue-go">←</span></a>'
             : '<div class="ue-row static" style="--ca:' + c.accent + '">' + inner + "</div>";
@@ -744,7 +753,6 @@
       : '<div class="hub-empty">📅 مفيش امتحانات جاية مسجلة دلوقتي<small>أول ما معاد يتأكد هيظهر هنا وعلى الرئيسية.</small></div>';
   }
   function renderHome() {
-    renderUpcoming();
     const deptCourses = SW.REGISTRY.filter((c) => !c.group);
     const yearCourses = SW.REGISTRY.filter((c) => c.group);
     const groupName = yearCourses.length ? yearCourses[0].group : "مقررات الفرقة الأولى والثانية";
@@ -2471,3 +2479,4 @@
   updateSidebarStreak();
   route();
 })();
+

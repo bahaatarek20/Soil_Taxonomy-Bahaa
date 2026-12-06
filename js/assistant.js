@@ -18,6 +18,11 @@
 .ai-msg.user{align-self:flex-start;background:#1d4ed8;color:#fff;border-end-start-radius:.2rem}
 .ai-msg.bot{align-self:flex-end;background:rgba(148,163,184,.14);border-end-end-radius:.2rem}
 .ai-msg.bot.err{background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35)}
+.ai-mic.on{background:#dc2626;color:#fff;animation:aimic 1.2s ease-in-out infinite}
+@keyframes aimic{50%{opacity:.65}}
+.ai-speak{display:inline-flex;align-items:center;justify-content:center;width:1.9rem;height:1.9rem;margin:.35rem 0 0;padding:0;border:none;border-radius:50%;background:rgba(148,163,184,.22);color:inherit;cursor:pointer}
+.ai-speak.on{background:#16a34a;color:#fff}
+.ai-speak svg{pointer-events:none}
 .ai-msg img{max-width:100%;border-radius:.5rem;margin-bottom:.35rem;display:block}
 .ai-hint{text-align:center;opacity:.65;font-size:.78rem;margin:.4rem 0}
 .ai-typing{align-self:flex-end;opacity:.7;font-size:.85rem;padding:.3rem .6rem}
@@ -39,7 +44,7 @@
   const fab = document.createElement("button");
   fab.className = "ai-fab";
   fab.type = "button";
-  fab.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> اسأل Bahaa AI';
+  fab.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4.5"/><circle cx="12" cy="3.6" r="1.1" fill="currentColor"/><circle cx="9" cy="13" r="1.3" fill="currentColor"/><circle cx="15" cy="13" r="1.3" fill="currentColor"/><path d="M2 12.5v3M22 12.5v3"/></svg> اسأل Bahaa AI';
 
   const panel = document.createElement("section");
   panel.className = "ai-panel";
@@ -47,7 +52,7 @@
   panel.setAttribute("aria-label", "Bahaa AI");
   panel.innerHTML = `
     <div class="ai-head">
-      <div>Bahaa AI<small>بيجاوب من مادة المقررات وبيقولك المصدر</small></div>
+      <div>Bahaa AI<small>بيجاوب من المقررات وبيقولك لو الإجابة من بره المادة</small></div>
       <button type="button" class="ai-close" aria-label="قفل">×</button>
     </div>
     <div class="ai-log"></div>
@@ -55,7 +60,10 @@
     <div class="ai-thumb" hidden></div>
     <form class="ai-form">
       <input type="file" accept="image/*" hidden>
+      <input type="file" accept="image/*" capture="environment" hidden class="ai-camfile">
+      <button type="button" class="ai-attach ai-cam" title="صوّر السؤال بالكاميرا"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
       <button type="button" class="ai-attach" title="أرفق صورة سؤال"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+      <button type="button" class="ai-attach ai-mic" title="اتكلم بدل ما تكتب" aria-label="اتكلم بدل ما تكتب" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></button>
       <textarea rows="1" placeholder="اكتب سؤالك في أي مادة…"></textarea>
       <button type="submit" class="ai-send">ابعت</button>
     </form>`;
@@ -75,18 +83,73 @@
     const m = location.hash.match(/^#c\/([a-z-]+)\//);
     return m ? m[1] : null;
   }
+  // ---------- قراءة الرد بصوت عالي (صوت المتصفح ar-EG، من غير أي كوتا) ----------
+  const SPK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  const STOPI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+  const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const speakText = (t) => String(t).replace(/\n*[^\n]*📚\s*المصدر[\s\S]*$/u, "").replace(/[*_#`>]+/g, " ")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, " ").replace(/\s+/g, " ").trim();
+  function pickVoice() {
+    const vs = speechSynthesis.getVoices().filter((v) => /^ar/i.test(v.lang));
+    if (!vs.length) return null;
+    const female = /female|laila|leila|salma|hoda|zariyah|mariam|amira|noura|fatima|sara|مريم|ليلى|سلمى/i;
+    const male = /majed|maged|naayf|hamed|tarik|tareq|ahmed|male|مجد|طارق|حامد/i;
+    const score = (v) => (/EG/i.test(v.lang) ? 4 : 0) + (male.test(v.name) ? 3 : 0) - (female.test(v.name) ? 3 : 0) + (v.localService ? 0 : 0.5);
+    return vs.sort((a, b) => score(b) - score(a))[0];
+  }
+  let speakingBtn = null;
+  function stopSpeak() { if (curAudio) { curAudio.pause(); curAudio = null; } if (canSpeak) speechSynthesis.cancel(); if (speakingBtn) { speakingBtn.classList.remove("on"); speakingBtn.innerHTML = SPK; speakingBtn = null; } }
+  const AUDIO = new Map(); // نص → data URL (كاش في الجلسة)
+  let curAudio = null;
+  function fallbackSpeak(btn, text) {
+    if (!canSpeak) return stopSpeak();
+    const u = new SpeechSynthesisUtterance(speakText(text));
+    const v = pickVoice();
+    u.lang = v ? v.lang : "ar-EG"; if (v) u.voice = v;
+    u.rate = 0.95; u.pitch = 0.9;
+    u.onend = u.onerror = () => { if (speakingBtn === btn) stopSpeak(); };
+    speechSynthesis.speak(u);
+  }
+  async function toggleSpeak(btn, text) {
+    if (speakingBtn === btn) return stopSpeak();
+    stopSpeak();
+    speakingBtn = btn; btn.classList.add("on"); btn.innerHTML = STOPI;
+    const clean = speakText(text);
+    try {
+      let url = AUDIO.get(clean);
+      if (!url) {
+        const r = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: clean }) });
+        const j = await r.json();
+        if (!r.ok || !j.audio) throw new Error("tts");
+        url = "data:audio/wav;base64," + j.audio; AUDIO.set(clean, url);
+      }
+      if (speakingBtn !== btn) return; // اتوقف وهو بيحمّل
+      curAudio = new Audio(url);
+      curAudio.onended = () => { if (speakingBtn === btn) stopSpeak(); };
+      await curAudio.play();
+    } catch (e) {
+      if (speakingBtn === btn) fallbackSpeak(btn, text);
+    }
+  }
+  if (canSpeak) speechSynthesis.getVoices();
   function addMsg(cls, text, imgUrl) {
     const d = document.createElement("div");
     d.className = "ai-msg " + cls;
     if (imgUrl) { const im = document.createElement("img"); im.src = imgUrl; d.appendChild(im); }
     d.appendChild(document.createTextNode(text));
+    if (canSpeak && cls === "bot" && !d.dataset.nospeak && speakText(text).length > 1) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "ai-speak"; b.title = "اسمع الرد"; b.setAttribute("aria-label", "اسمع الرد"); b.innerHTML = SPK;
+      b.addEventListener("click", () => toggleSpeak(b, text));
+      d.appendChild(document.createElement("br")); d.appendChild(b);
+    }
     log.appendChild(d);
     log.scrollTop = log.scrollHeight;
     return d;
   }
   function welcome() {
     if (log.children.length) return;
-    addMsg("bot", "أهلاً! اسألني أي حاجة في المواد الخمسة — تعريف، قانون، مسألة، أو ابعت صورة السؤال. بجاوب من المادة وبقولك المصدر تحت.");
+    addMsg("bot welcome", "أهلاً بيك! اسألني أي حاجة، تعريف، قانون، مسألة، أو ابعت صورة السؤال. بجاوب من المادة وبقولك المصدر.");
     const c = currentCourse();
     if (c) { const h = document.createElement("div"); h.className = "ai-hint"; h.textContent = "هجاوب في سياق المادة اللي انت فاتحها دلوقتي"; log.appendChild(h); }
   }
@@ -94,9 +157,11 @@
   fab.addEventListener("click", () => { panel.hidden = !panel.hidden; if (!panel.hidden) { welcome(); ta.focus(); } });
   panel.querySelector(".ai-close").addEventListener("click", () => { panel.hidden = true; });
 
-  panel.querySelector(".ai-attach").addEventListener("click", () => file.click());
-  file.addEventListener("change", () => {
-    const f = file.files[0];
+  const camFile = panel.querySelector(".ai-camfile");
+  panel.querySelector(".ai-attach:not(.ai-cam)").addEventListener("click", () => file.click());
+  panel.querySelector(".ai-cam").addEventListener("click", () => camFile.click());
+  const onPick = (inp) => {
+    const f = inp.files[0];
     if (!f) return;
     const rd = new FileReader();
     rd.onload = () => {
@@ -115,8 +180,39 @@
       im.src = rd.result;
     };
     rd.readAsDataURL(f);
-    file.value = "";
-  });
+    inp.value = "";
+  };
+  file.addEventListener("change", () => onPick(file));
+  camFile.addEventListener("change", () => onPick(camFile));
+
+  // ---------- إملاء بالصوت (SpeechRecognition، ar-EG) ----------
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micBtn = panel.querySelector(".ai-mic");
+  if (SR && micBtn) {
+    micBtn.hidden = false;
+    let rec = null, base = "";
+    const stopMic = () => { if (rec) { try { rec.stop(); } catch (e) {} } };
+    const micOff = () => { micBtn.classList.remove("on"); rec = null; };
+    micBtn.addEventListener("click", () => {
+      if (rec) return stopMic();
+      if (typeof stopSpeak === "function") stopSpeak();
+      base = ta.value.trim();
+      const r = new SR();
+      r.lang = "ar-EG"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+      r.onresult = (ev) => {
+        let t = "";
+        for (let k = 0; k < ev.results.length; k++) t += ev.results[k][0].transcript;
+        ta.value = (base ? base + " " : "") + t.trim();
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+      r.onerror = (ev) => {
+        micOff();
+        if (ev.error === "not-allowed" || ev.error === "service-not-allowed") addMsg("bot err", "المايك مش مسموح. فعّل إذن المايك للموقع من إعدادات المتصفح وجرّب تاني.");
+      };
+      r.onend = () => { micOff(); ta.focus(); };
+      try { rec = r; r.start(); micBtn.classList.add("on"); } catch (e) { micOff(); }
+    });
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -137,3 +233,4 @@
     } finally { typing.hidden = true; }
   });
 })();
+
