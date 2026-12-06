@@ -133,11 +133,6 @@
       "title": "موديل 15 — ورقة الدكتور الأصلية بإجابتها",
       "aim": "الصفحة 15 من ملف حل نماذج امتحان العملي (إدارة الري 2027) زي ما هي. الإجابة الصح معلّمة بالأخضر في الورقة.",
       "html": "<figure style=\"margin:0\"><img src=\"img/ir-prac/m-15.jpg\" alt=\"موديل 15\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;border:1px solid var(--border,#ddd);border-radius:8px;background:#fff\"></figure>"
-    },
-    {
-      "title": "سؤال إضافي — تقدير نسبة الرطوبة بالميكروويف",
-      "aim": "الصورة زي ما هي، والإجابة الصح معلّمة بالأحمر (س١: ب ١٢.٥٪، س٢: د ٨.٠٪).",
-      "html": "<div class=\"tip\"><b>تنبيه:</b> في س٢ الوزن (الجفنة + العينة الجافة) مكتوب ٧٠.٢ جم وهو أكبر من (الجفنة + العينة الرطبة) ٦٥ جم، يعني غالباً غلطة طباعة في الورقة. الإجابة المعلّمة د ٨.٠٪ متسيبة زي ما هي.</div><figure style=\"margin:8px 0 0\"><img src=\"img/ir-prac/extra-moisture.jpg\" alt=\"تقدير الرطوبة بالميكروويف\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;border:1px solid var(--border,#ddd);border-radius:8px;background:#fff\"></figure>"
     }
   ]
 };
