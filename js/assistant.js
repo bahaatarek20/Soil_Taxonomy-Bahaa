@@ -59,7 +59,7 @@
     <div class="ai-typing" hidden>بيفكر…</div>
     <div class="ai-thumb" hidden></div>
     <form class="ai-form">
-      <input type="file" accept="image/*" hidden>
+      <input type="file" accept="image/*,application/pdf,.pdf" hidden>
       <input type="file" accept="image/*" capture="environment" hidden class="ai-camfile">
       <button type="button" class="ai-attach ai-cam" title="صوّر السؤال بالكاميرا"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
       <button type="button" class="ai-attach" title="أرفق صورة سؤال"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
@@ -78,6 +78,8 @@
   const file = form.querySelector("input[type=file]");
   const thumb = panel.querySelector(".ai-thumb");
   let imgData = null;
+  const hist = []; // آخر الرسايل لسياق المحادثة وتعليمات المصدر
+  let lastSources = [];
 
   function currentCourse() {
     const m = location.hash.match(/^#c\/([a-z-]+)\//);
@@ -108,6 +110,18 @@
   const onPick = (inp) => {
     const f = inp.files[0];
     if (!f) return;
+    if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) {
+      if (f.size > 3 * 1024 * 1024) { addMsg("bot err", "ملف الـ PDF كبير (أكتر من ٣ ميجا). قسّمه أو ابعت الصفحات المهمة بس."); inp.value = ""; return; }
+      const rp = new FileReader();
+      rp.onload = () => {
+        imgData = { data: String(rp.result).split(",")[1], mime: "application/pdf", url: null, name: f.name };
+        thumb.hidden = false; thumb.innerHTML = "";
+        const s2 = document.createElement("span"); s2.textContent = "ملف PDF جاهز: " + f.name.slice(0, 40) + " (ابعت سؤالك)"; thumb.appendChild(s2);
+      };
+      rp.readAsDataURL(f); inp.value = "";
+      return;
+    }
+    if (!/^image\//.test(f.type)) { addMsg("bot err", "الملف ده مش مدعوم. ابعت صورة أو PDF."); inp.value = ""; return; }
     const rd = new FileReader();
     rd.onload = () => {
       const im = new Image();
@@ -198,15 +212,16 @@
     e.preventDefault();
     const msg = ta.value.trim();
     if (!msg && !imgData) return;
-    addMsg("user", msg || "جاوب على السؤال اللي في الصورة", imgData && imgData.url);
+    addMsg("user", (imgData && imgData.mime === "application/pdf" ? "[PDF: " + imgData.name + "]\n" : "") + (msg || (imgData && imgData.mime === "application/pdf" ? "اشرحلي الملف ده" : "جاوب على السؤال اللي في الصورة")), imgData && imgData.url);
     ta.value = ""; ta.style.height = "auto";
-    const payload = { message: msg, course: currentCourse(), image: imgData ? { data: imgData.data, mime: imgData.mime } : null };
+    const payload = { message: msg || (imgData && imgData.mime === "application/pdf" ? "اشرحلي الملف ده" : ""), course: currentCourse(), history: hist.slice(-6), lastSources, image: imgData ? { data: imgData.data, mime: imgData.mime } : null };
+    hist.push({ role: "user", text: String(msg || "").slice(0, 500) });
     imgData = null; thumb.hidden = true;
     typing.hidden = false;
     try {
       const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.reply) addMsg("bot", j.reply);
+      if (r.ok && j.reply) { addMsg("bot", j.reply); hist.push({ role: "bot", text: String(j.reply).slice(0, 500) }); if (!j.keepSources) lastSources = Array.isArray(j.sources) ? j.sources.slice(0, 6) : []; if (hist.length > 12) hist.splice(0, hist.length - 12); }
       else addMsg("bot err", j.message || "حصلت مشكلة مؤقتة، جرّب تاني");
     } catch {
       addMsg("bot err", "مفيش نت أو السيرفر مش متاح دلوقتي — جرّب تاني بعد شوية");
