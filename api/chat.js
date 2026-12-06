@@ -143,7 +143,7 @@ module.exports = async (req, res) => {
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
   const message = String(body?.message || "").slice(0, 2000).trim();
-  const course = ["soil-survey", "irrigation", "pollution", "chem-min", "statistics", "maintenance"].includes(body?.course) ? body.course : null;
+  const course = ["soil-survey", "irrigation", "pollution", "chem-min", "statistics", "maintenance", "hort", "climate"].includes(body?.course) ? body.course : null;
   const imMime = String(body?.image?.mime || "image/jpeg");
   const okMime = /^image\/(jpeg|png|webp|heic|heif)$/.test(imMime) || imMime === "application/pdf";
   const image = body?.image && typeof body.image.data === "string" && okMime && body.image.data.length < 4_200_000
