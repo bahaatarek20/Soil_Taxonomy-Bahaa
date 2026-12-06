@@ -1934,7 +1934,7 @@
     $("#qCounter").textContent = `سؤال ${quiz.i + 1} من ${quiz.list.length}`;
     $("#qScore").textContent = `✓ ${quiz.score}`;
     $("#qBar").style.width = (quiz.i / quiz.list.length) * 100 + "%";
-    const lbl = typeof q.l === "number" ? lecLabel(q.l) : q.l;
+    const lbl = typeof q.l === "number" ? lecLabel(q.l) : q.l === "prac" && q.m ? "🧪 عملي • موديل " + arD(q.m) : q.l === "oral" && q.m ? "🎙️ شفوي • موديل " + arD(q.m) : q.l;
     $("#qTag").textContent = `${lbl}${q.isTF ? " • صح ولا غلط" : ""}`;
 
     const fq = $("#qFreq");
@@ -2051,7 +2051,7 @@
       <h3 class="wl-title">📌 الأسئلة اللي غلطت فيها (${quiz.wrongNow.length})</h3>
       ${quiz.wrongNow.map(({ q, chosen }) => `
         <div class="wl">
-          <span class="tag">${typeof q.l === "number" ? lecLabel(q.l) : escapeHTML(q.l)}</span>
+          <span class="tag">${typeof q.l === "number" ? lecLabel(q.l) : q.l === "prac" && q.m ? "🧪 عملي • موديل " + arD(q.m) : q.l === "oral" && q.m ? "🎙️ شفوي • موديل " + arD(q.m) : escapeHTML(q.l)}</span>
           <p class="wl-q">${escapeHTML(q.q)}</p>
           <p class="wl-a bad">✗ إجابتك: ${escapeHTML(q.o[chosen])}</p>
           <p class="wl-a good">✓ الصح: ${escapeHTML(q.o[q.a])}</p>
