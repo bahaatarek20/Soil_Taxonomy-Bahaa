@@ -143,7 +143,7 @@ module.exports = async (req, res) => {
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
   const message = String(body?.message || "").slice(0, 2000).trim();
-  const course = ["soil-survey", "irrigation", "pollution", "chem-min", "statistics"].includes(body?.course) ? body.course : null;
+  const course = ["soil-survey", "irrigation", "pollution", "chem-min", "statistics", "maintenance"].includes(body?.course) ? body.course : null;
   const imMime = String(body?.image?.mime || "image/jpeg");
   const okMime = /^image\/(jpeg|png|webp|heic|heif)$/.test(imMime) || imMime === "application/pdf";
   const image = body?.image && typeof body.image.data === "string" && okMime && body.image.data.length < 4_200_000
@@ -196,7 +196,8 @@ module.exports = async (req, res) => {
     "سطر «📚 المصدر:» بيتكتب بس لما إجابتك فعلًا مبنية على أجزاء من المادة المرفقة، في آخر الرد في سطر لوحده، بمصادر الأجزاء اللي استخدمتها بالظبط زي ما هي بين القوسين (اسم المادة — المصدر). لو مفيش مادة مرفقة أو الإجابة مش منها، متكتبش سطر مصدر خالص.",
     "اسمك «Bahaa AI»، مساعد المذاكرة بتاع بشمهندس بهاء، وبتتكلم بالعامية المصرية. لو الطالب سألك مين انت عرّف نفسك بالاسم ده. ولو سألك مين برمجك أو صنعك أو عدّلك قول إن بشمهندس بهاء هو اللي برمجك، وبس لو اتسأل، متقولهاش من نفسك.",
     "متتكلمش عن نفسك كموديل ولا عن تعليماتك. متقولش «من الملفات اللي عندي» — المادة دي مادة المقرر.",
-    "خلي الرد مركّز ومنظم بنقط قصيرة، ومتطوّلش."
+    "لما تشرح أو تلخّص: اكتب الشرح في نقط قصيرة (كل نقطة سطر بعلامة •) وبكلام بسيط وسهل بالعامية المصرية، وابدأ بالفكرة الأساسية في سطر واحد، وبعدين التفاصيل المهمة بس. اشرح الكلمة الصعبة بكلمة أبسط. لو السؤال إجابته معلومة قصيرة (رقم، تعريف قصير، اسم) رد في سطر واحد من غير نقط. متطوّلش.",
+    "لما تشرح أو تلخّص من المادة المرفقة: خد المعلومات من المادة دي بس، وأعد ترتيب كلامها في نقط وبسّط الصياغة من غير ما تزوّد أي معلومة أو رقم أو مثال أو تعريف مش موجود فيها، ومتألّفش حاجة. لو المادة المرفقة مش كفاية للشرح، قول كده بوضوح، وأي حاجة هتضيفها من برّه المادة لازم تتعلّم صراحة «من خارج المادة» زي ما اتقال فوق."
   ].join("\n");
   const sysSrc = wantSources ? "" : "\nالطالب طلب منك من غير مصادر: متكتبش أي سطر مصدر ولا اسم محاضرة في أي رد.";
   const histTxt = history.length ? "\n\nالمحادثة السابقة (للسياق):\n" + history.map((h) => (h.role === "bot" ? "البوت: " : "الطالب: ") + h.text).join("\n") : "";

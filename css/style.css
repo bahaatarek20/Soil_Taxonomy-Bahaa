@@ -2017,3 +2017,10 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 .pillars-strip a.p-card { text-decoration: none; color: inherit; cursor: pointer; }
 .ue-all { font-size: 0.8rem; font-weight: 800; color: var(--clay); text-decoration: none; }
 .ue-all:hover { text-decoration: underline; }
+
+/* شارة "الامتحان خلص" في المواعيد */
+.ue-done{display:inline-block;align-self:flex-start;margin-top:6px;padding:3px 12px;border-radius:999px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;font-size:.82rem;font-weight:800;line-height:1.5}
+[data-theme="dark"] .ue-done,.dark .ue-done{background:rgba(239,68,68,.18);color:#fca5a5;border-color:rgba(248,113,113,.45)}
+
+/* الفوتر ما يتغطاش بزرار Bahaa AI العايم */
+.foot{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}

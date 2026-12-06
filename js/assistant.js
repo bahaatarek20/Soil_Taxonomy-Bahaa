@@ -3,7 +3,7 @@
   "use strict";
 
   const css = `
-.ai-fab{position:fixed;bottom:5.2rem;inset-inline-start:1rem;z-index:60;display:flex;align-items:center;gap:.45rem;
+.ai-fab{position:fixed;bottom:5.2rem;inset-inline-start:1rem;z-index:60;transition:transform .2s;display:flex;align-items:center;gap:.45rem;
  background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;border:none;border-radius:999px;padding:.6rem 1rem;
  font:inherit;font-weight:800;font-size:.92rem;box-shadow:0 6px 22px rgba(14,165,233,.35);cursor:pointer}
 .ai-panel{position:fixed;inset-inline-start:1rem;bottom:5.2rem;z-index:61;width:min(26rem,calc(100vw - 1rem));height:min(36rem,calc(100dvh - 7rem));max-height:calc(100dvh - 6rem);
@@ -46,6 +46,21 @@
   fab.type = "button";
   fab.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4.5"/><circle cx="12" cy="3.6" r="1.1" fill="currentColor"/><circle cx="9" cy="13" r="1.3" fill="currentColor"/><circle cx="15" cy="13" r="1.3" fill="currentColor"/><path d="M2 12.5v3M22 12.5v3"/></svg> اسأل Bahaa AI';
 
+  // لما الفوتر يظهر، الزرار يطلع فوقه بدل ما يغطيه
+  function liftFab() {
+    const foot = document.querySelector(".foot");
+    if (!foot || !fab.isConnected) return;
+    fab.style.transform = "";
+    const f = foot.getBoundingClientRect();
+    const b = fab.getBoundingClientRect();
+    if (f.height && f.top < window.innerHeight && b.bottom > f.top - 8) {
+      fab.style.transform = "translateY(" + -Math.round(b.bottom - f.top + 8) + "px)";
+    }
+  }
+  window.addEventListener("scroll", liftFab, { passive: true });
+  window.addEventListener("resize", liftFab);
+  setInterval(liftFab, 800);
+
   const panel = document.createElement("section");
   panel.className = "ai-panel";
   panel.hidden = true;
@@ -59,10 +74,10 @@
     <div class="ai-typing" hidden>بيفكر…</div>
     <div class="ai-thumb" hidden></div>
     <form class="ai-form">
-      <input type="file" accept="image/*,application/pdf,.pdf" hidden>
+      <input type="file" accept="application/pdf,.pdf,image/*,*/*" hidden>
       <input type="file" accept="image/*" capture="environment" hidden class="ai-camfile">
       <button type="button" class="ai-attach ai-cam" title="صوّر السؤال بالكاميرا"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
-      <button type="button" class="ai-attach" title="أرفق صورة سؤال"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+      <button type="button" class="ai-attach" title="أرفق صورة أو ملف PDF" aria-label="أرفق صورة أو ملف PDF"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
       <button type="button" class="ai-attach ai-mic" title="اتكلم بدل ما تكتب" aria-label="اتكلم بدل ما تكتب" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></button>
       <textarea rows="1" placeholder="اكتب سؤالك في أي مادة…"></textarea>
       <button type="submit" class="ai-send">ابعت</button>

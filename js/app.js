@@ -12,6 +12,7 @@
   const examOver = (e) => {
     const now = Date.now();
     const exp = e.expires ? new Date(e.expires).getTime() : 0;
+    if (e.endsAt) return now > new Date(e.endsAt).getTime();
     const w = e.when ? new Date(e.when).getTime() : 0;
     if (w && !/T00:00:00/.test(e.when)) return now > w + 2 * 3600000;
     return exp ? now > exp : false;
@@ -723,10 +724,10 @@
         list.map(({ c, e }) => {
           const dateTxt = fullDate ? (e.date || "") : (e.date || "").replace(" ٢٠٢٦", "");
           const done = examOver(e);
-          const sub = [e.kind, dateTxt, done ? "الامتحان خلص ✓" : ""].filter(Boolean).join(" • ") || e.title;
+          const sub = [e.kind, dateTxt].filter(Boolean).join(" • ") || e.title;
           const inner =
             '<span class="ue-ic">' + (c.icon || "📘") + "</span>" +
-            '<span class="ue-main"><b' + (done ? ' style="text-decoration:line-through;opacity:.6"' : "") + ">" + escapeHTML(c.title) + "</b><small>" + escapeHTML(sub) + "</small></span>";
+            '<span class="ue-main"><b' + (done ? ' style="text-decoration:line-through;opacity:.6"' : "") + ">" + escapeHTML(c.title) + "</b><small>" + escapeHTML(sub) + "</small>" + (done ? '<span class="ue-done">الامتحان خلص ✓</span>' : "") + "</span>";
           return c.id
             ? '<a class="ue-row" style="--ca:' + c.accent + '" href="#c/' + c.id + '/plan">' + inner + '<span class="ue-go">←</span></a>'
             : '<div class="ue-row static" style="--ca:' + c.accent + '">' + inner + "</div>";
@@ -1341,7 +1342,7 @@
         <div class="lec-actions">
           <button class="btn sm ghost" id="expandAll">⇕ افتح الكل</button>
           <button class="btn sm ghost" id="printLec">🖨️ طباعة</button>
-          <a class="btn sm primary" href="#c/${C.id}/quiz/${L.quiz || L.id}">✍️ اختبر نفسك في ${L.quizLabel || lecLabel(L.id)}</a>
+          ${(C.questions || []).length ? `<a class="btn sm primary" href="#c/${C.id}/quiz/${L.quiz || L.id}">✍️ اختبر نفسك في ${L.quizLabel || lecLabel(L.id)}</a>` : ""}
         </div>
       </div>
       <div class="sections">
@@ -1353,7 +1354,7 @@
       </div>
       <div class="lec-nav">
         ${idx > 0 ? `<a class="btn ghost" href="#c/${C.id}/summary/${list[idx - 1].id}">→ ${list[idx - 1].title}</a>` : "<span></span>"}
-        ${idx + 1 < list.length ? `<a class="btn ghost" href="#c/${C.id}/summary/${list[idx + 1].id}">${list[idx + 1].title} ←</a>` : `<a class="btn primary" href="#c/${C.id}/comparisons">🔗 المقارنات والربط ←</a>`}
+        ${idx + 1 < list.length ? `<a class="btn ghost" href="#c/${C.id}/summary/${list[idx + 1].id}">${list[idx + 1].title} ←</a>` : `${(C.comparisons || []).length ? `<a class="btn primary" href="#c/${C.id}/comparisons">🔗 المقارنات والربط ←</a>` : "<span></span>"}`}
       </div>`;
 
     attachSummarySpeakers($("#lecture"));
