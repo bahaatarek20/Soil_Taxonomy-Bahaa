@@ -2024,3 +2024,30 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 
 /* الفوتر ما يتغطاش بزرار Bahaa AI العايم */
 .foot{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+
+/* ---------- بنك الأسئلة ---------- */
+.bank-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.8rem 0; }
+.bank-bar select { font: inherit; font-size: 0.9rem; padding: 0.45rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text); min-width: 0; max-width: 100%; }
+.bank-bar .bank-count { color: var(--muted); font-size: 0.85rem; font-weight: 700; margin-inline-start: auto; }
+.bank-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.bank-unit { font-family: var(--font-head); font-size: 1.05rem; margin: 0.9rem 0 0.1rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--border); }
+.bank-unit small { color: var(--muted); font-size: 0.78rem; font-weight: 700; margin-inline-start: 0.4rem; }
+.bank-q { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0.85rem 1rem; box-shadow: var(--shadow-sm); }
+.bank-head { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.45rem; }
+.bank-n { min-width: 1.9rem; height: 1.9rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--violet); color: #fff; font-weight: 800; font-size: 0.85rem; padding: 0 0.4rem; }
+.bank-tag { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+.bank-tag i { width: 4px; height: 4px; border-radius: 50%; background: var(--border-strong); }
+.bank-text { font-weight: 700; line-height: 1.8; overflow-wrap: anywhere; }
+.bank-opts { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.bank-opts li { display: flex; gap: 0.55rem; align-items: baseline; line-height: 1.7; overflow-wrap: anywhere; }
+.bank-opts li span { font-weight: 800; color: var(--muted); min-width: 1.3rem; }
+.bank-a { margin-top: 0.55rem; }
+.bank-a summary { cursor: pointer; list-style: none; font-weight: 800; font-size: 0.85rem; color: var(--violet); }
+.bank-a summary::-webkit-details-marker { display: none; }
+.bank-a summary::after { content: " ⌄"; }
+.bank-ans { margin-top: 0.4rem; padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--surface-2); border-right: 3px solid var(--violet); line-height: 1.8; overflow-wrap: anywhere; }
+.bank-exp { white-space: pre-line; font-weight: 500; }
+.bank-ans b + .bank-exp { margin-top: 0.25rem; }
+.bank-src { margin-top: 0.5rem; color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+@media print { .bank-bar, #bankScope { display: none !important; } .bank-a:not([open]) .bank-ans { display: block; } }
+.bank-q bdi.nw { white-space: nowrap; }

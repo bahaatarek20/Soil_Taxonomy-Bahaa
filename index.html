@@ -70,6 +70,7 @@
           <a data-sub="cards"><span class="dot"></span><span>كروت الحفظ</span></a>
           <a data-sub="quiz"><span class="dot"></span><span>الاختبار التفاعلي</span></a>
           <a data-sub="exams"><span class="dot"></span><span>امتحانات السنين السابقة</span></a>
+          <a data-sub="bank"><span class="dot"></span><span>بنك الأسئلة</span></a>
           <a data-sub="practical"><span class="dot"></span><span>العملي والأجهزة</span></a>
           <a data-sub="oral"><span class="dot"></span><span>الشفوي (محاضرات وسكاشن)</span></a>
         </nav>
@@ -291,6 +292,7 @@
           <div class="subbar" id="quizSubbar" hidden>
             <a data-sub="quiz">اختبار تفاعلي</a>
             <a data-sub="exams">امتحانات السنين السابقة</a>
+            <a data-sub="bank">بنك الأسئلة</a>
           </div>
 
           <!-- ===== الخطة ===== -->
@@ -520,6 +522,32 @@
             <div id="prac-calculators" hidden>
               <div class="tools" id="pracTools"></div>
             </div>
+          </div>
+
+          <!-- ===== بنك الأسئلة ===== -->
+          <div id="cv-bank" class="cview">
+            <div class="section-head">
+              <div>
+                <h2>بنك الأسئلة</h2>
+                <p class="muted">أسئلة من ملفات المحاضرات والسكاشن فقط، ومصدر كل سؤال مكتوب تحته.</p>
+              </div>
+            </div>
+            <div class="subbar inline" id="bankScope">
+              <button type="button" class="active" data-scope="lec">المحاضرات</button>
+              <button type="button" data-scope="sec">السكاشن</button>
+            </div>
+            <div class="bank-bar">
+              <select id="bankUnit" aria-label="الوحدة"></select>
+              <select id="bankType" aria-label="نوع الأسئلة">
+                <option value="all">كل الأنواع</option>
+                <option value="tf">صح أو غلط</option>
+                <option value="mc">اختيار من متعدد</option>
+                <option value="qa">سؤال وجواب</option>
+              </select>
+              <span class="bank-count" id="bankCount"></span>
+              <button type="button" class="btn ghost sm" id="bankShow">إظهار الإجابات</button>
+            </div>
+            <div id="bankList" class="bank-list"></div>
           </div>
 
           <!-- ===== الشفوي ===== -->

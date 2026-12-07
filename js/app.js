@@ -289,9 +289,9 @@
   /* =========================================================
      الراوتر الرئيسي
      ========================================================= */
-  const COURSE_VIEWS = ["plan", "summary", "comparisons", "numbers", "cards", "quiz", "exams", "practical", "oral"];
+  const COURSE_VIEWS = ["plan", "summary", "comparisons", "numbers", "cards", "quiz", "exams", "practical", "oral", "bank"];
   const STUDY_SUBS = ["plan", "summary", "comparisons", "numbers"];
-  const QUIZ_SUBS = ["quiz", "exams"];
+  const QUIZ_SUBS = ["quiz", "exams", "bank"];
 
   let labMounted = false;
   let activeCategory = "الكل";
@@ -318,7 +318,8 @@
     quiz: "الاختبار التفاعلي",
     exams: "امتحانات السنين السابقة",
     practical: "المعمل العملي والأجهزة",
-    oral: "الشفوي"
+    oral: "الشفوي",
+    bank: "بنك الأسئلة"
   };
 
   /* ---------- القائمة الجانبية المنزلقة للموبايل والتابلت (Drawer) ---------- */
@@ -350,6 +351,7 @@
       case "cards": return (C.cards || []).length > 0;
       case "quiz": return (C.questions || []).length > 0;
       case "exams": return (C.pastExams || []).length > 0;
+      case "bank": return (C.bank || []).length > 0;
       case "practical": { const P = C.practical || {}; return (P.experiments || []).length > 0 || (P.equipment || []).length > 0; }
       case "oral": { const O = C.oral || {}; const L = O.lectures || {}; return (L.qa || []).length > 0 || (L.tf || []).length > 0 || (O.sections || []).length > 0; }
       default: return true;
@@ -558,6 +560,7 @@
           examState.qtype = "all";
           oralState.tab = "lectures";
           oralState.hideAnswers = false;
+          bankState.scope = "lec"; bankState.unit = "all"; bankState.type = "all"; bankState.show = false;
           pracState.tab = "experiments";
           resetQuizSelection();
           showQuizPane("setup");
@@ -587,6 +590,7 @@
           else if (!$("#quizSetup").hidden) renderSetup();
         }
         if (sub === "exams") { renderExams(); touchStreak(); }
+        if (sub === "bank") { if (["lec", "sec"].includes(arg)) { bankState.scope = arg; bankState.unit = "all"; } renderBank(); touchStreak(); }
         if (sub === "practical") {
           if (["experiments", "equipment", "calculators"].includes(arg)) pracState.tab = arg;
           renderPractical();
@@ -2397,6 +2401,75 @@
     const sp = e.target.closest("[data-speak]");
     if (sp) speak(sp.dataset.speak);
   });
+
+
+  /* =========================================================
+     بنك الأسئلة: اختيار نطاق (محاضرات / سكاشن) ثم وحدة ونوع، مع إظهار وإخفاء الإجابات
+     ========================================================= */
+  const bankState = { scope: "lec", unit: "all", type: "all", show: false };
+  const BANK_TYPES = { tf: "صح أو غلط", mc: "اختيار من متعدد", qa: "سؤال وجواب" };
+  const BANK_LETTERS = ["أ", "ب", "ج", "د", "هـ"];
+
+  const BANK_RUN = /[A-Za-z0-9Σ∫√−=+×÷<>≤≥(][A-Za-z0-9Σ∫√\u0370-\u03FF′ᵢⁿₙ₀-₉\u0300-\u036F²³⁴⁺¹()\[\]{}=+\-−×÷·\/<>≤≥≠|.,%★ ]*[A-Za-z0-9Σ∫√\u0370-\u03FF)²³⁴%★ᵢⁿₙ₀-₉\u0300-\u036F]|[A-Za-z0-9Σ∫√]/g;
+  const bankFmt = (t) => escapeHTML(t).replace(BANK_RUN, (m) => (m.length > 1 && m.length <= 26 ? `<bdi dir="ltr" class="nw">${m}</bdi>` : `<bdi dir="ltr">${m}</bdi>`));
+
+  function renderBank() {
+    const C = activeCourse;
+    const all = C.bank || [];
+    const hasSec = all.some((x) => x.u.charAt(0) !== "م");
+    if (!hasSec) bankState.scope = "lec";
+    $("#bankScope").style.display = hasSec ? "" : "none";
+    const isLec = bankState.scope === "lec";
+    const scoped = all.filter((x) => (x.u.charAt(0) === "م") === isLec);
+    const units = [];
+    scoped.forEach((x) => { if (!units.includes(x.u)) units.push(x.u); });
+    if (bankState.unit !== "all" && !units.includes(bankState.unit)) bankState.unit = "all";
+
+    $$("#bankScope button").forEach((b) => b.classList.toggle("active", b.dataset.scope === bankState.scope));
+    $("#bankUnit").innerHTML =
+      `<option value="all">${isLec ? "كل المحاضرات" : "كل السكاشن"}</option>` +
+      units.map((u) => `<option value="${escapeHTML(u)}"${u === bankState.unit ? " selected" : ""}>${escapeHTML(u)}</option>`).join("");
+    $("#bankType").value = bankState.type;
+    $("#bankShow").textContent = bankState.show ? "إخفاء الإجابات" : "إظهار الإجابات";
+
+    const list = scoped.filter((x) => (bankState.unit === "all" || x.u === bankState.unit) && (bankState.type === "all" || x.t === bankState.type));
+    $("#bankCount").textContent = `${arD(list.length)} سؤال`;
+    const box = $("#bankList");
+    if (!list.length) { box.innerHTML = `<div class="empty"><h3>لا توجد أسئلة بهذا الاختيار</h3></div>`; return; }
+
+    let n = 0, last = null, html = "";
+    list.forEach((x) => {
+      if (x.u !== last) {
+        last = x.u;
+        const cnt = list.filter((y) => y.u === x.u).length;
+        html += `<h3 class="bank-unit">${escapeHTML(x.u)} <small>${arD(cnt)} سؤال</small></h3>`;
+      }
+      n++;
+      let ans = "";
+      if (x.t === "tf") ans = `<b>${x.a ? "صح" : "غلط"}</b>${x.e ? `<div class="bank-exp">${bankFmt(x.e)}</div>` : ""}`;
+      else if (x.t === "mc") ans = `<b>${BANK_LETTERS[x.a]}) <bdi>${bankFmt(x.o[x.a])}</bdi></b>${x.e ? `<div class="bank-exp">${bankFmt(x.e)}</div>` : ""}`;
+      else ans = `<div class="bank-exp">${bankFmt(x.a)}</div>`;
+      const opts = x.t === "mc" ? `<ol class="bank-opts">${x.o.map((o, i) => `<li><span>${BANK_LETTERS[i]}</span><bdi>${bankFmt(o)}</bdi></li>`).join("")}</ol>` : "";
+      html += `
+      <article class="bank-q">
+        <div class="bank-head"><span class="bank-n">${arD(n)}</span><span class="bank-tag"><bdi>${escapeHTML(x.u)}</bdi><i></i><bdi>${BANK_TYPES[x.t]}</bdi></span></div>
+        <div class="bank-text">${bankFmt(x.q)}</div>
+        ${opts}
+        <details class="bank-a"${bankState.show ? " open" : ""}><summary>الإجابة</summary><div class="bank-ans">${ans}</div></details>
+        <div class="bank-src">المصدر: ${escapeHTML(x.src)}</div>
+      </article>`;
+    });
+    box.innerHTML = html;
+  }
+
+  $("#bankScope").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-scope]"); if (!b) return;
+    bankState.scope = b.dataset.scope; bankState.unit = "all";
+    renderBank();
+  });
+  $("#bankUnit").addEventListener("change", (e) => { bankState.unit = e.target.value; renderBank(); });
+  $("#bankType").addEventListener("change", (e) => { bankState.type = e.target.value; renderBank(); });
+  $("#bankShow").addEventListener("click", () => { bankState.show = !bankState.show; renderBank(); });
 
   /* =========================================================
      8) الركن 5: الشفوي (محاضرات + سكاشن بملخص مستقل لكل جزء)
