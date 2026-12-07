@@ -191,18 +191,19 @@
     "id": "pdf",
     "noQuiz": true,
     "title": "ملفات PDF: الجزء الأول والثاني",
-    "topic": "ملفا الجزء الأول (د. سارة) والجزء الثاني (د. محمد كامل) كما وصلا.",
+    "pdfOnly": true,
+    "topic": "ملفات PDF: الجزء الأول والثاني",
     "badge": "PDF",
     "badgeType": "read",
-    "note": "الملفان زي ما وصلوا، من غير تعديل. افتحهم أو حمّلهم.",
+    "note": "",
     "sections": [
       {
         title: "الجزء الأول - د. سارة",
-        html: `<div class="def"><b>الجزء الأول - د. سارة</b><br>ملف PDF ورقي زي ما وصل، من غير تعديل (٩ صفحات).</div><p><a class="btn sm primary" href="files/pollution/part1-sara.pdf" target="_blank" rel="noopener">فتح الملف</a> <a class="btn sm" href="files/pollution/part1-sara.pdf" download>تحميل</a></p>`
+        html: `<p><a class="btn sm primary" href="files/pollution/part1-sara.pdf" target="_blank" rel="noopener">فتح الـ PDF</a> <a class="btn sm" href="files/pollution/part1-sara.pdf" download>تحميل</a></p>`
       },
       {
         title: "الجزء الثاني - د. محمد كامل",
-        html: `<div class="def"><b>الجزء الثاني - د. محمد كامل</b><br>ملف PDF ورقي زي ما وصل، من غير تعديل (٥ صفحات).</div><p><a class="btn sm primary" href="files/pollution/part2-mohamed-kamel.pdf" target="_blank" rel="noopener">فتح الملف</a> <a class="btn sm" href="files/pollution/part2-mohamed-kamel.pdf" download>تحميل</a></p>`
+        html: `<p><a class="btn sm primary" href="files/pollution/part2-mohamed-kamel.pdf" target="_blank" rel="noopener">فتح الـ PDF</a> <a class="btn sm" href="files/pollution/part2-mohamed-kamel.pdf" download>تحميل</a></p>`
       }
     ]
   }

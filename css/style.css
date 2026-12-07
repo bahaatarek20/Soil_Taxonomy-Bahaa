@@ -2063,3 +2063,8 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
   .card-actions .btn { padding: 0.55rem 0.2rem; font-size: 0.82rem; }
   .card-tools .kbd-hint { display: none; }
 }
+
+/* فتح المحاضرة من أول المحتوى تحت الشريط العلوي */
+#lecture { scroll-margin-top: 100px; }
+
+.pdf-cards{display:grid;gap:.7rem;margin:.2rem 0 .8rem}.pdf-card{border:1px solid var(--border,#ddd);border-radius:14px;padding:1rem;background:var(--card,var(--surface,#fff))}.pdf-card h3{margin:0 0 .7rem;font-size:1.05rem}.pdf-card p{margin:0;display:flex;gap:.5rem;flex-wrap:wrap}.pdf-quiz{margin:.2rem 0 .8rem}

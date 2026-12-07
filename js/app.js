@@ -1315,6 +1315,7 @@
 
   function isSecSummary(id) { return typeof id === "string" && /^s\d+$/.test(id); }
 
+  let pendingLecScroll = false;
   function renderSummary() {
     const C = activeCourse;
     const st = getProgress(C.id, C.defaultLecture);
@@ -1339,24 +1340,32 @@
     const openIdx = pendingSectionOpen != null ? pendingSectionOpen : 0;
     pendingSectionOpen = null;
 
-    $("#lecture").innerHTML = `
-      <div class="lec-head ${L.badgeType}">
+    const quizBtn = (C.questions || []).length && !L.noQuiz ? `<a class="btn sm primary" href="#c/${C.id}/quiz/${L.quiz || L.id}">✍️ اختبر نفسك في ${L.quizLabel || lecLabel(L.id)}</a>` : "";
+    const headHTML = L.pdfOnly
+      ? (quizBtn ? `<div class="lec-actions pdf-quiz">${quizBtn}</div>` : "")
+      : `<div class="lec-head ${L.badgeType}">
         <div><span class="chip ${L.badgeType}">${L.badge}</span>
         <h2>${L.topic}</h2>
         <p>${L.note}</p></div>
         <div class="lec-actions">
           <button class="btn sm ghost" id="expandAll">⇕ افتح الكل</button>
           <button class="btn sm ghost" id="printLec">🖨️ طباعة</button>
-          ${(C.questions || []).length && !L.noQuiz ? `<a class="btn sm primary" href="#c/${C.id}/quiz/${L.quiz || L.id}">✍️ اختبر نفسك في ${L.quizLabel || lecLabel(L.id)}</a>` : ""}
+          ${quizBtn}
         </div>
-      </div>
-      <div class="sections">
+      </div>`;
+    const secsHTML = L.pdfOnly
+      ? `<div class="pdf-cards">${L.sections.map((s) => `<div class="pdf-card"><h3>${s.title}</h3>${s.html}</div>`).join("")}</div>`
+      : `<div class="sections">
         ${L.sections.map((s, i) => `
           <details class="sec" ${i === openIdx ? "open" : ""}>
             <summary><span class="sec-n">${i + 1}</span><span class="sec-t">${s.title}</span><span class="chev">⌄</span></summary>
             <div class="sec-body">${s.html}</div>
           </details>`).join("")}
-      </div>
+      </div>`;
+
+    $("#lecture").innerHTML = `
+      ${headHTML}
+      ${secsHTML}
       <div class="lec-nav">
         ${idx > 0 ? `<a class="btn ghost" href="#c/${C.id}/summary/${list[idx - 1].id}">→ ${list[idx - 1].title}</a>` : "<span></span>"}
         ${idx + 1 < list.length ? `<a class="btn ghost" href="#c/${C.id}/summary/${list[idx + 1].id}">${list[idx + 1].title} ←</a>` : `${(C.comparisons || []).length ? `<a class="btn primary" href="#c/${C.id}/comparisons">🔗 المقارنات والربط ←</a>` : "<span></span>"}`}
@@ -1364,20 +1373,32 @@
 
     attachSummarySpeakers($("#lecture"));
     wrapTables($("#lecture"));
+    if (pendingLecScroll) {
+      pendingLecScroll = false;
+      const lecEl = $("#lecture");
+      setTimeout(() => lecEl.scrollIntoView({ behavior: "auto", block: "start" }), 30);
+    }
 
-    $("#expandAll").addEventListener("click", (e) => {
+    if ($("#expandAll")) $("#expandAll").addEventListener("click", (e) => {
       const all = $$("#lecture details");
       const open = all.some((d) => !d.open);
       all.forEach((d) => (d.open = open));
       e.target.textContent = open ? "⇕ اقفل الكل" : "⇕ افتح الكل";
     });
-    $("#printLec").addEventListener("click", () => printAllDetailsIn("#lecture"));
+    if ($("#printLec")) $("#printLec").addEventListener("click", () => printAllDetailsIn("#lecture"));
   }
 
   $("#lecTabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-lec]");
     if (!b || !activeCourse) return;
-    location.hash = `#c/${activeCourse.id}/summary/${b.dataset.lec}`;
+    const target = `#c/${activeCourse.id}/summary/${b.dataset.lec}`;
+    if (location.hash === target) { $("#lecture").scrollIntoView({ behavior: "auto", block: "start" }); return; }
+    pendingLecScroll = true;
+    location.hash = target;
+  });
+  $("#lecture").addEventListener("click", (e) => {
+    const a = e.target.closest(".lec-nav a[href*='/summary/']");
+    if (a) pendingLecScroll = true;
   });
 
   const sumToggleEl = $("#sumToggle");
@@ -2555,3 +2576,29 @@
   route();
 })();
 
+
+/* أي مربع لوحده في آخر صف يتمدد على عرض الصف كله */
+(() => {
+  const SEL = "#lecTabs, .course-grid, .choice, .hz-grid, .feat-list, .regimes, .golden, .pillars-strip, .equip-grid, .two-col, .pdf-cards";
+  let raf = 0;
+  function fix() {
+    raf = 0;
+    document.querySelectorAll(SEL).forEach((g) => {
+      const kids = [...g.children].filter((k) => k.offsetParent !== null || getComputedStyle(k).display !== "none");
+      kids.forEach((k) => { if (k.dataset.loneFill) { k.style.gridColumn = ""; delete k.dataset.loneFill; } });
+      if (getComputedStyle(g).display !== "grid") return;
+      const cols = getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length;
+      if (cols < 2 || kids.length < 2) return;
+      if (kids.length % cols === 1) {
+        const last = kids[kids.length - 1];
+        last.style.gridColumn = "1 / -1";
+        last.dataset.loneFill = "1";
+      }
+    });
+  }
+  const sched = () => { if (!raf) raf = requestAnimationFrame(fix); };
+  window.addEventListener("resize", sched);
+  window.addEventListener("hashchange", () => setTimeout(sched, 60));
+  new MutationObserver(sched).observe(document.body, { childList: true, subtree: true });
+  sched();
+})();

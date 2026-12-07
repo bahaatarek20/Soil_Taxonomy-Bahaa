@@ -513,55 +513,16 @@
   {
     id: "sheet",
     noQuiz: true,
-    title: "حل شيت إحصاء (صور الورق زي ما هي)",
+    title: "حل شيت إحصاء",
+    pdfOnly: true,
     topic: "حل شيت التمارين بخط اليد: ١١ ورقة",
     badge: "📝 شيت",
     badgeType: "read",
-    note: "صور ورق حل الشيت بخط اليد زي ما وصلت، من غير تعديل. انقل منها بالترتيب وكبّر الورقة للقراءة.",
+    note: "",
     sections: [
       {
-        title: "ورقة 1: التمرين الأول: مقاييس النزعة المركزية",
-        html: `<figure class="apfig"><a href="img/stats/sheet1.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet1.jpg" alt="ورقة 1" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
-      },
-      {
-        title: "ورقة 2: التمرين الأول (تابع): الصح والغلط",
-        html: `<figure class="apfig"><a href="img/stats/sheet2.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet2.jpg" alt="ورقة 2" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
-      },
-      {
-        title: "ورقة 3: التمرين الثاني: مقاييس التشتت",
-        html: `<figure class="apfig"><a href="img/stats/sheet3.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet3.jpg" alt="ورقة 3" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
-      },
-      {
-        title: "ورقة 4: التمرين الثاني (تابع)",
-        html: `<figure class="apfig"><a href="img/stats/sheet4.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet4.jpg" alt="ورقة 4" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
-      },
-      {
-        title: "ورقة 5: التمرين الرابع: العزوم والالتواء والتفرطح",
-        html: `<figure class="apfig"><a href="img/stats/sheet5.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet5.jpg" alt="ورقة 5" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
-      },
-      {
-        title: "ورقة 6: التمرين الرابع (تابع)",
-        html: `<figure class="apfig"><a href="img/stats/sheet6.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet6.jpg" alt="ورقة 6" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
-      },
-      {
-        title: "ورقة 7: التمرين الخامس: المتغيرات العشوائية",
-        html: `<figure class="apfig"><a href="img/stats/sheet7.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet7.jpg" alt="ورقة 7" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
-      },
-      {
-        title: "ورقة 8: التمرين الخامس (تابع)",
-        html: `<figure class="apfig"><a href="img/stats/sheet8.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet8.jpg" alt="ورقة 8" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
-      },
-      {
-        title: "ورقة 9: التمرين التاسع: تقدير معالم المجتمع",
-        html: `<figure class="apfig"><a href="img/stats/sheet9.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet9.jpg" alt="ورقة 9" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
-      },
-      {
-        title: "ورقة 10: التمرين التاسع (تابع)",
-        html: `<figure class="apfig"><a href="img/stats/sheet10.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet10.jpg" alt="ورقة 10" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
-      },
-      {
-        title: "ورقة 11: التمرين التاسع (تابع)",
-        html: `<figure class="apfig"><a href="img/stats/sheet11.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet11.jpg" alt="ورقة 11" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+        title: "حل شيت التمارين بخط اليد",
+        html: `<p><a class="btn sm primary" href="files/stats/sheet-solution.pdf" target="_blank" rel="noopener">فتح الـ PDF</a> <a class="btn sm" href="files/stats/sheet-solution.pdf" download>تحميل</a></p>`
       }
     ]
   }

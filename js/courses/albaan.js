@@ -243,35 +243,16 @@
   },
   {
     "id": "r",
-    "title": "حل التقارير العملية (صور الورق زي ما هي)",
+    "title": "حل التقارير العملية",
+    "pdfOnly": true,
     "topic": "التقارير العملية لمقرر أساسيات ألبان: ٦ ورقات بخط اليد",
     "badge": "📝 تقارير",
     "badgeType": "read",
-    "note": "صور ورق التقارير المحلولة بخط اليد زي ما وصلت، من غير تعديل في المحتوى. افتح الورقة وكبّرها للقراءة.",
+    "note": "",
     "sections": [
       {
-        "title": "ورقة ١: التقرير الأول",
-        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep1.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep1.jpg\" alt=\"ورقة ١: التقرير الأول\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
-      },
-      {
-        "title": "ورقة ٢: التقرير الثاني",
-        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep2.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep2.jpg\" alt=\"ورقة ٢: التقرير الثاني\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
-      },
-      {
-        "title": "ورقة ٣: التقرير الثالث",
-        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep3.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep3.jpg\" alt=\"ورقة ٣: التقرير الثالث\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
-      },
-      {
-        "title": "ورقة ٤: التقرير الرابع",
-        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep4.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep4.jpg\" alt=\"ورقة ٤: التقرير الرابع\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
-      },
-      {
-        "title": "ورقة ٥: التقرير الخامس",
-        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep5.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep5.jpg\" alt=\"ورقة ٥: التقرير الخامس\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
-      },
-      {
-        "title": "ورقة ٦: تكملة",
-        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep6.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep6.jpg\" alt=\"ورقة ٦: تكملة\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
+        "title": "التقارير العملية بخط اليد",
+        "html": `<p><a class="btn sm primary" href="files/albaan/practical-reports.pdf" target="_blank" rel="noopener">فتح الـ PDF</a> <a class="btn sm" href="files/albaan/practical-reports.pdf" download>تحميل</a></p>`
       }
     ],
     "quiz": "prac",
