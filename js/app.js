@@ -542,6 +542,7 @@
         const switched = !activeCourse || activeCourse.id !== cid;
         const course = await SW.loadCourse(cid);
         activeCourse = course;
+        if (sub !== "plan" && !courseHas(course, sub)) { location.hash = "#c/" + cid + "/plan"; return; }
         activeMeta = meta;
         applyAccent(meta);
         document.title = `${meta.title} | ${SW.DEPT.name}`;
@@ -1340,13 +1341,13 @@
 
     $("#lecture").innerHTML = `
       <div class="lec-head ${L.badgeType}">
-        <div><span class="chip ${L.badgeType}">${L.badgeType === "read" ? "📗" : L.badgeType === "part1" ? "🗺️" : "🎯"} ${L.badge}</span>
+        <div><span class="chip ${L.badgeType}">${L.badge}</span>
         <h2>${L.topic}</h2>
         <p>${L.note}</p></div>
         <div class="lec-actions">
           <button class="btn sm ghost" id="expandAll">⇕ افتح الكل</button>
           <button class="btn sm ghost" id="printLec">🖨️ طباعة</button>
-          ${(C.questions || []).length ? `<a class="btn sm primary" href="#c/${C.id}/quiz/${L.quiz || L.id}">✍️ اختبر نفسك في ${L.quizLabel || lecLabel(L.id)}</a>` : ""}
+          ${(C.questions || []).length && !L.noQuiz ? `<a class="btn sm primary" href="#c/${C.id}/quiz/${L.quiz || L.id}">✍️ اختبر نفسك في ${L.quizLabel || lecLabel(L.id)}</a>` : ""}
         </div>
       </div>
       <div class="sections">

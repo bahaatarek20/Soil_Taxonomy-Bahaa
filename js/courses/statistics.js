@@ -17,7 +17,8 @@
   const PLAN = [
     { id: "i1", hz: "A", title: "ذاكر ملخصات النظري م١–م١١", desc: "من م١ لم١١ بالترتيب — كل ملخص فيه التعريفات والقوانين والجداول زي الملف بالظبط.", go: "lectures" },
     { id: "i2", hz: "B", title: "راجع قوانين السكاشن س١–س٩", desc: "معادلة المجموع، النزعة المركزية، التشتت، العزوم، المتغير العشوائي، حدود الثقة، اختبارات الفروض، تحليل التباين، الارتباط والانحدار.", go: "cards" },
-    { id: "i3", hz: "C", title: "حل الأسئلة والكروت", desc: "كروت سريعة + صح/غلط لكل محاضرة وكل سكشن، وكل إجابة موسومة بمصدرها.", go: "quiz" }
+    { id: "i3", hz: "C", title: "حل الأسئلة والكروت", desc: "كروت سريعة + صح/غلط لكل محاضرة وكل سكشن، وكل إجابة موسومة بمصدرها.", go: "quiz" },
+    { id: "i4", hz: "C", title: "انقل حل الشيت", desc: "حل شيت الإحصاء بخط اليد، ١١ ورقة بالترتيب، تنقل منها وتراجع الخطوات.", go: "summary/sheet" },
   ];
 
   const LECTURES = [
@@ -506,6 +507,61 @@
 <div class="def"><b>(Coefficient of Determination - r²) معامل التقدير:</b> التعريف: النسبة المئوية للاختلافات في Y التي يفسرها الاختلاف في X. المعادلة: r² = SSReg/SSTotal. الخصائص: مداه: من 0 إلى 1 • كلما زاد r² ← أكثر اعتماداً على X. مثال من الجدول السابق: r² = 90.836/135.604 = 0.67 = 67%. التفسير: 67% من الاختلافات في قيم Y مصدرها الاختلافات في قيم X.</div>
 <p><b>ملخص سريع للمعادلات الرئيسية:</b> معامل الارتباط (r): r = SP/√(SSx·SSy) • معامل سبيرمان (rs): 1 − (6ΣDi²)/(n(n²−1)) • معامل الانحدار (b): SP/SSx • المقطع (a): Ȳ − bX̄ • معامل التقدير (r²): SSReg/SSTotal • اختبار t للارتباط: r/√((1−r²)/(n−2)) • اختبار t للانحدار: b/Sb.</p>
 <div class="tip"><b>ملاحظات هامة:</b> 1- r = 0 لا يعني عدم وجود أي علاقة، بل قد تكون العلاقة غير خطية. 2- معامل الارتباط لا يعني بالضرورة علاقة سببية (ارتباط ≠ سبب ونتيجة). 3- الفرق بين الارتباط والانحدار: الارتباط: يقيس قوة واتجاه العلاقة فقط • الانحدار: يسمح بالتنبؤ بقيم Y من قيم X. 4- درجات الحرية في اختبارات الارتباط والانحدار = n−2 (لأنه يتم تقدير معلمتين: a و b). 5- قيمة r في جدول تحليل التباين تسمى اختبار β = 0 (H₀: β = 0). 6- معامل التقدير هو مربع معامل الارتباط (في حالة الانحدار الخطي البسيط).</div>`
+      }
+    ]
+  },
+  {
+    id: "sheet",
+    noQuiz: true,
+    title: "حل شيت إحصاء (صور الورق زي ما هي)",
+    topic: "حل شيت التمارين بخط اليد: ١١ ورقة",
+    badge: "📝 شيت",
+    badgeType: "read",
+    note: "صور ورق حل الشيت بخط اليد زي ما وصلت، من غير تعديل. انقل منها بالترتيب وكبّر الورقة للقراءة.",
+    sections: [
+      {
+        title: "ورقة 1: التمرين الأول: مقاييس النزعة المركزية",
+        html: `<figure class="apfig"><a href="img/stats/sheet1.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet1.jpg" alt="ورقة 1" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+      },
+      {
+        title: "ورقة 2: التمرين الأول (تابع): الصح والغلط",
+        html: `<figure class="apfig"><a href="img/stats/sheet2.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet2.jpg" alt="ورقة 2" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+      },
+      {
+        title: "ورقة 3: التمرين الثاني: مقاييس التشتت",
+        html: `<figure class="apfig"><a href="img/stats/sheet3.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet3.jpg" alt="ورقة 3" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+      },
+      {
+        title: "ورقة 4: التمرين الثاني (تابع)",
+        html: `<figure class="apfig"><a href="img/stats/sheet4.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet4.jpg" alt="ورقة 4" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+      },
+      {
+        title: "ورقة 5: التمرين الرابع: العزوم والالتواء والتفرطح",
+        html: `<figure class="apfig"><a href="img/stats/sheet5.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet5.jpg" alt="ورقة 5" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+      },
+      {
+        title: "ورقة 6: التمرين الرابع (تابع)",
+        html: `<figure class="apfig"><a href="img/stats/sheet6.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet6.jpg" alt="ورقة 6" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+      },
+      {
+        title: "ورقة 7: التمرين الخامس: المتغيرات العشوائية",
+        html: `<figure class="apfig"><a href="img/stats/sheet7.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet7.jpg" alt="ورقة 7" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+      },
+      {
+        title: "ورقة 8: التمرين الخامس (تابع)",
+        html: `<figure class="apfig"><a href="img/stats/sheet8.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet8.jpg" alt="ورقة 8" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+      },
+      {
+        title: "ورقة 9: التمرين التاسع: تقدير معالم المجتمع",
+        html: `<figure class="apfig"><a href="img/stats/sheet9.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet9.jpg" alt="ورقة 9" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+      },
+      {
+        title: "ورقة 10: التمرين التاسع (تابع)",
+        html: `<figure class="apfig"><a href="img/stats/sheet10.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet10.jpg" alt="ورقة 10" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
+      },
+      {
+        title: "ورقة 11: التمرين التاسع (تابع)",
+        html: `<figure class="apfig"><a href="img/stats/sheet11.jpg" target="_blank" rel="noopener"><img src="img/stats/sheet11.jpg" alt="ورقة 11" loading="lazy" style="width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>`
       }
     ]
   }

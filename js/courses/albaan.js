@@ -35,6 +35,13 @@
     "title": "ذاكر السكاشن من ١ لـ ١٠",
     "desc": "المصانع، العينات، الوزن النوعي، الدهن، الغش، التعقيم، الاختبارات الميكروبيولوجية، البسترة.",
     "go": "summary/s1"
+  },
+  {
+    "id": "a4",
+    "hz": "A",
+    "title": "راجع التقارير العملية المحلولة",
+    "desc": "ست ورقات بخط اليد: أكمل وعلل وقارن، زي ورق الدكتورة.",
+    "go": "summary/r"
   }
 ];
   const LECTURES = [
@@ -229,6 +236,42 @@
       {
         "title": "اختبارات جودة البسترة والتعقيم",
         "html": "\n<h4>أولاً: اختبارات جودة بسترة اللبن</h4>\n<ul>\n<li>١) اختبار أزرق الميثيلين.</li>\n<li>٢) اختبار الفوسفاتيز القلوي: يتم القضاء على إنزيم الفوسفاتيز بعملية البسترة، فوجوده يدل على عدم كفاءة البسترة. تختبر العينة بإضافة Disodium Phenyl Phosphate.</li>\n<li>النتيجة الموجبة: تكون لون أصفر (عدم كفاءة البسترة). ممكن يبقى لبن خام عادي.</li>\n<li>النتيجة السالبة: عدم تكون لون أصفر ويبقى اللون أبيض (كفاءة البسترة).</li>\n<li>يستخدم كلوروفورم لتنشيط أو منع تكاثر البكتريا.</li>\n<li>ملحوظة: في نسخة تانية من نفس الصفحة في الملف مكتوب إن النتيجة الموجبة هي عدم تكون لون أزرق (كفاءة البسترة) والسالبة تكون لون أزرق بسبب مركب الأندوفينول، ويستخدم دليل Folin & Ciocalteu عشان اللون يظهر. النسختين مختلفتين في الملف، راجع الورق.</li>\n</ul>\n<h4>ثانياً: اختبارات اللبن المسخن لدرجات حرارة عالية (أعلى من البسترة)</h4>\n<ul>\n<li>١) اختبار بارا فينيلين داي أمين: النتيجة الموجبة: تكون لون أزرق (عدم حدوث اختزال) يبقى اللبن غير مسخن. النتيجة السالبة: عدم تكون لون أزرق (حدث اختزال) إذا اللبن مسخن على درجة أكبر من ٨٠°م. (النسخة التانية في الملف مكتوب فيها العكس، راجع الورق.)</li>\n<li>٢) اختبار شاردنجر: يعتمد على الوقت اللازم لاختفاء اللون الأزرق. لو اللون اختفى بسرعة: اللبن ممكن مبستر أو خام. لو أخذ وقت حتى يختفي: اللبن مسخن لدرجات حرارة عالية. كل ما اللون يختفي أبطأ يبقى أحسن. في اللبن المسخن ممكن اللون ميختفيش خالص أي لا يحدث اختزال للون الأزرق.</li>\n</ul>\n<h4>ثالثاً: اختبارات جودة تعقيم اللبن: اختبار التعكير</h4>\n<ul>\n<li>تؤدي عملية التعقيم إلى ترسيب بروتينات الشرش.</li>\n<li>الراشح رائق: يدل على كفاءة التعقيم.</li>\n<li>الراشح متكدر: عدم كفاءة عملية التعقيم (النتيجة الموجبة).</li>\n</ul>\n"
+      }
+    ],
+    "quiz": "prac",
+    "quizLabel": "أسئلة العملي"
+  },
+  {
+    "id": "r",
+    "title": "حل التقارير العملية (صور الورق زي ما هي)",
+    "topic": "التقارير العملية لمقرر أساسيات ألبان: ٦ ورقات بخط اليد",
+    "badge": "📝 تقارير",
+    "badgeType": "read",
+    "note": "صور ورق التقارير المحلولة بخط اليد زي ما وصلت، من غير تعديل في المحتوى. افتح الورقة وكبّرها للقراءة.",
+    "sections": [
+      {
+        "title": "ورقة ١: التقرير الأول",
+        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep1.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep1.jpg\" alt=\"ورقة ١: التقرير الأول\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
+      },
+      {
+        "title": "ورقة ٢: التقرير الثاني",
+        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep2.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep2.jpg\" alt=\"ورقة ٢: التقرير الثاني\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
+      },
+      {
+        "title": "ورقة ٣: التقرير الثالث",
+        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep3.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep3.jpg\" alt=\"ورقة ٣: التقرير الثالث\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
+      },
+      {
+        "title": "ورقة ٤: التقرير الرابع",
+        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep4.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep4.jpg\" alt=\"ورقة ٤: التقرير الرابع\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
+      },
+      {
+        "title": "ورقة ٥: التقرير الخامس",
+        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep5.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep5.jpg\" alt=\"ورقة ٥: التقرير الخامس\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
+      },
+      {
+        "title": "ورقة ٦: تكملة",
+        "html": "\n<figure class=\"apfig\"><a href=\"img/albaan/rep6.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"img/albaan/rep6.jpg\" alt=\"ورقة ٦: تكملة\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--border,#ddd);background:#fff\"></a><figcaption>اضغط على الصورة لفتحها بالحجم الكامل</figcaption></figure>\n"
       }
     ],
     "quiz": "prac",

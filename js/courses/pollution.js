@@ -1344,17 +1344,14 @@
         id: "oral", label: "🎙️ شفوي", sub: "صح وغلط — ٦ محاضرات", secWord: "المحاضرة",
         base: () => true,
         groupWord: "المحاضرات",
-        groups: [
-          { id: "g1", label: "م١–م٤", filter: (q) => q.l <= 4 },
-          { id: "g2", label: "م٥–م٦", filter: (q) => q.l >= 5 }
-        ],
+        groups: [],
         sections: [
-        { id: "l1", label: "م١", group: "g1", filter: (q) => q.l === 1 },
-        { id: "l2", label: "م٢", group: "g1", filter: (q) => q.l === 2 },
-        { id: "l3", label: "م٣", group: "g1", filter: (q) => q.l === 3 },
-        { id: "l4", label: "م٤", group: "g1", filter: (q) => q.l === 4 },
-        { id: "l5", label: "م٥", group: "g2", filter: (q) => q.l === 5 },
-        { id: "l6", label: "م٦", group: "g2", filter: (q) => q.l === 6 }
+        { id: "l1", label: "م١", filter: (q) => q.l === 1 },
+        { id: "l2", label: "م٢", filter: (q) => q.l === 2 },
+        { id: "l3", label: "م٣", filter: (q) => q.l === 3 },
+        { id: "l4", label: "م٤", filter: (q) => q.l === 4 },
+        { id: "l5", label: "م٥", filter: (q) => q.l === 5 },
+        { id: "l6", label: "م٦", filter: (q) => q.l === 6 }
         ]
       }
     ],
