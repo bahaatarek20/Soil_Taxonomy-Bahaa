@@ -2583,6 +2583,16 @@
   let raf = 0;
   function fix() {
     raf = 0;
+    document.querySelectorAll("#sectionChoice").forEach((g) => {
+      const kids = [...g.children].filter((k) => k.offsetParent !== null);
+      kids.forEach((k) => { if (k.dataset.loneFlex) { k.style.flex = ""; delete k.dataset.loneFlex; } });
+      if (kids.length < 2) return;
+      const last = kids[kids.length - 1];
+      if (kids.filter((k) => k.offsetTop === last.offsetTop).length === 1) {
+        last.style.flex = "1 1 100%";
+        last.dataset.loneFlex = "1";
+      }
+    });
     document.querySelectorAll(SEL).forEach((g) => {
       const kids = [...g.children].filter((k) => k.offsetParent !== null || getComputedStyle(k).display !== "none");
       kids.forEach((k) => { if (k.dataset.loneFill) { k.style.gridColumn = ""; delete k.dataset.loneFill; } });
