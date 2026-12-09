@@ -3,7 +3,7 @@
   "use strict";
 
   const css = `
-.ai-fab{position:fixed;bottom:calc(5.6rem + env(safe-area-inset-bottom));inset-inline-start:0.85rem;z-index:80;
+.ai-fab{position:fixed;bottom:calc(7rem + env(safe-area-inset-bottom));inset-inline-start:0.85rem;z-index:80;
  display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;padding:0;
  background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;border:none;border-radius:999px;
  box-shadow:0 6px 22px rgba(14,165,233,.35);cursor:pointer;
@@ -749,4 +749,26 @@ body.ai-open .ai-fab{display:none !important}
       addMsg("bot err", "مفيش نت أو السيرفر مش متاح دلوقتي — جرّب تاني بعد شوية");
     } finally { typing.hidden = true; }
   });
+
+  /* v77: في آخر الصفحة الشريط وزر «اسأل» يختفوا ويظهر الفوتر لوحده */
+  (function () {
+    var raf = 0, on = false;
+    function sync() {
+      raf = 0;
+      var doc = document.documentElement;
+      var atEnd = (window.scrollY + window.innerHeight) >= (doc.scrollHeight - 6);
+      if (atEnd === on) return;
+      on = atEnd;
+      document.body.classList.toggle("at-end", on);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(sync); }
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick, { passive: true });
+    window.addEventListener("hashchange", function () { setTimeout(kick, 60); });
+    var mo = new MutationObserver(function () { setTimeout(kick, 50); });
+    var app = document.getElementById("app");
+    if (app) mo.observe(app, { childList: true, subtree: true });
+    setTimeout(sync, 400);
+    setTimeout(sync, 1200);
+  })();
 })();

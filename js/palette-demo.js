@@ -31,9 +31,8 @@
     Array.prototype.forEach.call(document.querySelectorAll(".mob-dock"), function (bar) {
       var a = bar.querySelector("a.active");
       if (!a || !a.getClientRects().length) return;
-      var br = bar.getBoundingClientRect();
-      if (!br.width) return;
-      bar.style.setProperty("--px", (a.getBoundingClientRect().left - br.left + a.offsetWidth / 2) + "px");
+      if (!bar.getBoundingClientRect().width) return;
+      bar.style.setProperty("--px", (a.offsetLeft + a.offsetWidth / 2) + "px");
     });
     var rows = document.querySelectorAll(".ue-row");
     Array.prototype.forEach.call(rows, function (c, i) {

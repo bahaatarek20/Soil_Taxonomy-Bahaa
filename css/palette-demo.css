@@ -1366,3 +1366,45 @@ body.pal-demo.pal-5 .btn.sm:not(.primary) {
 /* v76: التاب النشط في الشريط — مفيش بادج مربع تحته، النوتش والدايرة بس */
 body.pal-demo.pal-5 .mob-dock a.active,
 body.pal-demo.pal-5 .mob-dock a.active:hover { background: transparent !important; }
+
+/* =========================================================
+   v77: خلفية الشريط السفلي من ::after (مش معتمدة على .dock-bg)
+   + نوتش محسوب على نفس العنصر + دايرة نشطة 48px ترتفع 24px بس
+   ========================================================= */
+body.pal-demo.pal-5 .mob-dock {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.pal-demo.pal-5 .mob-dock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 24px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0E2232 0%, #07141F 100%);
+  border: 1px solid rgba(80, 200, 220, 0.30);
+  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  -webkit-mask-image: radial-gradient(circle 30px at var(--px, -200px) 0px, transparent 29px, #000 30px);
+  mask-image: radial-gradient(circle 30px at var(--px, -200px) 0px, transparent 29px, #000 30px);
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock::after {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3FAFF 100%);
+  border: 1px solid #C9DFEA;
+  box-shadow: 0 12px 28px rgba(16, 40, 60, 0.18), inset 0 1px 0 #FFFFFF;
+}
+/* الشريط القديم والـwell مالهمش لازمة */
+body.pal-demo.pal-5 .mob-dock .dock-bg { display: none !important; }
+body.pal-demo.pal-5 .mob-dock .dock-well,
+body.pal-demo.pal-5 .mob-dock .dock-well-clip { display: none !important; }
+/* الدايرة النشطة: 48px وترتفع 24px بس */
+body.pal-demo.pal-5 .mob-dock a.active::before {
+  top: -24px !important;
+  width: 48px !important;
+  height: 48px !important;
+  margin-left: -24px !important;
+  border-radius: 50% !important;
+}
+body.pal-demo.pal-5 .mob-dock a.active svg { transform: translateY(-20px) scale(1) !important; }
+body.pal-demo.pal-5 .mob-dock a.active span { opacity: .55 !important; }
