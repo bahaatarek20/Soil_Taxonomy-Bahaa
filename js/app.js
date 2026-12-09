@@ -2707,6 +2707,23 @@
   /* ---------- تشغيل Service Worker للأوفلاين ---------- */
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((r) => r.update()).catch(() => {});
+    /* لو نسخة جديدة مسكت بعد ما الصفحة فتحت: ريفريش واحد هادي — من غير ما نقطع اللي بيكتبه */
+    let swSwapped = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (swSwapped) return;
+      swSwapped = true;
+      try {
+        const last = Number(sessionStorage.getItem("sw:reloadedAt") || 0);
+        if (Date.now() - last < 10000) return;
+        const el = document.activeElement;
+        const typing = el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
+        const run = document.querySelector("#quizRun");
+        const busy = document.body.classList.contains("ai-open") || (run && !run.hidden);
+        if (typing || busy) return;
+        sessionStorage.setItem("sw:reloadedAt", String(Date.now()));
+      } catch (err) { /* sessionStorage مقفول: نكمل الريفرش */ }
+      location.reload();
+    });
   }
 
   /* ---------- تشغيل ---------- */

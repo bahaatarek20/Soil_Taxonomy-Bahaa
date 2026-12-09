@@ -1,8 +1,12 @@
 (function () {
   var p = new URLSearchParams(location.search);
   var n = p.get("pal");
-  // الافتراضي على اللايف: فاريانت ٥ (اللي بهاء وافق عليه). ?pal=1..4 لسه متاح للتجربة
-  if (!n || ["1","2","3","4","5"].indexOf(n) < 0) n = "5";
+  if (!n || ["1","2","3","4","5"].indexOf(n) < 0) {
+    try { n = localStorage.getItem("sw:v2:pal") || "5"; } catch (e) { n = "5"; }
+  }
+  if (["1","2","3","4","5"].indexOf(n) < 0) n = "5";
+  try { localStorage.setItem("sw:v2:pal", n); } catch (e) {}
+  document.documentElement.classList.add("pal-" + n);
   var t = p.get("theme");
   try {
     if (t === "light" || t === "dark") localStorage.setItem("sw:v2:theme", JSON.stringify(t));
@@ -45,6 +49,18 @@
       c.setAttribute("data-p5c", "1");
       c.classList.add("p5c", "p5-h" + (i % 6));
     });
+    var navs = document.querySelectorAll(".side-nav a");
+    Array.prototype.forEach.call(navs, function (c, i) {
+      if (c.getAttribute("data-p5n")) return;
+      c.setAttribute("data-p5n", "1");
+      c.classList.add("p5n", "p5-h" + (i % 6));
+    });
+    var skins = document.querySelectorAll(".course-card, .exam-card, .oral-card, .prog-card, .parts-card, .cc-banner");
+    Array.prototype.forEach.call(skins, function (c, i) {
+      if (c.getAttribute("data-p5k")) return;
+      c.setAttribute("data-p5k", "1");
+      c.classList.add("p5k", "p5-h" + (i % 6));
+    });
     var tiles = document.querySelectorAll(".stat");
     Array.prototype.forEach.call(tiles, function (c, i) {
       if (c.getAttribute("data-p5t")) return;
@@ -75,7 +91,18 @@
         clip.appendChild(well); bar.appendChild(clip);
       });
     }
-    if (n === "5") { setTimeout(decorate, 150); setTimeout(decorate, 700); setTimeout(decorate, 1500); }
+    if (n === "5") {
+      setTimeout(decorate, 150); setTimeout(decorate, 700); setTimeout(decorate, 1500);
+      // كل صفحة/تاب جديد بيتعمل له render من غير reload — نعيد التزيين بعد كل رسم
+      var pending = false;
+      var kick = function () {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () { pending = false; decorate(); });
+      };
+      var app = document.getElementById("app");
+      if (app && window.MutationObserver) new MutationObserver(kick).observe(app, { childList: true, subtree: true });
+    }
     setTimeout(wells, 120); setTimeout(wells, 800); setTimeout(wells, 1600);
     var sc = parseInt(p.get("scroll") || "0", 10);
     if (sc) setTimeout(function () { window.scrollTo(0, sc); }, 1400);

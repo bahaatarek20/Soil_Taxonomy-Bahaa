@@ -18,6 +18,17 @@
   <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/palette-demo.css">
 <script src="js/palette-demo.js"></script>
+<script>
+/* الثيم والبالِت قبل أول رسم — مفيش فلاش ولا رجوع للون الافتراضي */
+(function () {
+  try {
+    var t = localStorage.getItem("sw:v2:theme");
+    if (t) document.documentElement.dataset.theme = (JSON.parse(t) === "light" ? "light" : "dark");
+    var p = localStorage.getItem("sw:v2:pal") || "5";
+    document.documentElement.classList.add("pal-" + p);
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
   <video id="bgv" class="bg-media" autoplay muted loop playsinline preload="auto" poster="assets/bg-hex.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>

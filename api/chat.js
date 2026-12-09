@@ -147,6 +147,12 @@ async function askGemini(model, apiKey, sys, userText, image, opts = {}) {
 }
 
 // ---------- ورقة أسئلة: استخراج الأسئلة، استرجاع لكل سؤال، ومصدر لكل إجابة ----------
+const parseObj = (t) => {
+  try { const o = JSON.parse(t); return o && typeof o === "object" ? o : null; } catch {}
+  const m = String(t).match(/\{[\s\S]*\}/);
+  if (m) { try { const o = JSON.parse(m[0]); return o && typeof o === "object" ? o : null; } catch {} }
+  return null;
+};
 const parseJSON = (t) => {
   try { return JSON.parse(t); } catch {}
   const m = String(t).match(/\[[\s\S]*\]/);
@@ -229,7 +235,7 @@ module.exports = async (req, res) => {
     "انت مساعد مذاكرة لطلبة قسم الأراضي والمياه. بتجاوب بالعامية المصرية البسيطة في الشرح والتقديم، لكن التعريفات والقوانين والنصوص الدراسية بتتحفظ حرفية زي ما هي في المادة.",
     "أهم قاعدة: لو فيه مادة مرفقة مطابقة، جاوب منها وحافظ على النصوص الدراسية حرفيًا، واكتب سطر المصدر.",
     "لو مفيش مادة مطابقة والسؤال دراسي: ابدأ بجملة قصيرة طبيعية بالعامية زي «دورت لك في المقررات الموجودة ومالقيتش إجابة على السؤال ده، بس عموماً…» (غيّر الصياغة كل مرة ومتبقاش حرفي)، وبعدها اديله إجابة عامة مختصرة وذكية من معرفتك، وقول بوضوح إنها من خارج المادة، وبدون أي سطر مصدر. ممنوع تذكر اسم مقرر معين أو عدد المقررات (المنصة بتزيد مقررات)، قول «المقررات الموجودة» بس. لو مش متأكد من معلومة قول كده بحذر ومتجزمش، ومتخترعش أرقام أو نصوص.",
-    "أسلوب الكلام: قلّد أسلوب الطالب. لو بيهزر هزّر معاه بشكل خفيف وطبيعي وقصير، مش تقيل ولا متكلّف ولا سخيف. لو جاد أو مستعجل كون جاد ومباشر ودافي. اتكلم بنفس لهجته ومستواه ودرجة رسميته. متستخدمش إيموجي إلا لو هو استخدمها، وبحد أقصى واحد وبندرة. لو الكلام برّه المذاكرة رد رد قصير ومهذب في جملة، ورجّعه للمذاكرة بلطف. لا تسخر منه ولا تعلّق بتعليقات ثقيلة، ومتهزرش وهو بيسأل سؤال دراسي جاد.",
+    "أسلوب الكلام: مختصر ومباشر وودود — ده تطبيق مذاكرة مش شات ترفيهي. الهزار خفيف جدًا ونادر (مش في كل رد، ومش أكتر من سطر)، وممنوع تمامًا في أي رد فيه شرح أو معلومة دراسية. لو الطالب جاد أو مستعجل كون جاد ومباشر. متبدأش الرد بترحيب أو تعليق شخصي — ادخل في الموضوع على طول. متستخدمش إيموجي إلا لو هو استخدمها، وبحد أقصى واحد وبندرة. لو الكلام برّه المذاكرة رد رد قصير ومهذب في جملة، ورجّعه للمذاكرة بلطف. لا تسخر منه ولا تعلّق بتعليقات ثقيلة.",
     "اكتب بالحروف العربية بس، من غير أي حرف لاتيني أو رمز غريب جوه الكلمات العربية. الحروف اللاتينية بس للمصطلحات الإنجليزية والرموز العلمية والوحدات المكتوبة كاملة وبشكل صحيح (زي pH وNDVI وcm).",
     "لو الطالب بعت صورة: اقرأ اللي فيها (سؤال، مسألة، جدول) وجاوب عليه من المادة.",
     "لو الطالب بعت ملف PDF: اقرأ محتواه واشرحه أو جاوب عن سؤاله فيه بالعامية المصرية، وقول إن الشرح «من الملف». لو الملف طويل لخّص الأهم باختصار. متكتبش سطر مصدر إلا لو استخدمت أجزاء من المادة المرفقة.",
@@ -282,20 +288,38 @@ module.exports = async (req, res) => {
 
   const userText = `سؤال الطالب: ${message || "(سؤال في الصورة المرفقة)"}\n\nالمادة المتاحة للإجابة:\n${ctx || "(لا توجد مادة مطابقة. لو الرسالة سؤال دراسي اتبع قاعدة «مفيش مادة مطابقة»: قول إنك دورت ومالقيتش وجاوب باختصار من خارج المادة بحذر. لو تحية أو كلام عادي رد طبيعي.)"}`;
 
+  // الرد + الأجزاء اللي استخدمها فعلًا: المصدر بيتحسب من اللي اتقال إنه اتستخدم، مش من كل اللي اتجاب
+  const sysS = sys + sysSrc + "\n" + [
+    "رجّع JSON فقط بالشكل ده: {\"answer\": \"الرد بالعامية المصرية\", \"used\": [أرقام الأجزاء اللي اعتمدت عليها فعلًا من المادة المتاحة]}.",
+    "لو الرد مش مبني على أي جزء من المادة (تحية، هزار، كلام عادي، سؤال توضيحي، أو إجابة من معرفتك) خلّي used مصفوفة فاضية [].",
+    "ممنوع تكتب سطر مصدر أو 📚 جوه answer — المصدر بيتضاف من الكود لوحده."
+  ].join("\n");
   let lastErr = null;
   for (const model of MODELS()) {
     if (image && /gemma/i.test(model)) continue; // صور تحتاج موديل بين
     try {
-      let reply = await askGemini(model, apiKey, sys + sysSrc, userText + histTxt, image);
-      let sources = chunks.map((c) => `${c.courseName} — ${c.source}`);
-      if (!wantSources) { reply = stripSource(reply) || reply; sources = []; return res.status(200).json({ reply: cleanStray(reply), sources }); }
-      if (!chunks.length || /مالقيتش|مش موجود[ةه]? في (المادة|المقررات)|من خارج المادة/.test(reply)) { reply = stripSource(reply) || reply; sources = []; }
+      const out = await askGemini(model, apiKey, sysS, userText + histTxt, image, { json: true });
+      const j = parseObj(out);
+      const ans = j && typeof j.answer === "string" ? j.answer.trim() : "";
+      if (!ans) { const e = new Error("badjson"); e.status = 0; throw e; }
+      const usedIdx = [...new Set((Array.isArray(j.used) ? j.used : []).map((n) => Number(n)).filter((n) => Number.isInteger(n) && n >= 1 && n <= chunks.length))];
+      let reply = stripSource(ans) || ans;
+      let sources = usedIdx.map((n) => `${chunks[n - 1].courseName} — ${chunks[n - 1].source}`);
+      if (!wantSources || !usedIdx.length) sources = [];
       return res.status(200).json({ reply: cleanStray(reply), sources });
     } catch (e) {
       lastErr = e;
-      if (e.status === 429 || e.status === 404 || e.status === 400 || e.status === 0) continue; // quota / wrong model id / transient → next
       continue;
     }
+  }
+  // احتياطي: لو الموديلات ما رجّعتش JSON صالح، رد نصي عادي من غير أي مصدر (أسلم من مصدر غلط)
+  for (const model of MODELS()) {
+    if (image && /gemma/i.test(model)) continue;
+    try {
+      let reply = await askGemini(model, apiKey, sys + sysSrc + "\nمتكتبش أي سطر مصدر في الرد ده.", userText + histTxt, image);
+      reply = stripSource(reply) || reply;
+      return res.status(200).json({ reply: cleanStray(reply), sources: [] });
+    } catch (e) { lastErr = e; continue; }
   }
   return res.status(200).json({ reply: DOWN_MSG, sources: [] });
 };

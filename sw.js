@@ -1,4 +1,4 @@
-const CACHE = "soil-water-v69";
+const CACHE = "soil-water-v70";
 const FONTS = "soil-water-fonts-v1";
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap";
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
@@ -170,56 +170,58 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+const NET_TIMEOUT = 3500;      // أقصى انتظار للنت قبل الرجوع للكاش
+const STATIC_RE = /\.(png|jpe?g|webp|avif|gif|svg|ico|mp4|webm|mp3|wav|woff2?|ttf|otf)$/i;
+
+// نجيب من النت الأول (عشان أول ما يفتح يلاقي أحدث نسخة)، وبعد مهلة قصيرة نرجع للكاش
+async function networkFirst(e) {
+  const cache = await caches.open(CACHE);
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), NET_TIMEOUT);
+    const res = await fetch(e.request, { signal: ctrl.signal, cache: "no-store" });
+    clearTimeout(timer);
+    if (res && res.status === 200) cache.put(e.request, res.clone());
+    return res;
+  } catch (err) {
+    const hit = await caches.match(e.request);
+    if (hit) return hit;
+    if (e.request.mode === "navigate") {
+      const shell = await caches.match("./index.html");
+      if (shell) return shell;
+    }
+    throw err;
+  }
+}
+
+// الملفات الثقيلة (صور/خطوط/PDF): من الكاش الأول
+async function cacheFirst(e, box) {
+  const cache = await caches.open(box || CACHE);
+  const hit = await cache.match(e.request);
+  if (hit) return hit;
+  const res = await fetch(e.request);
+  if (res && (res.status === 200 || res.type === "opaque")) cache.put(e.request, res.clone());
+  return res;
+}
+
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
 
-  // الخطوط: من الكاش الأول، عشان تشتغل من غير نت
+  // الخطوط من جوجل: كاش أول
   if (FONT_HOSTS.indexOf(url.hostname) !== -1) {
-    e.respondWith(
-      caches.match(e.request, { ignoreSearch: false }).then((hit) =>
-        hit || fetch(e.request).then((res) => {
-          if (res && (res.status === 200 || res.type === "opaque")) {
-            const copy = res.clone();
-            caches.open(FONTS).then((c) => c.put(e.request, copy));
-          }
-          return res;
-        }).catch(() => hit)
-      )
-    );
+    e.respondWith(cacheFirst(e, FONTS));
     return;
   }
 
   if (url.origin !== self.location.origin) return;
 
-  // ملفات PDF: من الكاش الأول — مش بننزّلها تاني كل مرة، وبتشتغل أوفلاين بعد أول فتح
-  if (/\.pdf$/i.test(url.pathname)) {
-    e.respondWith(
-      caches.match(e.request).then((hit) =>
-        hit || fetch(e.request).then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy));
-          }
-          return res;
-        })
-      )
-    );
+  // PDF والصور والوسائط: كاش أول
+  if (/\.pdf$/i.test(url.pathname) || STATIC_RE.test(url.pathname)) {
+    e.respondWith(cacheFirst(e));
     return;
   }
 
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-        }
-        return res;
-      })
-      .catch(() =>
-        caches.match(e.request).then((r) => r ||
-          (e.request.mode === "navigate" ? caches.match("./index.html") : undefined))
-      )
-  );
+  // HTML/CSS/JS وأي حاجة تانية: نت أول بمهلة قصيرة، وبعدها كاش
+  e.respondWith(networkFirst(e));
 });
