@@ -1362,3 +1362,7 @@ body.pal-demo.pal-5 .btn.sm:not(.primary) {
   color: var(--p5-tx) !important;
   opacity: 1 !important;
 }
+
+/* v76: التاب النشط في الشريط — مفيش بادج مربع تحته، النوتش والدايرة بس */
+body.pal-demo.pal-5 .mob-dock a.active,
+body.pal-demo.pal-5 .mob-dock a.active:hover { background: transparent !important; }
