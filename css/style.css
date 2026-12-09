@@ -1338,6 +1338,7 @@ details.sec[open] .chev { transform: rotate(180deg); color: var(--clay); }
 .face .hint { font-size: 0.81rem; color: var(--muted); font-weight: 600; }
 .face .card-img { display: block; max-width: 100%; max-height: 170px; object-fit: contain; border-radius: 10px; margin: 0.3rem auto 0; }
 .face .card-img.sm { max-height: 120px; }
+.face .card-img[hidden] { display: none; }
 
 .speak-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--water); border-radius: 999px; padding: 0.22rem 0.68rem; font-family: var(--font-head); font-size: 0.78rem; font-weight: 800; transition: all 0.15s ease; }
 .speak-btn.sm { padding: 0.14rem 0.45rem; }

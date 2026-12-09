@@ -1227,6 +1227,7 @@
         if (lec && typeof lec.id === "number") return "من ملف المحاضرة " + arD(lec.id);
       }
     }
+    if (typeof q.l === "number") return "من ملف المحاضرة " + arD(q.l);
     return "";
   }
   function srcLine(C, q, withSubject) {
@@ -1697,7 +1698,7 @@
     if (!cat) return null;
     let fn = null;
     if (cat.fn) fn = cat.fn;
-    else { const it = cat.items.find((x) => x.id === cards.item); if (it) fn = it.fn; }
+    else { const it = cat.items.find((x) => x.id === cards.item) || (cat.items.length === 1 ? cat.items[0] : null); if (it) fn = it.fn; }
     if (!fn) return null;
     if (cards.todo) return (c, i) => fn(c) && !st.known.has(i);
     return (c) => fn(c);
@@ -1725,7 +1726,7 @@
       }).join("")}</div>`;
     }
     if (cat && cat.items.length) {
-      const curIt = cat.items.find((x) => x.id === cards.item) || null;
+      const curIt = cat.items.find((x) => x.id === cards.item) || (cat.items.length === 1 ? cat.items[0] : null);
       html += `<div class="card-items"><h4 class="label">اختار ${cat.word || "المحاضرة"}</h4><div class="dd">
         <button type="button" class="dd-btn" aria-expanded="false"><span class="dd-cur"><span class="dd-tt">${curIt ? curIt.label : "اختار…"}</span>${curIt ? `<small>${cnt(curIt.fn)}</small>` : ""}</span><span class="chev">⌄</span></button>
         <div class="dd-panel" hidden>${cat.items.map((it) =>
