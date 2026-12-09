@@ -1325,8 +1325,8 @@ html[data-theme="dark"] body.drawer-open .sidebar { background: var(--surface) !
 body.pal-demo.pal-5 .mob-dock .dock-bg {
   background: linear-gradient(180deg, #0E2232 0%, #07141F 100%) !important;
   border: 1px solid rgba(80, 200, 220, 0.30) !important;
-  -webkit-mask-image: radial-gradient(circle 34px at var(--px, -200px) -6px, transparent 33px, #000 34px) !important;
-  mask-image: radial-gradient(circle 34px at var(--px, -200px) -6px, transparent 33px, #000 34px) !important;
+  -webkit-mask-image: radial-gradient(circle 40px at var(--px, -200px) -6px, transparent 39px, #000 40px) !important;
+  mask-image: radial-gradient(circle 40px at var(--px, -200px) -6px, transparent 39px, #000 40px) !important;
 }
 html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock .dock-bg {
   background: linear-gradient(180deg, #FFFFFF 0%, #F3FAFF 100%) !important;
@@ -1387,8 +1387,8 @@ body.pal-demo.pal-5 .mob-dock::after {
   background: linear-gradient(180deg, #0E2232 0%, #07141F 100%);
   border: 1px solid rgba(80, 200, 220, 0.30);
   box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  -webkit-mask-image: radial-gradient(circle 30px at var(--px, -200px) 0px, transparent 29px, #000 30px);
-  mask-image: radial-gradient(circle 30px at var(--px, -200px) 0px, transparent 29px, #000 30px);
+  -webkit-mask-image: radial-gradient(circle 36px at var(--px, -200px) 0px, transparent 35px, #000 36px);
+  mask-image: radial-gradient(circle 36px at var(--px, -200px) 0px, transparent 35px, #000 36px);
 }
 html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock::after {
   background: linear-gradient(180deg, #FFFFFF 0%, #F3FAFF 100%);
@@ -1483,3 +1483,47 @@ html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active::before{
     inset 0 -9px 12px -9px rgba(12,60,40,.30) !important;
 }
 body.pal-demo.pal-5 .mob-dock a.active svg{ transform:translateY(-29px) scale(1.06) !important; }
+
+/* =========================================================
+   v88: مطابقة مرجع بهاء بالأرقام (لايت) — تدرّج داخلي نعناعي،
+   هلال أغمق (10,73,53) بيتلوى فوق جنبين الدايرة، هالة أوسع،
+   وشيل الحلقة الغامقة اللي كانت برّه الدايرة (كانت بتبان كحلي)
+   ========================================================= */
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active::before{
+  background:linear-gradient(180deg,
+    #ADFAD9 0%, #C3F2DE 3%, #CCF3E1 7%, #D5F3E4 11%, #DAF4E7 14%, #DEF4E7 18%,
+    #E2F5EA 22%, #E5F9F0 27%, #EDFCF6 32%, #F3FDF9 38%, #FAFEFB 46%, #FDFEFD 60%,
+    #F8FCF9 76%, #EDF9F2 90%, #E3F5EB 100%) !important;
+  box-shadow:
+    0 0 0 1.5px #0C7A46,
+    0 0 18px 2px rgba(20,168,100,.38),
+    0 7px 12px -6px rgba(10,73,53,.45),
+    inset 0 6px 8px -7px rgba(255,255,255,.92),
+    inset 0 -4px 4px -1px rgba(8,66,48,.14) !important;
+}
+/* v88b: الهالة والهلال لازم يكونوا على محور الدايرة — الـclamp كان بيزحهم ٣٤px شمال */
+body.pal-demo.pal-5 .mob-dock .dock-well{ left:var(--px) !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock .dock-well{
+  background:
+    radial-gradient(ellipse 29px 11px at 50% 68%,
+      rgba(8,66,48,.97) 0 40%,
+      rgba(8,66,48,.80) 72%,
+      rgba(8,66,48,0) 100%),
+    radial-gradient(ellipse 38px 17px at 50% 71%,
+      rgba(24,170,105,.50) 0 18%,
+      rgba(24,170,105,.24) 50%,
+      rgba(24,170,105,0) 85%),
+    radial-gradient(circle 52px at 50% 50%,
+      rgba(20,168,100,.20) 0 29px,
+      rgba(20,168,100,.11) 36px,
+      rgba(20,168,100,.05) 45px,
+      rgba(0,0,0,0) 52px) !important;
+}
+body.pal-demo.pal-5 .mob-dock a.active::before{
+  box-shadow:
+    0 0 0 1.5px rgba(46,212,126,.95),
+    0 0 24px rgba(31,164,94,.60),
+    0 13px 20px -10px rgba(0,0,0,.9),
+    inset 0 6px 9px -6px rgba(255,255,255,.34),
+    inset 0 -5px 5px -2px rgba(0,0,0,.55) !important;
+}
