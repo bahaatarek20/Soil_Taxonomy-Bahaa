@@ -1542,3 +1542,19 @@ body.pal-demo.pal-5 .mob-dock a.active::before{
     pointer-events: none !important;
   }
 }
+
+/* =========================================================
+   v94: صف ملف الـ PDF على الديسكتوب يبقى صف واحد مضغوط
+   (العنوان يمين والزرارين شمال) — الفراغ الميت اللي كان على الشمال اتشال
+   ========================================================= */
+@media (min-width: 760px) {
+  .part-files .pf-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    padding: .5rem .9rem;
+  }
+  .part-files .pf-row .pf-t { flex: 1 1 auto; min-width: 0; }
+  .part-files .pf-row .pf-a { flex: 0 0 auto; flex-wrap: nowrap; }
+}
