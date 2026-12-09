@@ -27,6 +27,14 @@
     badge(c, h);
   }
   function decorate() {
+    // v73: موضع نوتش الشريط السفلي يتبع التاب النشط بعد كل رسم
+    Array.prototype.forEach.call(document.querySelectorAll(".mob-dock"), function (bar) {
+      var a = bar.querySelector("a.active");
+      if (!a || !a.getClientRects().length) return;
+      var br = bar.getBoundingClientRect();
+      if (!br.width) return;
+      bar.style.setProperty("--px", (a.getBoundingClientRect().left - br.left + a.offsetWidth / 2) + "px");
+    });
     var rows = document.querySelectorAll(".ue-row");
     Array.prototype.forEach.call(rows, function (c, i) {
       if (c.getAttribute("data-p5")) return;

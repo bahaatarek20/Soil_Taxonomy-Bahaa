@@ -1291,50 +1291,6 @@ body.pal-demo.pal-5 .pf-row .pf-t b { color: var(--p5-tx) !important; }
 body.pal-demo.pal-5 .pf-row .pf-t i,
 body.pal-demo.pal-5 .pf-hint { color: var(--p5-tx2) !important; }
 
-/* =========================================================
-   v71: مؤشر التاب النشط جوه الشريط السفلي — مفيش دايرة طالعة فوق المحتوى
-   ========================================================= */
-body.pal-demo.pal-5 .mob-dock .dock-bg,
-html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock .dock-bg{
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-}
-body.pal-demo.pal-5 .mob-dock .dock-well,
-body.pal-demo.pal-5 .mob-dock .dock-well-clip { display: none !important; }
-body.pal-demo.pal-5 .mob-dock a.active svg,
-body.pal-demo.pal-5 .mob-dock a.active svg:not(:root) { transform: none !important; }
-body.pal-demo.pal-5 .mob-dock a.active span { opacity: 1 !important; }
-body.pal-demo.pal-5 .mob-dock a.active::before,
-html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active::before,
-html[data-theme="dark"] body.pal-demo.pal-5 .mob-dock a.active::before {
-  content: "" !important;
-  position: absolute !important;
-  left: 4px !important; right: 4px !important; top: 4px !important; bottom: 4px !important;
-  width: auto !important; height: auto !important; margin: 0 !important;
-  border-radius: 18px !important;
-  z-index: 2;
-  animation: none !important;
-  background: rgba(46, 212, 126, 0.14) !important;
-  box-shadow: inset 0 0 0 1.5px rgba(46, 212, 126, 0.55) !important;
-  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-}
-html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active::before {
-  background: rgba(12, 122, 70, 0.10) !important;
-  box-shadow: inset 0 0 0 1.5px rgba(12, 122, 70, 0.42) !important;
-}
-
-/* v71: الشريط السفلي صلبة — مفيش شبكة الخلفية بتبان من وراها */
-body.pal-demo.pal-5 .mob-dock,
-html[data-theme="dark"] body.pal-demo.pal-5 .mob-dock {
-  background: linear-gradient(180deg, #0E2232 0%, #07141F 100%) !important;
-  border: 1px solid rgba(80, 200, 220, 0.30) !important;
-  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
-}
-html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F3FAFF 100%) !important;
-  border: 1px solid #C9DFEA !important;
-  box-shadow: 0 12px 28px rgba(16, 40, 60, 0.18), inset 0 1px 0 #FFFFFF !important;
-}
 
 /* =========================================================
    v72: شرائح تاب الكروت صلبة + القايمة خلفية صلبة + شارة صغيرة
@@ -1350,22 +1306,33 @@ body.pal-demo.pal-5 .card-actions .btn.hard {
   opacity: 1 !important;
 }
 body.pal-demo.pal-5 .card-actions .btn:not(.primary) svg { color: var(--p5-rim) !important; }
-
-/* شارة العنصر النشط في القايمة: صغيرة جوه حدود الكارت */
-body.pal-demo.pal-5 .sidebar .side-nav a.active::before {
-  display: none !important;
-}
+body.pal-demo.pal-5 .sidebar .side-nav a.active::before { display: none !important; }
 body.pal-demo.pal-5 .sidebar .side-nav a.active {
   box-shadow: inset 0 0 0 2px rgba(var(--p5-rgb), .55) !important;
 }
-
-/* خلفية القايمة صلبة ١٠٠٪ */
 html[data-theme="light"] body.drawer-open .sidebar,
 body.pal-demo.pal-5 .sidebar {
   background: var(--surface) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-html[data-theme="dark"] body.drawer-open .sidebar {
-  background: var(--surface) !important;
+html[data-theme="dark"] body.drawer-open .sidebar { background: var(--surface) !important; }
+
+/* =========================================================
+   v73: نوتش الشريط السفلي — الشريط بيتجوّف حوالين التاب النشط
+   ========================================================= */
+body.pal-demo.pal-5 .mob-dock .dock-bg {
+  background: linear-gradient(180deg, #0E2232 0%, #07141F 100%) !important;
+  border: 1px solid rgba(80, 200, 220, 0.30) !important;
+  -webkit-mask-image: radial-gradient(circle 34px at var(--px, -200px) -6px, transparent 33px, #000 34px) !important;
+  mask-image: radial-gradient(circle 34px at var(--px, -200px) -6px, transparent 33px, #000 34px) !important;
 }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock .dock-bg {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3FAFF 100%) !important;
+  border: 1px solid #C9DFEA !important;
+}
+body.pal-demo.pal-5 .mob-dock a.active::before {
+  top: -30px !important;
+  width: 48px !important; height: 48px !important; margin-left: -24px !important;
+}
+body.pal-demo.pal-5 .mob-dock a.active svg { transform: translateY(-26px) scale(1.02) !important; }

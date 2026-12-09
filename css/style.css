@@ -2506,8 +2506,11 @@ html[data-theme="dark"] .pf-row{background:rgba(148,163,184,.08);border-color:rg
   }
   .sidebar .side-nav a.active span { margin-right: 0 !important; }
 
+  /* الهيدر صلب عشان المحتوى ميبانش مقطوع من تحته */
+  .topbar { background: var(--surface) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
   /* مساحة زيادة في آخر المستند عشان مفيش عنصر يقع تحت الشريط السفلي */
-  body { padding-bottom: calc(4.8rem + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(12.5rem + env(safe-area-inset-bottom)); }
 
   /* الشات بياخد مكان الشريط السفلي بدل ما يركب عليه */
   body.ai-open .ai-panel { bottom: calc(0.6rem + env(safe-area-inset-bottom)) !important; }

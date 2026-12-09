@@ -3,7 +3,7 @@
   "use strict";
 
   const css = `
-.ai-fab{position:fixed;bottom:calc(4.9rem + env(safe-area-inset-bottom));inset-inline-start:1rem;z-index:60;
+.ai-fab{position:fixed;bottom:calc(5.6rem + env(safe-area-inset-bottom));inset-inline-start:0.85rem;z-index:80;
  display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;padding:0;
  background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;border:none;border-radius:999px;
  box-shadow:0 6px 22px rgba(14,165,233,.35);cursor:pointer;
@@ -86,12 +86,12 @@
 @media (max-width:340px){.ai-fab{padding:.55rem .8rem;font-size:.82rem}.ai-form .ai-attach{width:2.3rem;height:2.3rem}.ai-send{padding:0 1rem}}
 @media (min-width:900px){.ai-panel{width:28rem;height:min(40rem,calc(100dvh - 8rem))}}
 body.drawer-open .ai-fab{opacity:0;visibility:hidden;pointer-events:none}
-@media (max-width:980px){.ai-fab{display:none !important}}
 .ai-dock-btn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.16rem;min-height:48px;padding:.35rem .2rem;border-radius:11px;background:transparent;border:0;font:inherit;font-size:.72rem;font-weight:700;color:var(--muted);cursor:pointer}
 .ai-dock-btn svg{width:20px;height:20px}
 .ai-dock-btn span{white-space:nowrap}
 body.ai-open .ai-dock-btn{color:var(--clay)}
 body.ai-open .mob-dock{display:none !important}
+body.ai-open .ai-fab{display:none !important}
 
 `;
 
@@ -187,19 +187,7 @@ body.ai-open .mob-dock{display:none !important}
   document.body.appendChild(fab);
   document.body.appendChild(panel);
 
-  /* v71: على الموبايل الزرار بيدخل جوه الشريط السفلي كعنصر — مش عايم فوق المحتوى */
   const dockBtns = [];
-  ["deptTabs", "courseTabs"].forEach((id) => {
-    const dock = document.getElementById(id);
-    if (!dock) return;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "ai-dock-btn";
-    b.setAttribute("aria-label", "اسأل Bahaa AI");
-    b.innerHTML = fab.innerHTML + "<span>اسأل</span>";
-    dock.appendChild(b);
-    dockBtns.push(b);
-  });
 
   const log = panel.querySelector(".ai-log");
   const typing = panel.querySelector(".ai-typing");
