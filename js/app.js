@@ -29,6 +29,55 @@
 
   const stripHTML = (html) => String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
+  // يزيل وسم «إجابة مقترحة — راجعها مع المحاضرات» من نص الإجابة بدون عرض أي ملحوظة (قرار بهاء: الإجابة تظهر مباشرة)
+  const ansNoteSplit = (raw) => {
+    if (raw == null) return { body: raw, note: "" };
+    let t = String(raw);
+    const hd = t.match(/<b>\s*✅\s*إجابة مقترحة\s*—\s*راجعها مع المحاضرات\s*[:：]/);
+    if (hd) t = t.replace(hd[0], "<b>");
+    const pre = t.match(/^\s*(?:(?:📝|✅)\s*)?إجابة مقترحة\s*—\s*راجعها مع المحاضرات\s*(?:\([^)]*\))?\s*[:：]\s*/);
+    if (pre) t = t.slice(pre[0].length);
+    t = t.replace(/(?:\s*[—–-]\s*|\s+)إجابة مقترحة(\s*بثقة أقل)?\s*،\s*راجعها مع المحاضرات\s*\.?/g, "");
+    return { body: t.trim(), note: "" };
+  };
+  const ansBodyHtml = (s) =>
+    /<\/?b>|<br\s*\/?>/.test(s)
+      ? escapeHTML(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>").replace(/&lt;br\s*\/?&gt;/g, "<br>")
+      : escapeHTML(s);
+
+  const ansWithNote = (raw) => {
+    const { body, note } = ansNoteSplit(raw);
+    return ansBodyHtml(body) + (note ? `<div class="ans-note">${escapeHTML(note)}</div>` : "");
+  };
+
+  const ansWithNoteRaw = (raw) => {
+    const { body, note } = ansNoteSplit(raw);
+    return body + (note ? `<div class="ans-note">${escapeHTML(note)}</div>` : "");
+  };
+
+  /* القوائم المنسدلة: فتح/غلق + غلق عند الاختيار (المفرد) أو الضغط خارجها */
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".dd-btn");
+    if (btn) {
+      const panel = btn.parentElement.querySelector(".dd-panel");
+      const willOpen = panel.hidden;
+      $$(".dd-panel").forEach((p) => { p.hidden = true; });
+      $$(".dd-btn").forEach((b) => b.setAttribute("aria-expanded", "false"));
+      panel.hidden = !willOpen;
+      btn.setAttribute("aria-expanded", String(willOpen));
+      return;
+    }
+    const opt = e.target.closest(".dd-opt");
+    if (opt && !opt.closest(".dd-multi")) {
+      const p = opt.closest(".dd-panel"); if (p) p.hidden = true;
+      return;
+    }
+    if (!e.target.closest(".dd")) {
+      $$(".dd-panel").forEach((p) => { p.hidden = true; });
+      $$(".dd-btn").forEach((b) => b.setAttribute("aria-expanded", "false"));
+    }
+  });
+
   const normAr = (s) =>
     String(s || "")
       .toLowerCase()
@@ -114,6 +163,16 @@
   }
   function todayStr() { return dateKey(0); }
 
+  // عدد الأيام بين مفتاحين بصيغة YYYY-MM-DD (b - a)
+  function dayDiff(a, b) {
+    const pa = Date.parse(a + "T00:00:00"), pb = Date.parse(b + "T00:00:00");
+    if (isNaN(pa) || isNaN(pb)) return Infinity;
+    return Math.round((pb - pa) / 86400000);
+  }
+
+  // سماح السلسلة: لحد ٣ أيام غياب من غير ما تتصفّر
+  const STREAK_GRACE_DAYS = 3;
+
   function fmtDays(n) {
     if (n === 1) return "يوم واحد";
     if (n === 2) return "يومان";
@@ -124,8 +183,8 @@
   function getStreakInfo() {
     const raw = store.get("streak", { count: 0, best: 0, last: "", todayCount: 0, days: [] });
     const today = todayStr();
-    const yest = dateKey(-1);
-    const active = raw.last === today || raw.last === yest;
+    const gap = raw.last ? dayDiff(raw.last, today) : Infinity;
+    const active = gap <= STREAK_GRACE_DAYS;
     const count = active ? Math.max(1, Number(raw.count) || 0) : 0;
     const best = Math.max(Number(raw.best) || 0, count);
     const studiedToday = raw.last === today;
@@ -151,7 +210,7 @@
       sideSub.textContent = info.studiedToday
         ? `✓ نشط اليوم • ${info.todayCount} نشاط`
         : info.count > 0
-          ? "ذاكر اليوم لتحافظ على السلسلة!"
+          ? "السلسلة محفوظة — عندك سماح ٣ أيام"
           : "ابدأ مذاكرة اليوم";
     }
     if (sideEl) sideEl.classList.toggle("is-active", info.studiedToday);
@@ -164,7 +223,6 @@
 
   function touchStreak(opts = {}) {
     const today = todayStr();
-    const yest = dateKey(-1);
     const raw = store.get("streak", { count: 0, best: 0, last: "", todayCount: 0, days: [] });
     const prevDays = Array.isArray(raw.days) ? raw.days : (raw.last ? [raw.last] : []);
     const isNewDay = raw.last !== today;
@@ -175,7 +233,7 @@
       count = Math.max(1, Number(raw.count) || 1);
       todayCount = (Number(raw.todayCount) || 1) + 1;
     } else {
-      count = raw.last === yest ? (Number(raw.count) || 0) + 1 : 1;
+      count = (raw.last && dayDiff(raw.last, today) <= STREAK_GRACE_DAYS) ? (Number(raw.count) || 0) + 1 : 1;
       todayCount = 1;
     }
 
@@ -549,6 +607,9 @@
         setNavMode(true, sub);
         showTopView("course");
         renderCourseBar();
+        const ow0 = course.oralWord || "الشفوي";
+        const dl = $("#dockOralLbl"); if (dl) dl.textContent = ow0;
+        const sl = $("#sideOralLbl"); if (sl) sl.textContent = course.oralWord ? `${ow0} (محاضرات وسكاشن)` : "الشفوي (محاضرات وسكاشن)";
 
         $$(".cview").forEach((el) => el.classList.toggle("active", el.id === "cv-" + sub));
         if (switched) {
@@ -829,7 +890,7 @@
             <h3>سلسلة المذاكرة: <span>${fmtDays(sInfo.count)}</span></h3>
             <p class="muted">${sInfo.studiedToday
               ? `ممتاز! سجّلت <b>${sInfo.todayCount}</b> نشاط مذاكرة اليوم • أطول سلسلة: <b>${fmtDays(sInfo.best)}</b>`
-              : `افتح أي ملخص أو كارت أو اختبار النهاردة عشان تسجّل يومك • أطول سلسلة: <b>${fmtDays(sInfo.best)}</b>`}</p>
+              : `افتح أي ملخص أو كارت أو اختبار عشان تسجّل يومك • لو فاتك يوم لتلاتة السلسلة بتكمل • أطول سلسلة: <b>${fmtDays(sInfo.best)}</b>`}</p>
           </div>
         </div>
         <div class="sd-week" aria-label="نشاط آخر 7 أيام">${weekHtml}</div>
@@ -1225,15 +1286,16 @@
     const firstTodo = steps.find((p) => !st.plan.has(p.id));
 
     const stepLi = (list) =>
-      list.map((p, i) => {
+      list.map((p) => {
+        const i = C.plan.indexOf(p);
         const done = st.plan.has(p.id);
         const current = firstTodo && firstTodo.id === p.id;
         const target = `#c/${C.id}/${p.go.replace(/^#/, "")}`;
         return `
         <li class="layer hz-${p.hz} ${done ? "done" : ""} ${current ? "current" : ""}">
-          <div class="hz-code">${p.hz}</div>
+          <div class="hz-code">${arD(i + 1)}</div>
           <div class="layer-body">
-            <div class="layer-top"><span class="step">الخطوة ${i + 1}</span>${current ? '<span class="now">انت هنا 👈</span>' : ""}</div>
+            ${current ? '<div class="layer-top"><span class="now">انت هنا 👈</span></div>' : ""}
             <h3>${p.title}</h3>
             <p>${p.desc}</p>
             <div class="layer-actions">
@@ -1330,13 +1392,12 @@
     if (!list.some((l) => l.id === st.lecture)) st.lecture = list[0].id;
     st.save.lecture();
 
-    $("#lecTabs").innerHTML = list.map((l) => `
-      <button role="tab" class="${l.id === st.lecture ? "active" : ""}" data-lec="${l.id}" aria-selected="${l.id === st.lecture}">
-        <b>${l.title}</b><small class="${l.badgeType}">${l.badge}</small>
-      </button>`).join("");
-
     const idx = list.findIndex((l) => l.id === st.lecture);
     const L = list[idx];
+    $("#lecTabs").innerHTML = `<div class="dd">
+      <button type="button" class="dd-btn" aria-expanded="false"><span class="dd-cur"><span class="chip ${L.badgeType}">${L.badge}</span><span class="dd-tt">${L.title}</span></span><span class="chev">⌄</span></button>
+      <div class="dd-panel" hidden>${list.map((l) => `<button type="button" class="dd-opt ${l.id === st.lecture ? "active" : ""}" data-lec="${l.id}"><span class="chip ${l.badgeType}">${l.badge}</span><span class="dd-tt">${l.title}</span></button>`).join("")}</div>
+    </div>`;
     const openIdx = pendingSectionOpen != null ? pendingSectionOpen : 0;
     pendingSectionOpen = null;
 
@@ -1606,8 +1667,12 @@
       }).join("")}</div>`;
     }
     if (cat && cat.items.length) {
-      html += `<div class="card-items"><h4 class="label">اختار ${cat.word || "المحاضرة"}</h4><div class="filters">${cat.items.map((it) =>
-        `<button class="fchip ${cards.item === it.id ? "active" : ""}" data-item="${it.id}">${it.label} <small>${cnt(it.fn)}</small></button>`).join("")}</div></div>`;
+      const curIt = cat.items.find((x) => x.id === cards.item) || null;
+      html += `<div class="card-items"><h4 class="label">اختار ${cat.word || "المحاضرة"}</h4><div class="dd">
+        <button type="button" class="dd-btn" aria-expanded="false"><span class="dd-cur"><span class="dd-tt">${curIt ? curIt.label : "اختار…"}</span>${curIt ? `<small>${cnt(curIt.fn)}</small>` : ""}</span><span class="chev">⌄</span></button>
+        <div class="dd-panel" hidden>${cat.items.map((it) =>
+          `<button type="button" class="dd-opt ${cards.item === it.id ? "active" : ""}" data-item="${it.id}"><span class="dd-tt">${it.label}</span><small>${cnt(it.fn)}</small></button>`).join("")}</div>
+      </div></div>`;
     }
     if (cat && (cat.fn || cards.item)) {
       html += `<div class="filters"><button class="fchip ${cards.todo ? "active" : ""}" data-todo="1">📌 اللي لسه مش حافظها</button></div>`;
@@ -1652,7 +1717,7 @@
     $("#cardTag").textContent = tag;
     $("#cardTag2").textContent = tag;
     $("#cardFront").textContent = c.f;
-    $("#cardBack").textContent = c.b;
+    $("#cardBack").innerHTML = ansWithNote(c.b);
     const fimg = $("#cardFrontImg"), bimg = $("#cardBackImg");
     if (fimg) { if (c.img) { fimg.src = c.img; fimg.hidden = false; } else { fimg.hidden = true; fimg.removeAttribute("src"); } }
     if (bimg) { if (c.img) { bimg.src = c.img; bimg.hidden = false; } else { bimg.hidden = true; bimg.removeAttribute("src"); } }
@@ -1832,8 +1897,15 @@
       $("#secWord").textContent = cat.secWord || "المحاضرة";
       const gw = $("#grpWord"); if (gw) gw.textContent = cat.groupWord || "الجزء";
       quiz.secs.forEach((id) => { if (!secs.some((s) => s.id === id)) quiz.secs.delete(id); });
-      $("#sectionChoice").innerHTML = [
-        ...secsShown.map((s) => `<button class="fchip ${quiz.secs.has(s.id) ? "active" : ""}" data-sec="${s.id}">${s.label}</button>`)].join("");
+      const wasOpen = !!($("#sectionChoice .dd-panel") && !$("#sectionChoice .dd-panel").hidden);
+      const selN = quiz.secs.size;
+      const poolN = selN ? basePool4Count.filter((q) => secsShown.some((s) => quiz.secs.has(s.id) && (s.filter || (() => true))(q))).length : basePool4Count.length;
+      $("#sectionChoice").innerHTML = `<div class="dd dd-multi">
+        <button type="button" class="dd-btn" aria-expanded="${wasOpen}"><span class="dd-cur"><span class="dd-tt">${selN ? arD(selN) + " مختارة" : "الكل"}</span><small>${arD(poolN)} سؤال</small></span><span class="chev">⌄</span></button>
+        <div class="dd-panel"${wasOpen ? "" : " hidden"}>
+          <button type="button" class="dd-opt dd-all ${selN ? "" : "active"}" data-sec="all"><span class="tick">${selN ? "" : "✓"}</span><span class="dd-tt">تحديد الكل</span><small>${arD(basePool4Count.length)}</small></button>
+          ${secsShown.map((s) => { const on = quiz.secs.has(s.id); const n = basePool4Count.filter(s.filter || (() => true)).length; return `<button type="button" class="dd-opt ${on ? "active" : ""}" data-sec="${s.id}"><span class="tick">${on ? "✓" : ""}</span><span class="dd-tt">${s.label}</span><small>${arD(n)}</small></button>`; }).join("")}
+        </div></div>`;
     }
 
     // ملخص النطاق + زرار الأخطاء
@@ -2018,7 +2090,7 @@
     ex.hidden = false;
     ex.className = "explain " + (ok ? "good" : "bad");
     const qSrc = srcLine(C, q, true);
-    ex.innerHTML = `<b>${ok ? "✓ إجابة صح! " : "✗ مش دي. "}</b>${escapeHTML(q.e)}${qSrc ? `<div class="src-line">${escapeHTML(qSrc)}</div>` : ""}`;
+    ex.innerHTML = `<b>${ok ? "✓ إجابة صح! " : "✗ مش دي. "}</b>${ansWithNote(q.e)}${qSrc ? `<div class="src-line">${escapeHTML(qSrc)}</div>` : ""}`;
     const nb = $("#nextQ");
     nb.hidden = false;
     nb.textContent = quiz.i + 1 < quiz.list.length ? "السؤال اللي بعده ←" : "شوف النتيجة 🏁";
@@ -2081,7 +2153,7 @@
           <p class="wl-q">${escapeHTML(q.q)}</p>
           <p class="wl-a bad">✗ إجابتك: ${escapeHTML(q.o[chosen])}</p>
           <p class="wl-a good">✓ الصح: ${escapeHTML(q.o[q.a])}</p>
-          <p class="wl-e">💡 ${escapeHTML(q.e)}</p>
+          <p class="wl-e">💡 ${ansWithNote(q.e)}</p>
         </div>`).join("")}` : "";
   }
 
@@ -2169,8 +2241,13 @@
       const sw = cat.secWord || "المحاضرة";
       const allWord = sw === "الموديل" ? "كل الموديلات" : sw === "السكشن" ? "كل السكاشن" : "كل المحاضرات";
       const h = $("#examLecRow h4"); if (h) h.textContent = sw;
-      $("#examLecFilters").innerHTML = [`<button class="fchip ${examState.lec === "all" ? "active" : ""}" data-elec="all">${allWord}</button>`,
-        ...secs.map((s) => `<button class="fchip ${examState.lec === s.id ? "active" : ""}" data-elec="${s.id}">${s.label}</button>`)].join("");
+      const curSL = examState.lec === "all" ? null : secs.find((s) => s.id === examState.lec);
+      $("#examLecFilters").innerHTML = `<div class="dd">
+        <button type="button" class="dd-btn" aria-expanded="false"><span class="dd-cur"><span class="dd-tt">${curSL ? curSL.label : allWord}</span></span><span class="chev">⌄</span></button>
+        <div class="dd-panel" hidden>
+          <button type="button" class="dd-opt ${examState.lec === "all" ? "active" : ""}" data-elec="all"><span class="dd-tt">${allWord}</span></button>
+          ${secs.map((s) => `<button type="button" class="dd-opt ${examState.lec === s.id ? "active" : ""}" data-elec="${s.id}"><span class="dd-tt">${s.label}</span></button>`).join("")}
+        </div></div>`;
     } else examState.lec = "all";
 
     // منتقي نوع الأسئلة — الأعداد بتتبع القسم/الجزء المختار
@@ -2277,7 +2354,7 @@
                 <div class="ex-years">${(ex.years || []).map((y) => `<span class="tag">${escapeHTML(y)}</span>`).join("")}</div>
               </div>
               <div class="ex-q"><b>${idx + 1}.</b> ${escapeHTML(ex.q)}</div>
-              <span class="ex-hint">اضغط لعرض الإجابة النموذجية ⌄</span>
+              <span class="ex-hint">اضغط لعرض الإجابة ⌄</span>
             </summary>
             <div class="ex-body">
               ${ex.o ? `<ul class="ex-opts">${ex.o.map((opt, oi) => `<li class="${oi === ex.a ? "right" : ""}">${oi === ex.a ? "✓ " : ""}${escapeHTML(opt)}</li>`).join("")}</ul>` : ""}
@@ -2468,8 +2545,8 @@
       }
       n++;
       let ans = "";
-      if (x.t === "tf") ans = `<b>${x.a ? "صح" : "غلط"}</b>${x.e ? `<div class="bank-exp">${bankFmt(x.e)}</div>` : ""}`;
-      else if (x.t === "mc") ans = `<b>${BANK_LETTERS[x.a]}) <bdi>${bankFmt(x.o[x.a])}</bdi></b>${x.e ? `<div class="bank-exp">${bankFmt(x.e)}</div>` : ""}`;
+      if (x.t === "tf") ans = `<b>${x.a ? "صح" : "غلط"}</b>${x.e ? `<div class="bank-exp">${ansWithNote(x.e)}</div>` : ""}`;
+      else if (x.t === "mc") ans = `<b>${BANK_LETTERS[x.a]}) <bdi>${bankFmt(x.o[x.a])}</bdi></b>${x.e ? `<div class="bank-exp">${ansWithNote(x.e)}</div>` : ""}`;
       else ans = `<div class="bank-exp">${bankFmt(x.a)}</div>`;
       const opts = x.t === "mc" ? `<ol class="bank-opts">${x.o.map((o, i) => `<li><span>${BANK_LETTERS[i]}</span><bdi>${bankFmt(o)}</bdi></li>`).join("")}</ol>` : "";
       html += `
@@ -2501,6 +2578,11 @@
   function renderOral() {
     const C = activeCourse;
     const O = C.oral || {};
+    const ow = C.oralWord || "الشفوي";
+    $("#oralTitle").textContent = `${ow} (المحاضرات والسكاشن)`;
+    $("#oralTabLec").textContent = C.oralWord ? "المحاضرات" : "شفوي المحاضرات";
+    $("#oralTabSec").textContent = C.oralWord ? "السكاشن" : "شفوي السكاشن";
+    $("#printOral").textContent = `🖨️ طباعة ${ow}`;
     const part = O[oralState.tab];
 
     $$("#oralTabs button").forEach((b) => b.classList.toggle("active", b.dataset.otab === oralState.tab));
@@ -2513,7 +2595,7 @@
 
     if (!part || (!part.summary && !(part.qa || []).length)) {
       sumEl.hidden = true;
-      listEl.innerHTML = `<div class="empty"><div class="big">🎙️</div><h3>مفيش محتوى متاح في الجزء ده</h3><p class="muted">المادة دي مفيهاش محتوى شفوي في القسم ده — المحتوى المتاح موجود في باقي الأقسام.</p></div>`;
+      listEl.innerHTML = `<div class="empty"><div class="big">🎙️</div><h3>مفيش محتوى متاح في الجزء ده</h3><p class="muted">المادة دي مفيهاش محتوى في القسم ده — المحتوى المتاح موجود في باقي الأقسام.</p></div>`;
       return;
     }
 
@@ -2531,10 +2613,10 @@
             ${en ? `<button type="button" class="speak-btn sm" data-speak="${escapeHTML(en)}">🔊</button>` : ""}
           </div>
           <div class="oral-q"><span>🗣️ ${i + 1}.</span> ${escapeHTML(item.q)}</div>
-          <span class="ex-hint">اضغط لعرض / إخفاء الرد النموذجي ⌄</span>
+          <span class="ex-hint">اضغط لعرض / إخفاء الإجابة ⌄</span>
         </summary>
         <div class="oral-body">
-          <div class="oral-ans"><b>💡 الرد النموذجي:</b> ${item.a}</div>
+          <div class="oral-ans">${ansWithNoteRaw(item.a)}</div>
           ${(item.keywords || []).length ? `<div class="kw-row"><span>🔑 كلمات الدكتور مستني يسمعها:</span>${item.keywords.map((k) => `<span class="kw">${escapeHTML(k)}</span>`).join("")}</div>` : ""}
         </div>
       </details>`;
@@ -2579,11 +2661,11 @@
 
 /* أي مربع لوحده في آخر صف يتمدد على عرض الصف كله */
 (() => {
-  const SEL = "#lecTabs, .course-grid, .choice, .hz-grid, .feat-list, .regimes, .golden, .pillars-strip, .equip-grid, .two-col, .pdf-cards";
+  const SEL = "#lecTabs, .course-grid, .choice, .hz-grid, .feat-list, .regimes, .golden, .pillars-strip, .equip-grid, .two-col, .pdf-cards, .tools, .stats, .exam-stats, .dept-stats, .pc-meters, .letters, .endings";
   let raf = 0;
   function fix() {
     raf = 0;
-    document.querySelectorAll("#sectionChoice").forEach((g) => {
+    document.querySelectorAll("#sectionChoice, .card-items .filters").forEach((g) => {
       const kids = [...g.children].filter((k) => k.offsetParent !== null);
       kids.forEach((k) => { if (k.dataset.loneFlex) { k.style.flex = ""; delete k.dataset.loneFlex; } });
       if (kids.length < 2) return;
@@ -2598,7 +2680,7 @@
       kids.forEach((k) => { if (k.dataset.loneFill) { k.style.gridColumn = ""; delete k.dataset.loneFill; } });
       if (getComputedStyle(g).display !== "grid") return;
       const cols = getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length;
-      if (cols < 2 || kids.length < 2) return;
+      if (cols < 2 || kids.length < 1) return;
       if (kids.length % cols === 1) {
         const last = kids[kids.length - 1];
         last.style.gridColumn = "1 / -1";

@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#065f46">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="الأراضي والمياه">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
@@ -72,7 +76,7 @@
           <a data-sub="exams"><span class="dot"></span><span>امتحانات السنين السابقة</span></a>
           <a data-sub="bank"><span class="dot"></span><span>بنك الأسئلة</span></a>
           <a data-sub="practical"><span class="dot"></span><span>العملي والأجهزة</span></a>
-          <a data-sub="oral"><span class="dot"></span><span>الشفوي (محاضرات وسكاشن)</span></a>
+          <a data-sub="oral"><span class="dot"></span><span id="sideOralLbl">الشفوي (محاضرات وسكاشن)</span></a>
         </nav>
       </div>
 
@@ -319,7 +323,7 @@
               <button type="button" data-sg="lec" class="active" role="tab">📖 المحاضرات</button>
               <button type="button" data-sg="sec" role="tab">🧪 السكاشن</button>
             </div>
-            <div class="seg" id="lecTabs" role="tablist"></div>
+            <div id="lecTabs"></div>
             <div id="lecture"></div>
           </div>
 
@@ -470,7 +474,7 @@
             <div class="section-head capsule-head">
               <div>
                 <h2>امتحانات الفاينال والسنين السابقة</h2>
-                <p class="muted">امتحن نفسك بالنطاق اللي يناسبك، أو تصفح أرشيف الأسئلة بإجاباتها النموذجية.</p>
+                <p class="muted">امتحن نفسك بالنطاق اللي يناسبك، أو تصفح أرشيف الأسئلة بإجاباتها.</p>
               </div>
             </div>
             <div class="exam-stats" id="examStats"></div>
@@ -496,7 +500,7 @@
               <p class="muted" id="examEntryNote"></p>
             </div>
             <details class="exam-archive" id="examArchive">
-              <summary>📂 تصفح الأرشيف كامل بالإجابات النموذجية ⌄</summary>
+              <summary>📂 تصفح الأرشيف كامل بالإجابات ⌄</summary>
               <div class="exam-archive-head">
                 <button type="button" class="btn ghost sm" id="toggleExamAnswers">إظهار كل الإجابات</button>
               </div>
@@ -554,7 +558,7 @@
           <div id="cv-oral" class="cview">
             <div class="section-head capsule-head">
               <div>
-                <h2>الشفوي (المحاضرات والسكاشن)</h2>
+                <h2 id="oralTitle">الشفوي (المحاضرات والسكاشن)</h2>
                 <p class="muted">ملخص مستقل لكل جزء مع الأسئلة المتوقعة والكلمات المفتاحية الذهبية.</p>
               </div>
               <div class="lec-actions">
@@ -563,8 +567,8 @@
               </div>
             </div>
             <div class="subbar inline" id="oralTabs">
-              <button type="button" class="active" data-otab="lectures">شفوي المحاضرات</button>
-              <button type="button" data-otab="sections">شفوي السكاشن</button>
+              <button type="button" class="active" data-otab="lectures" id="oralTabLec">شفوي المحاضرات</button>
+              <button type="button" data-otab="sections" id="oralTabSec">شفوي السكاشن</button>
             </div>
             <div id="oralSummary" class="def oral-summary"></div>
             <div id="oralList" class="oral-list"></div>
@@ -621,7 +625,7 @@
     </a>
     <a href="#oral" data-ctab="oral">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-      <span>الشفوي</span>
+      <span id="dockOralLbl">الشفوي</span>
     </a>
   </nav>
 
@@ -630,6 +634,7 @@
   <script src="js/courses/registry.js"></script>
   <script src="js/lab.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/install.js"></script>
   <script src="js/assistant.js"></script>
 </body>
 </html>

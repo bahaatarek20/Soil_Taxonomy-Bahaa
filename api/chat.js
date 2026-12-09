@@ -15,7 +15,8 @@ const norm = (s) => String(s || "")
   .replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
   .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
   .toLowerCase();
-const tok = (s) => norm(s).split(/[^ء-غف-ي٠-٩a-z0-9]+/i).filter((t) => t.length > 1);
+const stem = (t) => (t.length > 4 ? t.replace(/^(وال|بال|لل|ال|و(?=..))/, "") : t);
+const tok = (s) => norm(s).split(/[^ء-غف-ي٠-٩a-z0-9]+/i).filter((t) => t.length > 1).map(stem);
 const STOP = new Set(["في", "من", "الي", "علي", "عن", "ما", "هو", "هي", "ده", "دي", "ايه", "يعني", "اللي", "بين", "كل", "ازاي", "ليه", "امتي", "هل", "لو", "ولا", "ولا", "the", "is", "are", "of", "and", "or", "in", "on", "to"]);
 
 let SCORED = null; // [{c, toks:Set}]
@@ -24,10 +25,7 @@ function index() {
   SCORED = loadKB().map((c) => ({ c, toks: tok(c.ref + " " + c.courseName + " " + c.text) }));
   return SCORED;
 }
-function retrieve(query, course) {
-  const q = tok(query).filter((t) => !STOP.has(t));
-  if (!q.length) return [];
-  const pool = index().filter((x) => !course || x.c.course === course);
+function scoreOne(q, pool) {
   const out = [];
   for (const x of pool) {
     let s = 0;
@@ -40,7 +38,9 @@ function retrieve(query, course) {
     if (s > 0) out.push([s, x.c]);
   }
   out.sort((a, b) => b[0] - a[0]);
-  if (!out.length || out[0][0] < WEAK_SCORE) return [];
+  return out;
+}
+function pick(out) {
   const picked = [];
   let total = 0;
   for (const [, c] of out) {
@@ -49,13 +49,52 @@ function retrieve(query, course) {
   }
   return picked;
 }
+// المقرر اللي الطالب ذكره بالاسم في سؤاله (بيغلب على المقرر المفتوح)
+function detectCourse(message) {
+  const m = norm(message);
+  let best = null;
+  for (const x of index()) {
+    const c = x.c; if (best && best.course === c.course) continue;
+    const n = norm(c.courseName);
+    if (n.length >= 4 && m.includes(n) && (!best || n.length > best.len)) best = { course: c.course, len: n.length };
+  }
+  return best ? best.course : null;
+}
+const OVERVIEW = /(اهم|مهم|نقاط|اذاكر|مذاكر|مطلوب|منهج|المقرر|خطه|ملخص|اراجع|مراجع|الشفوي|الامتحان|ببدا|ابدا)/;
+function retrieve(query, course, message) {
+  const mention = detectCourse(message || query);
+  if (mention) course = mention;
+  const q = tok(query).filter((t) => !STOP.has(t));
+  const pool = index();
+  const inCourse = course ? pool.filter((x) => x.c.course === course) : pool;
+  const nq = norm(message || query);
+  // أسئلة «أذاكر إيه / أهم النقاط»: خطة المقرر ومحتويات محاضراته
+  if (course && OVERVIEW.test(nq)) {
+    const ov = inCourse.filter((x) => x.c.kind === "plan" || x.c.kind === "outline").map((x) => x.c);
+    const topic = q.length ? scoreOne(q, inCourse.filter((x) => x.c.kind !== "plan" && x.c.kind !== "outline")) : [];
+    const got = [...ov.filter((c) => c.kind === "plan"), ...ov.filter((c) => c.kind === "outline")].slice(0, 6);
+    if (got.length) {
+      let total = 0; const picked = [];
+      for (const c of [...got, ...pick(topic.filter((r) => r[0] >= WEAK_SCORE)).slice(0, 2)]) { if (picked.length >= 6 || total + c.text.length > 7000) break; picked.push(c); total += c.text.length; }
+      return picked;
+    }
+  }
+  if (!q.length) return [];
+  let out = scoreOne(q, inCourse);
+  if ((!out.length || out[0][0] < WEAK_SCORE) && course) out = scoreOne(q, pool); // مفيش في المقرر المفتوح: دوّر في باقي المقررات
+  if (!out.length || out[0][0] < WEAK_SCORE) return [];
+  return pick(out);
+}
 
 // تنضيف حروف لاتينية شاردة لاصقة في الحروف العربية (عيب معروف في مخرجات الموديل)
+const KEEP_LATIN = new Set(["ph","ec","sar","esp","cec","om","gps","gis","ndvi","nir","rgb","mss","tm","etm","spot","cm","mm","km","ha","ds","dem","tin","lai","ir","uv","co","no","ca","mg","na","fe","zn","mn","cu"]);
+// تنضيف حروف لاتينية أو رموز غريبة شاردة جوه أو لاصقة في الكلمات العربية (عيب معروف في مخرجات الموديل)
 function cleanStray(t) {
   return String(t || "")
-    .replace(/[\u0250-\u02AF\u1D00-\u1DBF]/g, "")
-    .replace(/(?<=[\u0600-\u06FF])[A-Za-z](?![A-Za-z0-9])/g, "")
-    .replace(/(?<![A-Za-z0-9])[A-Za-z](?=[\u0600-\u06FF])/g, "");
+    .replace(/[\u0250-\u02AF\u1D00-\u1DBF\uFFFD\u0400-\u04FF\u0E00-\u0E7F\u0900-\u097F\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]/g, "")
+    // حرف لاتيني (1 إلى 3) لاصق في حرف عربي من أي جهة، ومش مصطلح معروف
+    .replace(/([\u0600-\u06FF])([A-Za-z]{1,3})(?![A-Za-z0-9])/g, (m, a, l) => KEEP_LATIN.has(l.toLowerCase()) ? m : a)
+    .replace(/(?<![A-Za-z0-9])([A-Za-z]{1,3})(?=[\u0600-\u06FF])/g, (m, l) => KEEP_LATIN.has(l.toLowerCase()) ? m : "");
 }
 const WEAK_SCORE = 6;
 const CHAT_RE = /^[\s\p{P}\p{S}]*(سلام|السلام عليكم|سلام عليكم|السلام عليكم ورحمه الله|السلام عليكم ورحمة الله|اهلا|أهلا|اهلا بيك|مرحبا|هاي|هلا|صباح الخير|مساء الخير|شكرا|شكرًا|تسلم|تسلم ايدك|تسلم إيدك|الله يبارك فيك|ميرسي|جزاك الله خيرا|ازيك|إزيك|عامل ايه|عامل إيه|hi|hello|hey|thanks|thank you)[\s\p{P}\p{S}\w]{0,12}$/iu;
@@ -143,7 +182,7 @@ module.exports = async (req, res) => {
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
   const message = String(body?.message || "").slice(0, 2000).trim();
-  const course = ["soil-survey", "irrigation", "pollution", "chem-min", "statistics", "maintenance", "hort", "climate"].includes(body?.course) ? body.course : null;
+  const course = index().some((x) => x.c.course === body?.course) ? body.course : null;
   const imMime = String(body?.image?.mime || "image/jpeg");
   const okMime = /^image\/(jpeg|png|webp|heic|heif)$/.test(imMime) || imMime === "application/pdf";
   const image = body?.image && typeof body.image.data === "string" && okMime && body.image.data.length < 4_200_000
@@ -177,19 +216,21 @@ module.exports = async (req, res) => {
   if (multi) {
     let budget = 9000;
     perQ = qList.map((q) => {
-      const got = retrieve(q, course).slice(0, 3).filter((c) => { if (budget - c.text.length < 0) return false; budget -= c.text.length; return true; });
+      const got = retrieve(q, course, q).slice(0, 3).filter((c) => { if (budget - c.text.length < 0) return false; budget -= c.text.length; return true; });
       return got;
     });
     chunks = [...new Set(perQ.flat())];
   } else {
     const q1 = qList.length === 1 ? qList[0] : (message || "اشرح اللي في الصورة");
-    chunks = (!image && isChat(message)) ? [] : retrieve(q1, course);
+    chunks = (!image && isChat(message)) ? [] : retrieve(q1, course, message);
   }
   const ctx = chunks.map((c, i) => `[${i + 1}] (${c.courseName} — ${c.source})\n${c.text}`).join("\n\n---\n\n");
   const sys = [
     "انت مساعد مذاكرة لطلبة قسم الأراضي والمياه. بتجاوب بالعامية المصرية البسيطة في الشرح والتقديم، لكن التعريفات والقوانين والنصوص الدراسية بتتحفظ حرفية زي ما هي في المادة.",
     "أهم قاعدة: لو فيه مادة مرفقة مطابقة، جاوب منها وحافظ على النصوص الدراسية حرفيًا، واكتب سطر المصدر.",
     "لو مفيش مادة مطابقة والسؤال دراسي: ابدأ بجملة قصيرة طبيعية بالعامية زي «دورت لك في المقررات الموجودة ومالقيتش إجابة على السؤال ده، بس عموماً…» (غيّر الصياغة كل مرة ومتبقاش حرفي)، وبعدها اديله إجابة عامة مختصرة وذكية من معرفتك، وقول بوضوح إنها من خارج المادة، وبدون أي سطر مصدر. ممنوع تذكر اسم مقرر معين أو عدد المقررات (المنصة بتزيد مقررات)، قول «المقررات الموجودة» بس. لو مش متأكد من معلومة قول كده بحذر ومتجزمش، ومتخترعش أرقام أو نصوص.",
+    "أسلوب الكلام: قلّد أسلوب الطالب. لو بيهزر هزّر معاه بشكل خفيف وطبيعي وقصير، مش تقيل ولا متكلّف ولا سخيف. لو جاد أو مستعجل كون جاد ومباشر ودافي. اتكلم بنفس لهجته ومستواه ودرجة رسميته. متستخدمش إيموجي إلا لو هو استخدمها، وبحد أقصى واحد وبندرة. لو الكلام برّه المذاكرة رد رد قصير ومهذب في جملة، ورجّعه للمذاكرة بلطف. لا تسخر منه ولا تعلّق بتعليقات ثقيلة، ومتهزرش وهو بيسأل سؤال دراسي جاد.",
+    "اكتب بالحروف العربية بس، من غير أي حرف لاتيني أو رمز غريب جوه الكلمات العربية. الحروف اللاتينية بس للمصطلحات الإنجليزية والرموز العلمية والوحدات المكتوبة كاملة وبشكل صحيح (زي pH وNDVI وcm).",
     "لو الطالب بعت صورة: اقرأ اللي فيها (سؤال، مسألة، جدول) وجاوب عليه من المادة.",
     "لو الطالب بعت ملف PDF: اقرأ محتواه واشرحه أو جاوب عن سؤاله فيه بالعامية المصرية، وقول إن الشرح «من الملف». لو الملف طويل لخّص الأهم باختصار. متكتبش سطر مصدر إلا لو استخدمت أجزاء من المادة المرفقة.",
     "لو الطالب بيسلّم أو بيشكر أو بيدردش كلام عادي مش عن المادة (سلام، اهلا، شكرا، ازيك): رد رد قصير وطبيعي بالعامية المصرية من غير أي سطر مصدر ولا استشهاد ولا ذكر محاضرات.",

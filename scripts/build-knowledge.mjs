@@ -2,13 +2,9 @@
 import { readFileSync, writeFileSync } from "fs";
 import vm from "vm";
 
-const COURSES = [
-  ["soil-survey", "حصر وتصنيف وتقييم الأراضي"],
-  ["irrigation", "إدارة الري والصرف"],
-  ["pollution", "تلوث البيئة"],
-  ["chem-min", "كيمياء ومعادن"],
-  ["statistics", "إحصاء"]
-];
+// كل المقررات المسجلة في registry.js (الاسم من العنوان هناك)
+const REG = readFileSync(new URL("../js/courses/registry.js", import.meta.url), "utf8");
+const COURSES = [...REG.matchAll(/^      id: "([a-z-]+)",\s*\n\s*title: "([^"]+)"/gm)].map((m) => [m[1], m[2]]);
 
 function stripHtml(s) {
   return String(s || "")
@@ -27,7 +23,7 @@ let cid = 0;
 function add(course, courseName, kind, ref, source, text) {
   text = stripHtml(text);
   if (text.length < 15) return;
-  if (text.length > 4000) text = text.slice(0, 4000);
+  if (text.length > 3500) text = text.slice(0, 3500);
   if (!source) source = `من مادة ${courseName}${ref ? " — " + ref : ""}`;
   chunks.push({ id: ++cid, course, courseName, kind, ref: String(ref || ""), source, text });
 }
@@ -47,12 +43,22 @@ for (const [id, name] of COURSES) {
   if (!d) { console.error(`NOT REGISTERED ${id}`); continue; }
 
   for (const lec of d.lectures || []) {
-    const refM = (lec.title || "").match(/^م[٠-٩0-9]+|^س[٠-٩0-9]+|^S\d+/);
+    const refM = (lec.title || "").match(/^م[٠-٩0-9]+|^ن[٠-٩0-9]+|^س[٠-٩0-9]+|^S\d+/);
     const refLabel = refM ? refM[0] : String(lec.id);
     const head = `${lec.title || ""}\n${lec.topic || ""}`;
-    const secs = (lec.sections || []).map((s) => `${stripHtml(s.title)}\n${stripHtml(s.html)}`).join("\n\n");
-    add(id, name, "lecture", refLabel, `من ملخص محاضرة ${refLabel} — ${name}`, `${head}\n\n${secs}`);
+    const secList = lec.sections || [];
+    if (secList.length) {
+      secList.forEach((s) => add(id, name, "lecture", refLabel, `من ملخص ${(lec.title || refLabel).split(":")[0]} — ${name}${s.title ? " — " + stripHtml(s.title) : ""}`, `${head}\n${stripHtml(s.title)}\n${stripHtml(s.html)}`));
+      add(id, name, "outline", refLabel, `من ملخص ${(lec.title || refLabel).split(":")[0]} — ${name}`, `محتويات ${lec.title || refLabel} (أهم النقاط للمذاكرة):\n${secList.map((s) => "• " + stripHtml(s.title)).join("\n")}`);
+    } else {
+      add(id, name, "lecture", refLabel, `من ملخص ${(lec.title || refLabel).split(":")[0]} — ${name}`, `${head}\n\n${stripHtml(lec.html || lec.body || "")}`);
+    }
   }
+  // خطة المقرر وأهم نقاط المذاكرة: بتجاوب على «أذاكر إيه / إيه المطلوب»
+  const planTxt = (d.plan || []).map((x) => `• ${stripHtml(x.title)}${x.desc ? ": " + stripHtml(x.desc) : ""}`).join("\n");
+  const heroTxt = d.hero ? `${stripHtml(d.hero.title || "").replace(/\n+/g, " ")}\n${stripHtml(d.hero.desc || "")}` : "";
+  const lecList = (d.lectures || []).map((l) => "• " + stripHtml(l.title || l.id)).join("\n");
+  add(id, name, "plan", "خطة", `من خطة مقرر ${name}`, `خطة مذاكرة مقرر ${name} وأهم النقاط المطلوبة:\n${heroTxt}\n${planTxt}\n\nمحاضرات المقرر:\n${lecList}`);
   const oral = d.oral || {};
   for (const grp of Object.values(oral)) {
     for (const x of (grp && grp.qa) || []) {
@@ -74,7 +80,7 @@ for (const [id, name] of COURSES) {
     add(id, name, "compare", c.title || "", "", `${c.title || ""}\n${stripHtml(c.html || c.body || "")}`);
   }
 }
-writeFileSync(new URL("../api/knowledge.json", import.meta.url), JSON.stringify({ v: 2, chunks }));
+writeFileSync(new URL("../api/knowledge.json", import.meta.url), JSON.stringify({ v: 3, chunks }));
 const per = {}; for (const c of chunks) per[c.course] = (per[c.course] || 0) + 1;
 console.log(`chunks=${chunks.length} bytes=${JSON.stringify({chunks}).length}`, per);
 console.log("no-source:", chunks.filter(c=>c.source.startsWith("من مادة")).length);
