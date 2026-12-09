@@ -1394,10 +1394,8 @@ html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock::after {
   border: 1px solid #C9DFEA;
   box-shadow: 0 12px 28px rgba(16, 40, 60, 0.18), inset 0 1px 0 #FFFFFF;
 }
-/* الشريط القديم والـwell مالهمش لازمة */
+/* الشريط القديم مالوش لازمة — التجويف المنوّر رجع زي ما اتفقنا (v83) */
 body.pal-demo.pal-5 .mob-dock .dock-bg { display: none !important; }
-body.pal-demo.pal-5 .mob-dock .dock-well,
-body.pal-demo.pal-5 .mob-dock .dock-well-clip { display: none !important; }
 /* الدايرة النشطة: 48px وترتفع 24px بس */
 body.pal-demo.pal-5 .mob-dock a.active::before {
   top: -24px !important;
