@@ -2716,3 +2716,9 @@ html:not(.app-ready) .foot { visibility: hidden; }
 /* v83: لابل السكاشن في تاب العملي — جمع وواضح */
 #prac-experiments details.sec > summary::after { content: "اعرض السكاشن"; }
 #prac-experiments details.sec[open] > summary::after { content: "اقفل السكاشن"; color: var(--clay); }
+
+/* v85: آخر قاعدة — مساحة محفوظة تحت المحتوى (الشريط ٦٤ + النوتش ٣٤ + زر اسأل) */
+@media (max-width: 980px) {
+  main#app { padding-bottom: calc(11.6rem + env(safe-area-inset-bottom)) !important; }
+  body.at-end main#app { padding-bottom: calc(1.4rem + env(safe-area-inset-bottom)) !important; }
+}

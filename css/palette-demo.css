@@ -952,7 +952,8 @@ html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-home .hero-badges .hbadg
 
 /* ===== التجويف تحت الأيقونة الطالعة: حفرة بتنوّر من جوه (ليل/نهار) ===== */
 body.pal-demo.pal-5 .mob-dock .dock-well{
-  position:absolute; left:var(--px); top:-8px; width:150px; height:150px;
+  /* v85: الهالة ١٥٠px ما تتقطعش عند طرف الشاشة — بنزحها لجوه بدل ما تتقص */
+  position:absolute; left:clamp(75px, var(--px), calc(100% - 75px)); top:-8px; width:150px; height:150px;
   margin-left:-75px; margin-top:-75px; border-radius:50%;
   --p5-rgb:46,212,126;
   background:
