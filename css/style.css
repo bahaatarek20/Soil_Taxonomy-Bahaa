@@ -2588,3 +2588,11 @@ html[data-theme="dark"] .pf-row{background:rgba(148,163,184,.08);border-color:rg
   }
   .foot, .foot * { color: #E8F1F7 !important; }
 }
+
+/* =========================================================
+   قبل أول رسم (boot): هيكل ثابت ظاهر + فوتر مخفي
+   الهدف: مفيش جسم فاضي ومفيش فوتر واقع فوق شريط التنقل
+   ========================================================= */
+.boot-skel { display: block; }
+html.app-ready .boot-skel { display: none; }
+html:not(.app-ready) .foot { visibility: hidden; }

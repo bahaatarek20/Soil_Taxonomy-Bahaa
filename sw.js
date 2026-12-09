@@ -1,4 +1,4 @@
-const CACHE = "soil-water-v77";
+const CACHE = "soil-water-v78";
 const FONTS = "soil-water-fonts-v1";
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap";
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
@@ -152,14 +152,19 @@ async function precacheFonts() {
   } catch (e) { /* أوفلاين وقت التثبيت: الكاش القديم بيفضل شغال */ }
 }
 
+// الهيكل بس (HTML/CSS/JS/manifest/أيقونات): الصور والفيديو والـPDF بتتكاش وقت الاستخدام
+// عشان تحديث النسخة مايسحبش ٨٠ ميجا في نفس وقت تحميل الصفحة
+const SHELL = CORE.filter((u) => !/\.(png|jpe?g|webp|avif|gif|svg|ico|mp4|webm|mp3|pdf)$/i.test(u));
+
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     // ملف ملف مش addAll: لو ملف واحد فشل التثبيت كله مايفشلش
-    await Promise.all(CORE.map((u) => c.add(u).catch(() => {})));
-    await precacheFonts();
+    await Promise.all(SHELL.map((u) => c.add(u).catch(() => {})));
     await self.skipWaiting();
   })());
+  // الخطوط في الخلفية: مش بتوقف التثبيت ولا أول رسم
+  e.waitUntil(precacheFonts());
 });
 
 self.addEventListener("activate", (e) => {
@@ -204,6 +209,21 @@ async function cacheFirst(e, box) {
   return res;
 }
 
+// كاش أول + تحديث في الخلفية: الفتح يبقى فوري والملف يتحدّث لوحده
+async function staleWhileRevalidate(e) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(e.request);
+  const net = fetch(e.request)
+    .then((res) => {
+      if (res && res.status === 200) cache.put(e.request, res.clone());
+      return res;
+    })
+    .catch(() => null);
+  if (hit) return hit;
+  const res = await net;
+  return res || Response.error();
+}
+
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
@@ -222,6 +242,13 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // HTML/CSS/JS وأي حاجة تانية: نت أول بمهلة قصيرة، وبعدها كاش
+  // CSS/JS: من الكاش فوراً وفي نفس الوقت بنحدّثه في الخلفية
+  // (النسخة بتتغير مع كل تحديث، فالكاش دايماً متطابق مع الـCACHE الحالي)
+  if (/\.(css|js|mjs|json)$/i.test(url.pathname)) {
+    e.respondWith(staleWhileRevalidate(e));
+    return;
+  }
+
+  // HTML وأي حاجة تانية: نت أول بمهلة قصيرة، وبعدها كاش
   e.respondWith(networkFirst(e));
 });

@@ -490,6 +490,8 @@
 
   function showTopView(id) {
     $$(".view").forEach((el) => el.classList.toggle("active", el.id === "view-" + id));
+    /* أول فيو اتعرض: نشيل هيكل التحميل ونظهر الفوتر */
+    document.documentElement.classList.add("app-ready");
   }
 
   async function route() {

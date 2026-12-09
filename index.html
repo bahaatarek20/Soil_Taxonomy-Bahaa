@@ -6,6 +6,26 @@
   <title>قسم الأراضي والمياه | منصة المذاكرة التفاعلية</title>
   <meta name="description" content="منصة تعليمية مجانية لطلبة قسم الأراضي والمياه: ملخصات، مقارنات وربط، فلاش كارد بالصوت، اختبارات وامتحانات سابقة بنظام التكرار الذكي، العملي والأجهزة بالصور، والشفوي.">
   <meta name="theme-color" content="#065f46">
+  <script>
+  /* الثيم والبالِت قبل أي CSS وقبل أي سكريبت خارجي — أول بايت في الصفحة */
+  (function () {
+    var d = document.documentElement;
+    try {
+      var t = localStorage.getItem("sw:v2:theme");
+      if (t) { try { t = JSON.parse(t); } catch (e1) { t = String(t).replace(/^"|"$/g, ""); } }
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      d.dataset.theme = t;
+      var p = "5";
+      try { p = String(localStorage.getItem("sw:v2:pal") || "5").replace(/^"|"$/g, "") || "5"; } catch (e2) {}
+      d.classList.add("pal-" + p);
+    } catch (e) {
+      d.dataset.theme = "light";
+      d.classList.add("pal-5");
+    }
+  })();
+  </script>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -17,18 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/palette-demo.css">
-<script src="js/palette-demo.js"></script>
-<script>
-/* الثيم والبالِت قبل أول رسم — مفيش فلاش ولا رجوع للون الافتراضي */
-(function () {
-  try {
-    var t = localStorage.getItem("sw:v2:theme");
-    if (t) document.documentElement.dataset.theme = (JSON.parse(t) === "light" ? "light" : "dark");
-    var p = localStorage.getItem("sw:v2:pal") || "5";
-    document.documentElement.classList.add("pal-" + p);
-  } catch (e) {}
-})();
-</script>
+<script src="js/palette-demo.js" defer></script>
 </head>
 <body>
   <video id="bgv" class="bg-media" autoplay muted loop playsinline preload="auto" poster="assets/bg-hex.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
@@ -141,6 +150,33 @@
       </header>
 
       <main id="app">
+        <!-- هيكل ثابت بيترسم مع أول بايت وقبل أي JS: مفيش صفحة فاضية ولا فوتر فوق الشريط -->
+        <div class="boot-skel" id="bootSkel" aria-hidden="true">
+          <div class="dept-hero">
+            <div class="dept-hero-main">
+              <div class="hero-badges">
+                <span class="hbadge">بدون تسجيل دخول</span>
+                <span class="hbadge">تعمل بدون إنترنت</span>
+              </div>
+              <h1>المرجع التفاعلي الشامل<br><span>لقسم الأراضي والمياه</span></h1>
+              <p>ملخصات منظمة، مقارنات تفاعلية، فلاش كارد بالنطق الصوتي، امتحانات سنين سابقة بنظام التكرار الذكي، العملي والأجهزة بالصور، والشفوي — كلها في مكان واحد.</p>
+            </div>
+          </div>
+          <div class="pillars-strip">
+            <div class="p-card">
+              <span class="p-ic em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <div><b>ملخصات ومقارنات</b><small>ربط المفاهيم وكبسولة الأرقام</small></div>
+            </div>
+            <div class="p-card">
+              <span class="p-ic am"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg></span>
+              <div><b>امتحانات السنين السابقة</b><small>نظام ذكي يحسب التكرار</small></div>
+            </div>
+            <div class="p-card">
+              <span class="p-ic sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg></span>
+              <div><b>العملي والأجهزة</b><small>خطوات التجارب وصور الأدوات</small></div>
+            </div>
+          </div>
+        </div>
         <!-- =====================================================
              1) الصفحة الرئيسية — مقررات قسم الأراضي والمياه
              ===================================================== -->
@@ -646,11 +682,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/courses/registry.js"></script>
-  <script src="js/lab.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/install.js"></script>
-  <script src="js/assistant.js"></script>
+  <script src="js/courses/registry.js" defer></script>
+  <script src="js/lab.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/install.js" defer></script>
+  <script src="js/assistant.js" defer></script>
 </body>
 </html>
 
