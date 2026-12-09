@@ -1011,11 +1011,27 @@ main#app {
 .layer-body p { color: var(--text-2); font-size: 0.89rem; margin-bottom: 0.72rem; }
 .layer-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
-.layer.plan-rest { display: block; background: transparent; border-style: dashed; border-right-width: 1px; }
+.layer.plan-rest { display: block; background: var(--surface); border: 1px dashed var(--border-strong); }
 .plan-rest details { width: 100%; }
-.plan-rest summary { cursor: pointer; font-family: var(--font-head); font-weight: 800; font-size: 0.88rem; color: var(--muted); padding: 0.4rem 0.2rem; list-style: none; }
-.plan-rest summary::before { content: "▸ "; }
-.plan-rest details[open] summary::before { content: "▾ "; }
+.plan-rest summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--text);
+  padding: 0.35rem 0.15rem;
+  list-style: none;
+}
+.plan-rest summary::-webkit-details-marker { display: none; }
+.plan-rest summary .pr-t { display: inline-flex; align-items: center; gap: 0.4rem; }
+.plan-rest summary .pr-t::before { content: "▸"; color: var(--clay); font-size: 0.95rem; }
+.plan-rest details[open] summary .pr-t::before { content: "▾"; }
+.plan-rest summary .pr-n { flex: 0 0 auto; background: var(--bg-soft); color: var(--text-2); font-size: 0.75rem; font-weight: 700; padding: 0.12rem 0.55rem; border-radius: 999px; white-space: nowrap; }
 .plan-rest-list { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
 .bedrock { --hz: #64748b; align-items: center; background: var(--surface-2); }
 .layer.bedrock h3 { margin: 0; font-size: 0.98rem; color: var(--text-2); }
@@ -1678,6 +1694,23 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
   }
   body.drawer-open .sidebar { transform: translateX(0); }
 
+  /* v67: قايمة الموبايل — بادنج صح، سكرول داخلي، ومنع تداخل العناصر */
+  .sidebar {
+    padding-top: calc(env(safe-area-inset-top) + 5.6rem);
+    padding-bottom: calc(5.4rem + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+  }
+  .sidebar > * { flex: 0 0 auto; }
+  .side-nav { gap: 0.15rem; }
+  .side-nav a { flex: 0 0 auto; min-height: 44px; }
+  html[data-theme="dark"] body.drawer-open .sidebar { background: rgba(10, 12, 26, 0.95) !important; }
+  html[data-theme="light"] body.drawer-open .sidebar { background: rgba(255, 255, 255, 0.97) !important; }
+  body.drawer-open .ai-fab { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+  /* Drawer sits between the header and the dock */
+  .sidebar { top: 5.3rem !important; bottom: calc(4.6rem + env(safe-area-inset-bottom)) !important; height: auto !important; max-height: none !important; padding-top: 1rem !important; padding-bottom: 1rem !important; border-radius: 0 0 1.2rem 0; }
+
   .mob-brand { display: flex; }
   .mob-only { display: grid; }
   .icon-btn.mob-only { display: grid; }
@@ -2077,16 +2110,19 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
 .filters > [data-lone-flex] { justify-content: center; }
 
 /* بانر تثبيت التطبيق */
-.pwa-bar{position:fixed;z-index:120;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--card,#fff);color:var(--text,#0f172a);border:1px solid var(--border,#e2e8f0);border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,.22);max-width:520px;margin-inline:auto}
+.pwa-bar{position:fixed;z-index:120;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:rgba(255,255,255,.97);color:#16202b;border:1px solid rgba(15,23,42,.14);border-radius:16px;box-shadow:0 12px 34px rgba(2,6,23,.28);max-width:520px;margin-inline:auto;-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+html[data-theme="dark"] .pwa-bar{background:rgba(9,13,24,.95);color:#e8ebf2;border-color:rgba(255,255,255,.20);box-shadow:0 12px 34px rgba(0,0,0,.55)}
+html[data-theme="dark"] .pwa-bar b{color:#ffffff}
 .pwa-ic{border-radius:10px;flex:none}
 .pwa-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:.85rem;line-height:1.55}
 .pwa-tx b{font-size:.95rem}
-.pwa-tx span{opacity:.8}
+.pwa-tx span{opacity:.92}
 .pwa-steps{margin:6px 0 0;padding-inline-start:20px;font-size:.82rem}
 .pwa-share{display:inline-flex;vertical-align:middle;color:#0369a1}
+html[data-theme="dark"] .pwa-share{color:#7dd3fc}
 .pwa-act{display:flex;flex-direction:column;gap:6px;flex:none}
 .pwa-go{background:#065f46;color:#fff;border:0;border-radius:10px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
-.pwa-x{background:transparent;border:0;color:inherit;opacity:.7;font:inherit;font-size:.8rem;cursor:pointer;padding:4px}
+.pwa-x{background:transparent;border:0;color:inherit;opacity:.9;font:inherit;font-size:.8rem;cursor:pointer;padding:4px;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:900px){.pwa-bar{bottom:20px;inset-inline:auto;left:20px;margin:0;width:420px}}
 
 /* ملحوظة «إجابة مقترحة» أسفل الإجابة */
@@ -2152,7 +2188,6 @@ html[data-theme="dark"] .cc-status,
 html[data-theme="dark"] .streak-pill,
 html[data-theme="dark"] .top-streak,
 html[data-theme="dark"] .subbar.inline,
-html[data-theme="dark"] .pwa-bar,
 html[data-theme="dark"] .hbadge,
 html[data-theme="dark"] .cmd-search,
 html[data-theme="dark"] .foot {
@@ -2165,7 +2200,6 @@ html[data-theme="light"] .cc-status,
 html[data-theme="light"] .streak-pill,
 html[data-theme="light"] .top-streak,
 html[data-theme="light"] .subbar.inline,
-html[data-theme="light"] .pwa-bar,
 html[data-theme="light"] .hbadge,
 html[data-theme="light"] .cmd-search,
 html[data-theme="light"] .foot {
@@ -2236,11 +2270,11 @@ html[data-theme="light"] .dept-stats .sl { color: #475569 !important; }
 html[data-theme="light"] .mob-dock .dock-bg { background: rgba(255, 255, 255, 0.9); }
 .mob-dock a { position: relative; z-index: 1; transition: transform .42s cubic-bezier(.34,1.45,.5,1); will-change: transform; }
 .mob-dock a svg, .mob-dock a span { position: relative; z-index: 3; }
-.mob-dock a.active { background: transparent !important; transform: translateY(-34px); }
-.mob-dock a.active span { opacity: 0; }
+.mob-dock a.active { background: transparent !important; transform: none; }
+.mob-dock a.active svg { transform: translateY(-40px); }
 .mob-dock a.active::before {
-  content: ""; position: absolute; left: 50%; top: -18px;
-  width: 60px; height: 60px; margin-left: -30px; border-radius: 50%;
+  content: ""; position: absolute; left: 50%; top: -52px;
+  width: 56px; height: 56px; margin-left: -28px; border-radius: 50%;
   z-index: 2; background: rgba(255,255,255,.14);
   -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6);
   box-shadow: 0 0 0 2px rgba(52,211,153,.95), 0 0 22px rgba(16,185,129,.55), inset 0 0 20px rgba(52,211,153,.30);
@@ -2298,6 +2332,73 @@ html[data-theme="light"] .dept-stats .sv,
 html[data-theme="light"] .dept-stats .sv small { color: #0f172a !important; }
 html[data-theme="light"] .dept-stats .sl { color: #475569 !important; }
 
+/* v67: نصوص ثانوية تتبع الثيم (كانت لون ثابت) */
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] small,
+html[data-theme="dark"] .search-meta,
+html[data-theme="dark"] .ue-row small,
+html[data-theme="dark"] .course-card p,
+html[data-theme="dark"] .p-card p { color: #cbd5e1 !important; }
+html[data-theme="light"] .muted,
+html[data-theme="light"] small,
+html[data-theme="light"] .search-meta,
+html[data-theme="light"] .ue-row small { color: #475569 !important; }
+html[data-theme="dark"] .dept-stats .sl,
+html[data-theme="dark"] .stat .sl { color: #cbd5e1 !important; }
+
+/* ===== v67: الزرار العايم يطلع فوق بانر التثبيت لما يبان ===== */
+body.pwa-shown .ai-fab { bottom: calc(84px + var(--pwa-h, 112px) + 8px + env(safe-area-inset-bottom)) !important; }
+@media (min-width: 900px) { body.pwa-shown .ai-fab { bottom: 9rem !important; } }
+
+/* ===== v67: مساحة تحت المحتوى على الموبايل عشان الزرار العايم ما يغطيش آخر كارت ===== */
+@media (max-width: 480px) { main#app { padding-bottom: calc(7rem + env(safe-area-inset-bottom)) !important; } }
+
+/* ===== v67: بانر التثبيت ما يعديش فوق أي أوفرلاي ولا فوق آخر محتوى ===== */
+body.drawer-open .pwa-bar, body.ai-open .pwa-bar { display: none !important; }
+@media (max-width: 480px) { body.pwa-shown main#app { padding-bottom: calc(8.7rem + var(--pwa-h, 112px) + env(safe-area-inset-bottom)) !important; } }
+
+/* ===== v67: أفيوردنس أوضح لكروت المحاضرة المنسدلة (رأس الكارت كله قابل للضغط) ===== */
+details.sec > summary {
+  min-height: 48px; display: flex; align-items: center; gap: .55rem; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+details.sec > summary .sec-t { order: 2; flex: 1; }
+details.sec > summary .tag { order: 3; }
+details.sec > summary::after {
+  content: "اعرض"; order: 4; font-size: .78rem; font-weight: 800; color: var(--muted);
+  white-space: nowrap; transition: color .2s ease;
+}
+details.sec[open] > summary::after { content: "اقفل"; color: var(--clay); }
+details.sec > summary .chev {
+  order: 5; flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 65%, transparent);
+  font-size: 1rem; line-height: 1; color: var(--text-2);
+  transition: transform .2s ease, color .2s ease, border-color .2s ease;
+}
+details.sec[open] > summary .chev { transform: rotate(180deg); color: var(--clay); border-color: var(--clay); }
+details.sec > summary:hover .chev { border-color: var(--clay); }
+
+/* نفس الأفيوردنس لمُحدِّد المحاضرة (سهم أكبر في دايرة بيتقلب) */
+.dd-btn .chev {
+  width: 2.1rem; height: 2.1rem; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 65%, transparent);
+  font-size: 1rem; color: var(--text-2);
+}
+.dd-btn[aria-expanded="true"] .chev { transform: rotate(180deg); color: var(--clay); border-color: var(--clay); }
+.dd-btn { min-height: 48px; }
+
+/* نص حالة على مُحدِّد المحاضرة نفسه */
+.dd-btn { display: flex; align-items: center; gap: .5rem; }
+.dd-btn .dd-cur { order: 1; flex: 1; min-width: 0; }
+.dd-btn::after {
+  content: "اعرض المحاضرة"; order: 2; font-size: .74rem; font-weight: 800;
+  color: var(--muted); white-space: nowrap;
+}
+.dd-btn[aria-expanded="true"]::after { content: "اقفل"; color: var(--clay); }
+.dd-btn .chev { order: 3; }
+
 /* ===== كارت ملفات الأجزاء (PDF) ===== */
 .parts-card{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1rem 1.1rem;margin:0 0 1rem;box-shadow:0 10px 24px -22px rgba(15,42,58,.5)}
 .pc-h{margin:0;font-size:1rem;font-weight:800;color:var(--text)}
@@ -2317,3 +2418,11 @@ html[data-theme="dark"] .pf-row{background:rgba(148,163,184,.08);border-color:rg
 /* ===== تبويب الاختبار: بانل واضح على الخلفية ===== */
 #quizSetup{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1rem 1.1rem 1.1rem;box-shadow:0 10px 24px -22px rgba(15,42,58,.55)}
 #quizSetup .section-head{margin-bottom:.9rem}
+
+/* ===== أيقونات SVG للمقررات (بدل الإيموجي) ===== */
+.cc-icon svg{width:24px;height:24px;display:block}
+.ue-ic svg{width:20px;height:20px;display:block}
+.cb-ic svg{width:20px;height:20px;display:block}
+#sideCourseTitle svg{width:18px;height:18px;vertical-align:-3px}
+.p5-ic svg{width:17px;height:17px;display:block}
+.p5-ch svg{width:13px;height:13px;display:block}

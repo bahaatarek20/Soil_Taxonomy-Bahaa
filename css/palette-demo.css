@@ -1,0 +1,1190 @@
+/* ديمو الباليتات — ٣ باليتات × ليلي/نهاري. متحمّل في نسخة الديمو بس. */
+
+body.pal-demo { font-size: 16px; }
+body.pal-demo .sec-body, body.pal-demo .p-card p, body.pal-demo .course-card p { font-size: 1rem; }
+
+body.pal-demo.pal-1 {
+  --bg: #F7F3EC;
+  --bg-soft: #F1EADD;
+  --surface: #FDFAF4;
+  --surface-2: #F5EFE5;
+  --border: #E3D9C9;
+  --border-strong: #CFC2AC;
+  --text: #2B2F36;
+  --text-2: #3C424B;
+  --muted: #5A6270;
+  --clay: #1F7A5C;
+  --clay-hover: #1F7A5C;
+  --water: #2A6F8F;
+  --ochre: #A9711F;
+  --violet: #6D4F9A;
+  --r: 18px;
+  --shadow-sm: 0 1px 2px rgba(43,47,54,.05), 0 10px 24px -18px rgba(43,47,54,.35);
+  --shadow: 0 1px 2px rgba(43,47,54,.05), 0 10px 24px -18px rgba(43,47,54,.35);
+  background-color: #F7F3EC;
+}
+body.pal-demo.pal-1 details.sec, body.pal-demo.pal-1 .p-card, body.pal-demo.pal-1 .course-card, body.pal-demo.pal-1 .oral-card, body.pal-demo.pal-1 .exam-card, body.pal-demo.pal-1 .prog-card {
+  background: #FDFAF4;
+  border-color: #E3D9C9;
+}
+
+[data-theme="dark"] body.pal-demo.pal-1 {
+  --bg: #101826;
+  --bg-soft: #16202F;
+  --surface: #17212F;
+  --surface-2: #1C2738;
+  --border: rgba(230,233,239,0.12);
+  --border-strong: rgba(230,233,239,0.22);
+  --text: #E6E9EF;
+  --text-2: #C9D0DA;
+  --muted: #9CA7B6;
+  --clay: #46B08D;
+  --clay-hover: #46B08D;
+  --water: #5AA6C8;
+  --ochre: #D9A356;
+  --violet: #A98BD8;
+  --r: 18px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.35), 0 12px 28px -20px rgba(0,0,0,.8);
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 28px -20px rgba(0,0,0,.8);
+  background-color: #101826;
+}
+[data-theme="dark"] body.pal-demo.pal-1 details.sec, [data-theme="dark"] body.pal-demo.pal-1 .p-card, [data-theme="dark"] body.pal-demo.pal-1 .course-card, [data-theme="dark"] body.pal-demo.pal-1 .oral-card, [data-theme="dark"] body.pal-demo.pal-1 .exam-card, [data-theme="dark"] body.pal-demo.pal-1 .prog-card {
+  background: #17212F;
+  border-color: rgba(230,233,239,0.12);
+}
+
+body.pal-demo.pal-2 {
+  --bg: #E9EFF6;
+  --bg-soft: #E6EDF5;
+  --surface: #F4F8FC;
+  --surface-2: #E9EFF6;
+  --border: #D7DFE9;
+  --border-strong: #BEC9D8;
+  --text: #23303F;
+  --text-2: #35445A;
+  --muted: #55637A;
+  --clay: #0F7A6C;
+  --clay-hover: #0F7A6C;
+  --water: #16689A;
+  --ochre: #A36A18;
+  --violet: #5F4BB0;
+  --r: 16px;
+  --shadow-sm: 0 1px 2px rgba(35,48,63,.05), 0 10px 24px -18px rgba(35,48,63,.32);
+  --shadow: 0 1px 2px rgba(35,48,63,.05), 0 10px 24px -18px rgba(35,48,63,.32);
+  background-color: #EEF2F7;
+}
+body.pal-demo.pal-2 details.sec, body.pal-demo.pal-2 .p-card, body.pal-demo.pal-2 .course-card, body.pal-demo.pal-2 .oral-card, body.pal-demo.pal-2 .exam-card, body.pal-demo.pal-2 .prog-card {
+  background: #F9FBFD;
+  border-color: #D7DFE9;
+}
+
+[data-theme="dark"] body.pal-demo.pal-2 {
+  --bg: #0B1A22;
+  --bg-soft: #141F2C;
+  --surface: #10242E;
+  --surface-2: #143039;
+  --border: rgba(221,230,240,0.12);
+  --border-strong: rgba(221,230,240,0.22);
+  --text: #DDE6F0;
+  --text-2: #C2CEDD;
+  --muted: #92A2B7;
+  --clay: #43B3A3;
+  --clay-hover: #43B3A3;
+  --water: #58A9D8;
+  --ochre: #D3A15C;
+  --violet: #A394E0;
+  --r: 16px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.35), 0 12px 28px -20px rgba(0,0,0,.8);
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 28px -20px rgba(0,0,0,.8);
+  background-color: #0E1621;
+}
+[data-theme="dark"] body.pal-demo.pal-2 details.sec, [data-theme="dark"] body.pal-demo.pal-2 .p-card, [data-theme="dark"] body.pal-demo.pal-2 .course-card, [data-theme="dark"] body.pal-demo.pal-2 .oral-card, [data-theme="dark"] body.pal-demo.pal-2 .exam-card, [data-theme="dark"] body.pal-demo.pal-2 .prog-card {
+  background: #15202D;
+  border-color: rgba(221,230,240,0.12);
+}
+
+body.pal-demo.pal-3 {
+  --bg: #F3EADB;
+  --bg-soft: #EDE1CE;
+  --surface: #FBF4E7;
+  --surface-2: #F0E5D2;
+  --border: #DCCDB4;
+  --border-strong: #C6B292;
+  --text: #3A2F22;
+  --text-2: #4B3E2D;
+  --muted: #6B5B45;
+  --clay: #8A5A2B;
+  --clay-hover: #8A5A2B;
+  --water: #3E6B75;
+  --ochre: #9A6B22;
+  --violet: #6B5578;
+  --r: 14px;
+  --shadow-sm: 0 1px 0 #fffdf7 inset, 0 8px 20px -18px rgba(58,47,34,.45);
+  --shadow: 0 1px 0 #fffdf7 inset, 0 8px 20px -18px rgba(58,47,34,.45);
+  background-color: #F3EADB;
+}
+body.pal-demo.pal-3 details.sec, body.pal-demo.pal-3 .p-card, body.pal-demo.pal-3 .course-card, body.pal-demo.pal-3 .oral-card, body.pal-demo.pal-3 .exam-card, body.pal-demo.pal-3 .prog-card {
+  background: #FBF4E7;
+  border-color: #DCCDB4;
+}
+
+[data-theme="dark"] body.pal-demo.pal-3 {
+  --bg: #1A1510;
+  --bg-soft: #221B13;
+  --surface: #221B13;
+  --surface-2: #281F16;
+  --border: rgba(230,215,190,0.14);
+  --border-strong: rgba(230,215,190,0.26);
+  --text: #EADFCB;
+  --text-2: #D2C4AB;
+  --muted: #B0A089;
+  --clay: #C39A63;
+  --clay-hover: #C39A63;
+  --water: #7FA6AC;
+  --ochre: #D2A860;
+  --violet: #B49BC4;
+  --r: 14px;
+  --shadow-sm: 0 1px 0 rgba(255,255,255,.04) inset, 0 10px 24px -18px rgba(0,0,0,.9);
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 10px 24px -18px rgba(0,0,0,.9);
+  background-color: #1A1510;
+}
+[data-theme="dark"] body.pal-demo.pal-3 details.sec, [data-theme="dark"] body.pal-demo.pal-3 .p-card, [data-theme="dark"] body.pal-demo.pal-3 .course-card, [data-theme="dark"] body.pal-demo.pal-3 .oral-card, [data-theme="dark"] body.pal-demo.pal-3 .exam-card, [data-theme="dark"] body.pal-demo.pal-3 .prog-card {
+  background: #221B13;
+  border-color: rgba(230,215,190,0.14);
+}
+
+body.pal-demo .pwa-bar, body.pal-demo .toast, body.pal-demo #installBar { display: none !important; }
+body.pal-demo::after {
+  content: attr(data-demo-label);
+  position: fixed; inset-inline-start: 12px; top: calc(4.4rem + env(safe-area-inset-top));
+  z-index: 90; font: 800 0.72rem/1 var(--font-head); padding: 0.42rem 0.7rem; border-radius: 999px;
+  color: #fff; background: rgba(15,23,42,.82); border: 1px solid rgba(255,255,255,.22); pointer-events: none;
+}
+
+/* ===== الزجاج والأشرطة تاخد لون الباليتة بدل الأبيض الناصع ===== */
+body.pal-demo .topbar,
+body.pal-demo .sidebar,
+body.pal-demo .cc-banner,
+body.pal-demo .dept-hero,
+body.pal-demo .course-card,
+body.pal-demo .p-card,
+body.pal-demo .icon-btn,
+body.pal-demo .cc-icon,
+body.pal-demo .cc-status,
+body.pal-demo .streak-pill,
+body.pal-demo .top-streak,
+body.pal-demo .subbar.inline,
+body.pal-demo .hbadge,
+body.pal-demo .cmd-search,
+body.pal-demo .foot,
+body.pal-demo .mob-dock,
+body.pal-demo .seg,
+body.pal-demo .lec-head,
+body.pal-demo .dd-btn,
+body.pal-demo .plan-head {
+  background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
+  border-color: var(--border) !important;
+  color: var(--text);
+}
+body.pal-demo .icon-btn, body.pal-demo .cc-icon, body.pal-demo .cc-status,
+body.pal-demo .streak-pill, body.pal-demo .top-streak, body.pal-demo .hbadge,
+body.pal-demo .cmd-search, body.pal-demo .seg {
+  background: color-mix(in srgb, var(--surface) 74%, transparent) !important;
+}
+body.pal-demo .mob-dock {
+  background: color-mix(in srgb, var(--surface) 92%, transparent) !important;
+  border-top: 1px solid var(--border);
+}
+body.pal-demo .mob-dock a { color: var(--muted); }
+body.pal-demo .mob-dock a.active { color: var(--clay); }
+body.pal-demo .ai-fab { background: var(--surface) !important; color: var(--clay) !important; border: 1px solid var(--border) !important; }
+body.pal-demo .chip, body.pal-demo .tag { color: var(--text-2); }
+body.pal-demo .plan-head h2, body.pal-demo .section-head h2 { color: var(--text); }
+
+/* ===== تينتس مشتقة من لون الباليتة ===== */
+body.pal-demo {
+  --clay-soft: color-mix(in srgb, var(--clay) 15%, var(--surface));
+  --water-soft: color-mix(in srgb, var(--water) 15%, var(--surface));
+  --ochre-soft: color-mix(in srgb, var(--ochre) 16%, var(--surface));
+  --violet-soft: color-mix(in srgb, var(--violet) 15%, var(--surface));
+  --moss-soft: color-mix(in srgb, var(--clay) 15%, var(--surface));
+  --danger-soft: color-mix(in srgb, #dc2626 14%, var(--surface));
+  --hl-bg: color-mix(in srgb, var(--clay) 18%, var(--surface));
+  --hl-text: var(--text);
+  --hl-border: color-mix(in srgb, var(--clay) 42%, var(--surface));
+}
+body.pal-demo .sec-n, body.pal-demo .chip, body.pal-demo .tag { border-color: transparent; }
+
+/* ===== باليتة ٤ — كروت النيون (جدول بهاء) ===== */
+body.pal-demo.pal-4{
+  --card-main:#F4F8FC; --card-2:#E8F1F8; --card-open:#E0F2F4;
+  --surface:#F4F8FC; --surface-2:#E8F1F8;
+  --border:#D1E2EF; --border-strong:#BBD3E4;
+  --text:#172A3C; --text-2:#172A3C; --muted:#617487;
+  --r:16px;
+  --shadow-sm:0 1px 2px rgba(23,42,60,.06), 0 12px 26px -20px rgba(23,42,60,.38);
+  --shadow:0 1px 2px rgba(23,42,60,.06), 0 12px 26px -20px rgba(23,42,60,.38);
+}
+[data-theme="dark"] body.pal-demo.pal-4{
+  --card-main:#10243B; --card-2:#172F48; --card-open:#0B3045;
+  --surface:#10243B; --surface-2:#172F48;
+  --border:#245B78; --border-strong:#2E6E8F;
+  --text:#F3F7FF; --text-2:#F3F7FF; --muted:#A9C0D4;
+  --r:16px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35), 0 14px 30px -22px rgba(0,0,0,.85);
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 14px 30px -22px rgba(0,0,0,.85);
+}
+/* الكروت الأساسية: شفافية خفيفة + بلور خفيف */
+body.pal-demo.pal-4 details.sec,
+body.pal-demo.pal-4 .course-card,
+body.pal-demo.pal-4 .exam-card,
+body.pal-demo.pal-4 .oral-card,
+body.pal-demo.pal-4 .prog-card,
+body.pal-demo.pal-4 .p-card{
+  background: color-mix(in srgb, var(--card-main) 84%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--border) 94%, transparent) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(1.04);
+  backdrop-filter: blur(7px) saturate(1.04);
+}
+/* الكروت الثانوية */
+body.pal-demo.pal-4 .p-card,
+body.pal-demo.pal-4 .oral-card,
+body.pal-demo.pal-4 .prog-card,
+body.pal-demo.pal-4 .exam-card{
+  background: color-mix(in srgb, var(--card-2) 82%, transparent) !important;
+}
+/* الكارت المفتوح */
+body.pal-demo.pal-4 details.sec[open]{
+  background: color-mix(in srgb, var(--card-open) 90%, transparent) !important;
+}
+/* النصوص */
+body.pal-demo.pal-4 .sec-body,
+body.pal-demo.pal-4 .p-card p,
+body.pal-demo.pal-4 .course-card p{ color: var(--text); }
+body.pal-demo.pal-4 .muted,
+body.pal-demo.pal-4 small,
+body.pal-demo.pal-4 .sec-body .muted{ color: var(--muted); }
+
+/* كروت إضافية + العناوين بلون النص الأساسي (المتشبع للأيقونات والحالات النشطة بس) */
+body.pal-demo.pal-4 .hero,
+body.pal-demo.pal-4 .lec-head,
+body.pal-demo.pal-4 .plan-head{
+  background: color-mix(in srgb, var(--card-main) 82%, transparent) !important;
+  border-color: color-mix(in srgb, var(--border) 92%, transparent) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(1.04);
+  backdrop-filter: blur(7px) saturate(1.04);
+}
+body.pal-demo.pal-4 .stat{
+  background: color-mix(in srgb, var(--card-2) 80%, transparent) !important;
+  border-color: color-mix(in srgb, var(--border) 92%, transparent) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(1.04);
+  backdrop-filter: blur(7px) saturate(1.04);
+}
+body.pal-demo.pal-4 .hero h1 span,
+body.pal-demo.pal-4 .hero h1{ color: var(--text) !important; }
+body.pal-demo.pal-4 .eyebrow{ color: var(--muted) !important; }
+
+/* P5-START */
+/* ===== فاريانت ٥ (نسخة ٢) — كروت ملوّنة بحد متوهج زي الريفيرنس ===== */
+body.pal-demo.pal-5{
+  --surface:#F4F8FC; --surface-2:#E8F1F8;
+  --border:#D1E2EF; --border-strong:#BBD3E4;
+  --text:#172A3C; --text-2:#172A3C; --muted:#44525F;
+  --r:16px;
+}
+[data-theme="dark"] body.pal-demo.pal-5{
+  --surface:#10243B; --surface-2:#172F48;
+  --border:#245B78; --border-strong:#2E6E8F;
+  --text:#F3F7FF; --text-2:#F3F7FF; --muted:#A9C0D4;
+  --r:16px;
+}
+
+/* ---- جلد الكارت: تعبئة بلون الدرجة + حد ١.٥px لامع + هالة خارجية ---- */
+body.pal-demo.pal-5 .p5,
+body.pal-demo.pal-5 .p5t,
+body.pal-demo.pal-5 .p5r,
+body.pal-demo.pal-5 li.layer.p5c,
+body.pal-demo.pal-5 #view-home .dept-hero,
+body.pal-demo.pal-5 #view-home .hero-search,
+body.pal-demo.pal-5 #view-home .course-card{
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--p5-rim) 20%, var(--p5-fill)) 0%,
+      var(--p5-fill) 58%) !important;
+  border:1.5px solid var(--p5-rim) !important;
+  box-shadow:
+    0 0 16px 2px rgba(var(--p5-rgb), .46),
+    0 0 5px 0 rgba(var(--p5-rgb), .62),
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 16px 30px -24px #000 !important;
+  color: var(--p5-tx) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
+/* ---- الأناتومي ---- */
+body.pal-demo.pal-5 .p5{ position:relative; padding-right:3.7rem !important; padding-bottom:1.5rem !important; }
+body.pal-demo.pal-5 .p5-ic{
+  position:absolute; right:.7rem; top:.7rem; width:2.1rem; height:2.1rem; border-radius:999px;
+  display:flex; align-items:center; justify-content:center; font-size:.92rem; line-height:1;
+  background: color-mix(in srgb, var(--p5-rim) 24%, var(--p5-fill)) !important;
+  color: var(--p5-rim) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--p5-rgb), .55), 0 0 10px rgba(var(--p5-rgb), .40) !important;
+}
+body.pal-demo.pal-5 .p5-ch{
+  position:absolute; left:.6rem; top:50%; transform:translateY(-50%);
+  width:1.55rem; height:1.55rem; border-radius:999px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:.95rem; line-height:1; font-weight:700;
+  background: var(--p5-rim) !important; color: var(--p5-fill) !important;
+  box-shadow: 0 0 9px rgba(var(--p5-rgb), .55) !important;
+}
+body.pal-demo.pal-5 .p5-bd{
+  position:absolute; right:.55rem; bottom:.4rem; min-width:1.1rem; height:1.1rem; padding:0 .18rem;
+  border-radius:999px; display:flex; align-items:center; justify-content:center;
+  font-size:.63rem; line-height:1;
+  background: rgba(2,8,18,.34) !important; color: var(--p5-tx2) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--p5-rgb), .50) !important;
+}
+body.pal-demo.pal-5 .p5 > summary{ padding-right:3.7rem !important; }
+body.pal-demo.pal-5 .p5 b,
+body.pal-demo.pal-5 .p5 h2,
+body.pal-demo.pal-5 .p5 h3,
+body.pal-demo.pal-5 .p5 strong{ color: var(--p5-tx) !important; }
+body.pal-demo.pal-5 .p5 p,
+body.pal-demo.pal-5 .p5 small,
+body.pal-demo.pal-5 .p5 .sl,
+body.pal-demo.pal-5 .p5 .sv small,
+body.pal-demo.pal-5 .p5 li{ color: var(--p5-tx2) !important; }
+
+/* صفوف صفحة الامتحانات */
+body.pal-demo.pal-5 .p5r{ position:relative; padding-left:3.2rem !important; }
+body.pal-demo.pal-5 .p5r .ue-ic{
+  background: color-mix(in srgb, var(--p5-rim) 24%, var(--p5-fill)) !important;
+  color: var(--p5-rim) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--p5-rgb), .55), 0 0 10px rgba(var(--p5-rgb), .40) !important;
+}
+body.pal-demo.pal-5 .p5r .ue-go{
+  background: var(--p5-rim) !important; color: var(--p5-fill) !important;
+  box-shadow: 0 0 9px rgba(var(--p5-rgb), .55) !important;
+}
+body.pal-demo.pal-5 .p5r b{ color: var(--p5-tx) !important; }
+body.pal-demo.pal-5 .p5r small{ color: var(--p5-tx2) !important; }
+body.pal-demo.pal-5 .p5r .p5-bd{ right:auto; left:2.15rem; }
+
+/* بلاطات الإحصاء وكروت الخطة */
+body.pal-demo.pal-5 .p5t{ position:relative; }
+body.pal-demo.pal-5 .p5t .sl, body.pal-demo.pal-5 .p5t small{ color: var(--p5-tx2) !important; }
+body.pal-demo.pal-5 .p5t b, body.pal-demo.pal-5 .p5t .sv{ color: var(--p5-tx) !important; }
+body.pal-demo.pal-5 li.layer.p5c h3{ color: var(--p5-tx) !important; }
+body.pal-demo.pal-5 li.layer.p5c p{ color: var(--p5-tx2) !important; }
+body.pal-demo.pal-5 li.layer.p5c .hz-code{
+  background: var(--p5-rim) !important; color: var(--p5-fill) !important; border:0 !important;
+  box-shadow: 0 0 9px rgba(var(--p5-rgb), .55) !important;
+}
+body.pal-demo.pal-5 li.layer.p5c .btn.ghost{
+  color: var(--p5-tx2) !important;
+  border-color: rgba(var(--p5-rgb), .55) !important;
+}
+
+/* ---- توكِنات الدرجات ---- */
+body.pal-demo.pal-5 .p5-h0{--p5-fill:#CCE3FF;--p5-rim:#4C7FE8;--p5-rgb:76,127,232;--p5-tx:#1C335C;--p5-tx2:#305397;}
+body.pal-demo.pal-5 .p5-h1{--p5-fill:#C9EDFB;--p5-rim:#2E9FBF;--p5-rgb:46,159,191;--p5-tx:#143C51;--p5-tx2:#1F657F;}
+body.pal-demo.pal-5 .p5-h2{--p5-fill:#D5F0DD;--p5-rim:#2F9E63;--p5-rgb:47,158,99;--p5-tx:#143C37;--p5-tx2:#1F6549;}
+body.pal-demo.pal-5 .p5-h3{--p5-fill:#D8CAFD;--p5-rim:#7B52D8;--p5-rgb:123,82,216;--p5-tx:#2A2758;--p5-tx2:#4C398D;}
+body.pal-demo.pal-5 .p5-h4{--p5-fill:#FEEFCE;--p5-rim:#B5821F;--p5-rgb:181,130,31;--p5-tx:#3A3424;--p5-tx2:#6D5522;}
+body.pal-demo.pal-5 .p5-h5{--p5-fill:#D8E4FC;--p5-rim:#5E7BAB;--p5-rgb:94,123,171;--p5-tx:#22324B;--p5-tx2:#3B5173;}
+[data-theme="dark"] body.pal-demo.pal-5 .p5-h0{--p5-fill:#01224F;--p5-rim:#6191FD;--p5-rgb:97,145,253;--p5-tx:#F6FAFF;--p5-tx2:#688BD3;}
+[data-theme="dark"] body.pal-demo.pal-5 .p5-h1{--p5-fill:#01304C;--p5-rim:#77DDF6;--p5-rgb:119,221,246;--p5-tx:#F6FAFF;--p5-tx2:#54A9C3;}
+[data-theme="dark"] body.pal-demo.pal-5 .p5-h2{--p5-fill:#023B2C;--p5-rim:#89E6B7;--p5-rgb:137,230,183;--p5-tx:#F6FAFF;--p5-tx2:#60B38D;}
+[data-theme="dark"] body.pal-demo.pal-5 .p5-h3{--p5-fill:#1F1B4E;--p5-rim:#C5B0FB;--p5-rgb:197,176,251;--p5-tx:#F6FAFF;--p5-tx2:#9383C7;}
+[data-theme="dark"] body.pal-demo.pal-5 .p5-h4{--p5-fill:#342A1E;--p5-rim:#FFE3A2;--p5-rgb:255,227,162;--p5-tx:#F6FAFF;--p5-tx2:#C2AB7A;}
+[data-theme="dark"] body.pal-demo.pal-5 .p5-h5{--p5-fill:#182D4A;--p5-rim:#B0C3E4;--p5-rgb:176,195,228;--p5-tx:#F6FAFF;--p5-tx2:#8296B6;}
+
+/* ---- الرئيسية: ٣ مستويات ---- */
+body.pal-demo.pal-5 #view-home .dept-hero{ --p5-fill:#EAF3FC; --p5-rim:#4C9FC0; --p5-rgb:76,159,192; --p5-tx:#15283C; --p5-tx2:#35505F; }
+body.pal-demo.pal-5 #view-home .hero-search{ --p5-fill:#FEFFFF; --p5-rim:#7FB4CE; --p5-rgb:127,180,206; --p5-tx:#15283C; --p5-tx2:#42596A; }
+body.pal-demo.pal-5 #view-home .course-card{ --p5-fill:#E7F5EF; --p5-rim:#35A47A; --p5-rgb:53,164,122; --p5-tx:#14312A; --p5-tx2:#3A5A50; }
+[data-theme="dark"] body.pal-demo.pal-5 #view-home .dept-hero{ --p5-fill:#102B46; --p5-rim:#4FC3E8; --p5-rgb:79,195,232; --p5-tx:#F4FAFF; --p5-tx2:#A9C4D6; }
+[data-theme="dark"] body.pal-demo.pal-5 #view-home .hero-search{ --p5-fill:#10283C; --p5-rim:#4FC3E8; --p5-rgb:79,195,232; --p5-tx:#F4FAFF; --p5-tx2:#A6BECD; }
+[data-theme="dark"] body.pal-demo.pal-5 #view-home .course-card{ --p5-fill:#123C3A; --p5-rim:#3FC9A0; --p5-rgb:63,201,160; --p5-tx:#F4FAFF; --p5-tx2:#A9C6BE; }
+
+body.pal-demo.pal-5 #view-home .dept-hero h1,
+body.pal-demo.pal-5 #view-home .dept-hero h1 span{ color: var(--p5-tx) !important; }
+body.pal-demo.pal-5 #view-home .dept-hero p{ color: var(--p5-tx2) !important; }
+body.pal-demo.pal-5 #view-home .hero-badges .hbadge{
+  background: rgba(var(--p5-rgb), .20) !important; color: var(--p5-tx) !important;
+  border:1px solid rgba(var(--p5-rgb), .55) !important;
+}
+body.pal-demo.pal-5 #view-home .hero-search input{ color: var(--p5-tx) !important; }
+body.pal-demo.pal-5 #view-home .hero-search input::placeholder{ color: var(--p5-tx2) !important; }
+body.pal-demo.pal-5 #view-home .hero-search svg{ color: var(--p5-rim) !important; }
+body.pal-demo.pal-5 #view-home .course-card h2,
+body.pal-demo.pal-5 #view-home .course-card h3,
+body.pal-demo.pal-5 #view-home .course-card b{ color: var(--p5-tx) !important; }
+body.pal-demo.pal-5 #view-home .course-card p,
+body.pal-demo.pal-5 #view-home .course-card small{ color: var(--p5-tx2) !important; }
+body.pal-demo.pal-5 #view-home .pillars-strip .p-card b{ color: var(--p5-tx) !important; }
+body.pal-demo.pal-5 #view-home .pillars-strip .p-card small{ color: var(--p5-tx2) !important; }
+
+/* ===== فاريانت ٥ (نسخة ٢): تفاصيل الريفيرنس — أيقونة عريانة، مفيش دواير، هيدر متدرج، دوك عايم ===== */
+body.pal-demo.pal-5 .p5-ic,
+body.pal-demo.pal-5 .p5-ch,
+body.pal-demo.pal-5 .p5-bd{ display:none !important; }
+body.pal-demo.pal-5 .p5{ padding:0.9rem 1rem !important; }
+body.pal-demo.pal-5 .p5 > summary{ padding-right:0 !important; }
+body.pal-demo.pal-5 .p-card .p-ic{
+  width:auto !important; height:auto !important; border-radius:0 !important;
+  background:none !important; box-shadow:none !important; border:0 !important;
+  display:grid; place-items:center;
+}
+body.pal-demo.pal-5 .p-card .p-ic svg{ width:26px; height:26px; }
+body.pal-demo.pal-5 .ue-row .ue-ic{
+  background:none !important; box-shadow:none !important; border:0 !important; font-size:1.35rem !important;
+}
+body.pal-demo.pal-5 .ue-row .ue-go{ display:none !important; }
+body.pal-demo.pal-5 #view-home .dept-hero h1 span{ color:#4ADE80 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-home .dept-hero h1 span{ color:#075A31 !important; }
+body.pal-demo.pal-5 #view-home .hero-search .btn.primary{
+  background:#1FA45E !important; color:#04140C !important; border:0 !important;
+  border-radius:10px !important; font-weight:800 !important;
+  box-shadow:0 0 12px rgba(31,164,94,.45) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-home .hero-search .btn.primary{ background:#127243 !important; color:#FFFFFF !important; box-shadow:0 0 10px rgba(18,114,67,.35) !important; }
+body.pal-demo.pal-5 .topbar{
+  background:linear-gradient(100deg,#0D1B33 0%,#0C2733 52%,#10443A 100%) !important;
+  border-bottom:1px solid rgba(80,200,220,.22) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .topbar{
+  background:linear-gradient(100deg,#FFFFFF 0%,#EFF8F3 58%,#DCF0E5 100%) !important;
+  border-bottom:1px solid #C9DFEA !important;
+}
+/* ===== الدوك: بيل عايم + أيقونة طالعة في دايرة + تجويف تحت الدايرة ===== */
+body.pal-demo.pal-5 .mob-dock{
+  --px:-200px;
+  right:10px !important; left:10px !important;
+  bottom:calc(10px + env(safe-area-inset-bottom)) !important;
+  height:64px !important;
+  border-radius:24px !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  padding:0 6px !important;
+  overflow:visible !important;
+  gap:2px !important;
+}
+body.pal-demo.pal-5 .mob-dock .dock-bg{
+  position:absolute; inset:0; z-index:0; border-radius:24px;
+  background:linear-gradient(180deg, rgba(14,34,50,.94), rgba(7,20,31,.97)) !important;
+  border:1px solid rgba(80,200,220,.30) !important;
+  box-shadow:0 14px 34px -10px rgba(0,0,0,.72), 0 0 18px rgba(60,190,200,.18), inset 0 1px 0 rgba(255,255,255,.10) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.5) !important; backdrop-filter:blur(18px) saturate(1.5) !important;
+  -webkit-mask-image:radial-gradient(circle 36px at var(--px) -8px, transparent 35px, #000 36px) !important;
+  mask-image:radial-gradient(circle 36px at var(--px) -8px, transparent 35px, #000 36px) !important;
+}
+body.pal-demo.pal-5 .mob-dock .dock-well-clip{
+  position:absolute; inset:0; z-index:0; border-radius:24px; overflow:hidden; pointer-events:none;
+}
+
+body.pal-demo.pal-5 .mob-dock a{
+  position:relative; z-index:1;
+  color:#A9C0D4 !important;
+}
+body.pal-demo.pal-5 .mob-dock a svg{
+  position:relative; z-index:3;
+  transition:transform .34s cubic-bezier(.34,1.4,.5,1), color .2s ease;
+}
+body.pal-demo.pal-5 .mob-dock a span{
+  position:relative; z-index:3;
+  transition:opacity .18s ease, transform .24s cubic-bezier(.34,1.4,.5,1);
+}
+body.pal-demo.pal-5 .mob-dock a.active{ background:transparent !important; color:#2ED47E !important; }
+body.pal-demo.pal-5 .mob-dock a.active svg{ transform:translateY(-29px) scale(1.06); color:#EAFBF2 !important; }
+body.pal-demo.pal-5 .mob-dock a.active span{ opacity:.62; transform:none; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active span{ opacity:.72; }
+body.pal-demo.pal-5 .mob-dock a.active::before{
+  content:""; position:absolute; left:50%; top:-36px; width:56px; height:56px; margin-left:-28px;
+  border-radius:50%; z-index:2;
+  background:radial-gradient(circle at 50% 32%, #14563F 0%, #0A2A22 58%, #061A15 100%);
+  box-shadow:
+    0 0 0 1.5px rgba(46,212,126,.95),
+    0 0 22px rgba(31,164,94,.55),
+    0 13px 20px -10px rgba(0,0,0,.9),
+    inset 0 6px 9px -6px rgba(255,255,255,.34),
+    inset 0 -9px 12px -9px rgba(0,0,0,.9);
+  animation:dockPop .28s cubic-bezier(.34,1.4,.5,1) both;
+}
+@keyframes dockPop{ from{ transform:scale(.86) } to{ transform:scale(1) } }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock .dock-bg{
+  background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(243,250,255,.98)) !important;
+  border:1px solid #C9DFEA !important;
+  box-shadow:0 12px 28px rgba(16,40,60,.18), inset 0 1px 0 #FFFFFF !important;
+}
+
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a{ color:#3A5A50 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active{ color:#0C7A46 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active svg{ color:#0C7A46 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active::before{
+  background:radial-gradient(circle at 50% 34%, #FFFFFF 0%, #FCFEFD 62%, #F0FAF4 100%);
+  box-shadow:
+    0 0 0 1.5px #0C7A46,
+    0 0 18px rgba(12,122,70,.32),
+    0 12px 18px -10px rgba(16,40,60,.42),
+    inset 0 6px 9px -6px rgba(255,255,255,.95),
+    inset 0 -9px 12px -9px rgba(12,60,40,.30);
+}
+@media (max-width:980px){ body.pal-demo.pal-5 .ai-fab{ bottom:calc(120px + env(safe-area-inset-bottom)) !important; } }
+body.pal-demo.pal-5 main#app{ padding-bottom:6.6rem !important; }
+body.pal-demo.pal-5 #view-home .course-card .course-ic,
+body.pal-demo.pal-5 #view-home .course-card .p-ic{
+  background:none !important; box-shadow:none !important; border:0 !important; border-radius:0 !important;
+}
+
+/* ===== صفحة مستواك (progress): نفس لغة الفاريانت ===== */
+body.pal-demo.pal-5 #view-progress .capsule-head h2{ color:#F3F7FF !important; }
+body.pal-demo.pal-5 #view-progress .capsule-head p{ color:#A9C0D4 !important; }
+body.pal-demo.pal-5 #view-progress h3.sub{ color:#F3F7FF !important; }
+
+/* شيبس نسخ احتياطي / استعادة */
+body.pal-demo.pal-5 #view-progress #exportProgress{
+  background:linear-gradient(180deg,#0B2A46,#071E36) !important;
+  border:1.5px solid #4E9FD8 !important; color:#EAF4FF !important;
+  border-radius:14px !important; font-weight:800 !important;
+  box-shadow:0 0 14px 1px rgba(78,159,216,.36), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+body.pal-demo.pal-5 #view-progress #importProgress{
+  background:linear-gradient(180deg,#33270F,#241A08) !important;
+  border:1.5px solid #E0AE4E !important; color:#FDEFCF !important;
+  border-radius:14px !important; font-weight:800 !important;
+  box-shadow:0 0 14px 1px rgba(224,174,78,.34), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+
+/* كارت السلسلة (تيل) */
+body.pal-demo.pal-5 #view-progress .streak-banner{
+  background:linear-gradient(180deg,#0A4941 0%,#04302C 62%) !important;
+  border:1.5px solid #45C9AE !important;
+  border-radius:18px !important;
+  box-shadow:0 0 16px 2px rgba(69,201,174,.40), 0 0 5px 0 rgba(69,201,174,.55), inset 0 1px 0 rgba(255,255,255,.16), 0 16px 30px -24px #000 !important;
+  backdrop-filter:none !important;
+}
+body.pal-demo.pal-5 #view-progress .streak-banner h3{ color:#F2FFFB !important; }
+body.pal-demo.pal-5 #view-progress .streak-banner h3 span{ color:#FFC061 !important; }
+body.pal-demo.pal-5 #view-progress .streak-banner p{ color:#BFDDD4 !important; }
+body.pal-demo.pal-5 #view-progress .streak-banner p b{ color:#EAF7F2 !important; }
+body.pal-demo.pal-5 #view-progress .sb-fire{
+  width:46px; height:46px; border-radius:50% !important;
+  background:radial-gradient(circle at 50% 34%, #5E3D12, #2C1C06) !important;
+  box-shadow:0 0 0 1.5px #FFB454, 0 0 18px rgba(255,180,84,.55), inset 0 2px 6px -2px rgba(255,220,160,.45) !important;
+}
+body.pal-demo.pal-5 #view-progress .sd-dot{
+  width:34px; height:34px; border-radius:9px !important;
+  background:rgba(255,255,255,.05) !important;
+  border:1.5px solid rgba(255,255,255,.22) !important;
+  box-shadow:none !important;
+}
+body.pal-demo.pal-5 #view-progress .sd-day.hit .sd-dot{
+  background:#1FA45E !important; border-color:#2ED47E !important; color:#FFFFFF !important;
+  box-shadow:0 0 12px rgba(31,164,94,.55) !important;
+}
+body.pal-demo.pal-5 #view-progress .sd-day.today .sd-dot{ border-color:#45C9AE !important; border-style:solid !important; }
+body.pal-demo.pal-5 #view-progress .sd-day small{ color:#BFDDD4 !important; }
+body.pal-demo.pal-5 #view-progress .sd-day.today small{ color:#FFC061 !important; }
+
+/* كارت نقاط الضعف (وردي) */
+body.pal-demo.pal-5 #view-progress .weak-box{
+  background:linear-gradient(180deg,#4A182A 0%,#3A1220 62%) !important;
+  border:1.5px solid #F08CA8 !important;
+  border-radius:18px !important;
+  box-shadow:0 0 16px 2px rgba(240,140,168,.34), inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+body.pal-demo.pal-5 #view-progress .weak-box h3{ color:#FFC2D3 !important; }
+body.pal-demo.pal-5 #view-progress .weak-row{
+  background:rgba(6,16,26,.44) !important;
+  border:1px solid rgba(240,140,168,.32) !important;
+  border-radius:12px !important;
+}
+body.pal-demo.pal-5 #view-progress .weak-row b{ color:#FDEDF2 !important; }
+body.pal-demo.pal-5 #view-progress .weak-row small{ color:#EDC3CF !important; }
+body.pal-demo.pal-5 #view-progress .weak-row .acc-bad{ color:#FFB3C7 !important; }
+body.pal-demo.pal-5 #view-progress .def{
+  background:linear-gradient(180deg,#4A182A 0%,#3A1220 62%) !important;
+  border:1.5px solid #F08CA8 !important; border-radius:18px !important;
+  color:#FDEDF2 !important;
+  box-shadow:0 0 16px 2px rgba(240,140,168,.34) !important;
+}
+body.pal-demo.pal-5 #view-progress .def b{ color:#FFC2D3 !important; }
+
+/* النهاري */
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .capsule-head h2{ color:#15283C !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .capsule-head p{ color:#3A5666 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress h3.sub{ color:#15283C !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress #exportProgress{
+  background:linear-gradient(180deg,#EAF4FF,#DCEBFB) !important;
+  border:1.5px solid #2E6FB8 !important; color:#123C63 !important;
+  box-shadow:0 0 12px 1px rgba(46,111,184,.20), inset 0 1px 0 #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress #importProgress{
+  background:linear-gradient(180deg,#FEF4DE,#FBE9C8) !important;
+  border:1.5px solid #A8791C !important; color:#4A3A16 !important;
+  box-shadow:0 0 12px 1px rgba(168,121,28,.20), inset 0 1px 0 #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .streak-banner{
+  background:linear-gradient(180deg,#E9F9F3 0%,#DCF3EC 62%) !important;
+  border:1.5px solid #2F9E7E !important;
+  box-shadow:0 0 14px 1px rgba(47,158,126,.28), inset 0 1px 0 #FFFFFF, 0 14px 26px -22px #16333a !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .streak-banner h3{ color:#0B3A31 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .streak-banner h3 span{ color:#8A4B00 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .streak-banner p{ color:#24564C !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .streak-banner p b{ color:#0B3A31 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .sb-fire{
+  background:radial-gradient(circle at 50% 34%, #FFE7BE, #FBD79A) !important;
+  box-shadow:0 0 0 1.5px #C98A1E, 0 0 14px rgba(201,138,30,.35), inset 0 2px 6px -2px #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .sd-dot{
+  background:#F7FCFA !important; border:1.5px solid #9CC3B4 !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .sd-day.hit .sd-dot{
+  background:#1E9E5C !important; border-color:#15834B !important; color:#FFFFFF !important;
+  box-shadow:0 0 10px rgba(30,158,92,.35) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .sd-day.today .sd-dot{ border-color:#2F9E7E !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .sd-day small{ color:#24564C !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .sd-day.today small{ color:#8A4B00 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .weak-box{
+  background:linear-gradient(180deg,#FDEBF1 0%,#FBE0EA 62%) !important;
+  border:1.5px solid #D4527A !important;
+  box-shadow:0 0 14px 1px rgba(212,82,122,.22), inset 0 1px 0 #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .weak-box h3{ color:#8C1F45 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .weak-row{
+  background:#FFFFFF !important; border:1px solid #E9B6C6 !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .weak-row b{ color:#15283C !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .weak-row small{ color:#5A4750 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .weak-row .acc-bad{ color:#A81E4B !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .def{
+  background:linear-gradient(180deg,#FDEBF1,#FBE0EA) !important;
+  border:1.5px solid #D4527A !important; color:#5A2B3B !important;
+  box-shadow:0 0 14px 1px rgba(212,82,122,.22) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .def b{ color:#8C1F45 !important; }
+
+/* ترتيب أيام الأسبوع زي الريفيرنس: النهاردة على اليمين */
+body.pal-demo.pal-5 #view-progress .sd-week{ flex-direction:row-reverse; }
+
+body.pal-demo.pal-5 #view-progress .weak-row .btn.ghost{
+  background:rgba(255,255,255,.06) !important; color:#FDEDF2 !important;
+  border:1px solid rgba(240,140,168,.45) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .weak-row .btn.ghost{
+  background:#FFFFFF !important; color:#8C1F45 !important; border:1px solid #D4527A !important;
+}
+
+/* على الشاشات الأوسع: البيل ما يتمددش لعرض الشاشة، يفضل بيل بعرض محدود في النص */
+@media (min-width:560px) and (max-width:980px){
+  body.pal-demo.pal-5 .mob-dock{
+    right:auto !important; left:50% !important;
+    width:min(560px, calc(100vw - 20px)) !important;
+    transform:translateX(-50%) !important;
+  }
+}
+
+/* ===== سكاف تحت أي عنوان قاعد على الخلفية النيون ===== */
+body.pal-demo.pal-5 .section-head,
+body.pal-demo.pal-5 .plan-head{
+  background:#061826 !important;
+  border:1px solid rgba(80,200,220,.30) !important;
+  border-radius:16px !important;
+  padding:.85rem 1rem !important;
+  box-shadow:0 12px 26px -20px #000, inset 0 1px 0 rgba(255,255,255,.07) !important;
+  backdrop-filter:none !important;
+}
+body.pal-demo.pal-5 .section-head h2,
+body.pal-demo.pal-5 .plan-head h2{ color:#F3F7FF !important; }
+body.pal-demo.pal-5 .section-head p,
+body.pal-demo.pal-5 .section-head .muted,
+body.pal-demo.pal-5 .plan-head .muted{ color:#C2D6E6 !important; }
+body.pal-demo.pal-5 .ue-group > h3{
+  display:inline-block !important;
+  background:#061826 !important;
+  border:1px solid rgba(80,200,220,.30) !important;
+  border-radius:999px !important;
+  padding:.3rem .85rem !important;
+  color:#F3F7FF !important;
+  margin:0 0 .55rem !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .section-head,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .plan-head{
+  background:#FBFEFF !important;
+  border:1px solid #C9DFEA !important;
+  box-shadow:0 12px 24px -20px rgba(16,40,60,.5), inset 0 1px 0 #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .section-head h2,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .plan-head h2{ color:#15283C !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .section-head p,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .section-head .muted,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .plan-head .muted{ color:#3A5666 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .ue-group > h3{
+  background:#FBFEFF !important;
+  border:1px solid #C9DFEA !important; color:#15283C !important;
+}
+
+/* ===== تبويب الاختبار: بانل واضح على الخلفية النيون ===== */
+body.pal-demo.pal-5 #quizSetup{
+  background:#061826 !important;
+  border:1px solid rgba(80,200,220,.30) !important;
+  border-radius:16px !important;
+  padding:.9rem 1rem 1rem !important;
+  box-shadow:0 12px 26px -20px #000, inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+body.pal-demo.pal-5 #quizSetup .section-head{
+  background:transparent !important; border:0 !important;
+  padding:0 0 .6rem !important; box-shadow:none !important;
+}
+body.pal-demo.pal-5 #quizSetup h4.label{ color:#EAF3FB !important; }
+body.pal-demo.pal-5 #quizSetup .muted{ color:#C2D6E6 !important; }
+body.pal-demo.pal-5 #quizSetup .scope-line b{ color:#FFFFFF !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #quizSetup{
+  background:#FBFEFF !important;
+  border:1px solid #C9DFEA !important;
+  box-shadow:0 12px 24px -20px rgba(16,40,60,.5), inset 0 1px 0 #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #quizSetup h4.label{ color:#15283C !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #quizSetup .muted{ color:#3A5666 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #quizSetup .scope-line b{ color:#0E2233 !important; }
+
+/* ===== صفحة المحاضرة: نفس لغة الكروت ===== */
+body.pal-demo.pal-5 .hero,
+body.pal-demo.pal-5 .lec-head,
+body.pal-demo.pal-5 #lecture > .lec-head{
+  background:linear-gradient(180deg, color-mix(in srgb, var(--p5-rim) 20%, var(--p5-fill)) 0%, var(--p5-fill) 58%) !important;
+  border:1.5px solid var(--p5-rim) !important;
+  box-shadow:0 0 16px 2px rgba(var(--p5-rgb), .46), 0 0 5px 0 rgba(var(--p5-rgb), .62), inset 0 1px 0 rgba(255,255,255,.18), 0 16px 30px -24px #000 !important;
+  color:var(--p5-tx) !important;
+  border-radius:18px !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+}
+body.pal-demo.pal-5 .hero{ --p5-fill:#01224F; --p5-rim:#6191FD; --p5-rgb:97,145,253; --p5-tx:#F6FAFF; --p5-tx2:#7C9BE0; }
+body.pal-demo.pal-5 .lec-head{ --p5-fill:#01304C; --p5-rim:#77DDF6; --p5-rgb:119,221,246; --p5-tx:#F6FAFF; --p5-tx2:#6FB4C9; }
+body.pal-demo.pal-5 #lecture > .lec-head{ --p5-fill:#1F1B4E; --p5-rim:#C5B0FB; --p5-rgb:197,176,251; --p5-tx:#F6FAFF; --p5-tx2:#A493D8; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .hero{ --p5-fill:#CCE3FF; --p5-rim:#4C7FE8; --p5-rgb:76,127,232; --p5-tx:#1C335C; --p5-tx2:#305397; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .lec-head{ --p5-fill:#C9EDFB; --p5-rim:#2E9FBF; --p5-rgb:46,159,191; --p5-tx:#143C51; --p5-tx2:#1F657F; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #lecture > .lec-head{ --p5-fill:#D8CAFD; --p5-rim:#7B52D8; --p5-rgb:123,82,216; --p5-tx:#2A2758; --p5-tx2:#4C398D; }
+body.pal-demo.pal-5 .hero h1,
+body.pal-demo.pal-5 .hero h2,
+body.pal-demo.pal-5 .hero h3,
+body.pal-demo.pal-5 .hero b,
+body.pal-demo.pal-5 .lec-head h1,
+body.pal-demo.pal-5 .lec-head h2,
+body.pal-demo.pal-5 .lec-head h3,
+body.pal-demo.pal-5 #lecture > .lec-head h1,
+body.pal-demo.pal-5 #lecture > .lec-head h2,
+body.pal-demo.pal-5 #lecture > .lec-head h3,
+body.pal-demo.pal-5 #lecture > .lec-head b{ color:var(--p5-tx) !important; }
+body.pal-demo.pal-5 .hero p,
+body.pal-demo.pal-5 .hero small,
+body.pal-demo.pal-5 .lec-head p,
+body.pal-demo.pal-5 .lec-head small,
+body.pal-demo.pal-5 #lecture > .lec-head p,
+body.pal-demo.pal-5 #lecture > .lec-head small,
+body.pal-demo.pal-5 #lecture > .lec-head .muted{ color:var(--p5-tx2) !important; }
+
+/* ===== دفعة الدوك: زرار الشات بمسافة ١٠px فوق الدايرة الطالعة (١٢٠ = ٧٤ سقف البيل + ٣٦ بروز الدايرة + ١٠ هواء) ===== */
+@media (max-width:980px){
+  body.pal-demo.pal-5 .ai-fab{
+    bottom:calc(120px + env(safe-area-inset-bottom)) !important;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,.55), 0 0 0 1px rgba(var(--p5-rgb,46,212,126),.35) !important;
+  }
+}
+
+/* ===== صفحة المحاضرة: بار المقرر + شريط التبويبات + رأس الخطة + سطور الخطة ===== */
+body.pal-demo.pal-5 .course-bar{
+  --p5-fill:#01224F; --p5-rim:#6191FD; --p5-rgb:97,145,253; --p5-tx:#F6FAFF; --p5-tx2:#A3B8EE;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--p5-rim) 20%, var(--p5-fill)) 0%, var(--p5-fill) 58%) !important;
+  border:1.5px solid var(--p5-rim) !important;
+  box-shadow:0 0 16px 2px rgba(var(--p5-rgb),.46), 0 0 5px 0 rgba(var(--p5-rgb),.62), inset 0 1px 0 rgba(255,255,255,.18), 0 16px 30px -24px #000 !important;
+  color:var(--p5-tx) !important;
+}
+body.pal-demo.pal-5 .course-bar .cb-title b{ color:var(--p5-tx) !important; }
+body.pal-demo.pal-5 .course-bar .cb-title small{ color:var(--p5-tx2) !important; }
+body.pal-demo.pal-5 .course-bar .cb-back{
+  background:color-mix(in srgb, var(--p5-rim) 26%, var(--p5-fill)) !important;
+  color:var(--p5-tx) !important;
+  box-shadow:inset 0 0 0 1px rgba(var(--p5-rgb),.65) !important;
+}
+
+body.pal-demo.pal-5 .subbar,
+body.pal-demo.pal-5 .sum-toggle{
+  --p5-fill:#01304C; --p5-rim:#77DDF6; --p5-rgb:119,221,246; --p5-tx:#F6FAFF; --p5-tx2:#9BD8E8;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--p5-rim) 18%, var(--p5-fill)) 0%, var(--p5-fill) 62%) !important;
+  border:1.5px solid var(--p5-rim) !important;
+  box-shadow:0 0 14px 1px rgba(var(--p5-rgb),.40), inset 0 1px 0 rgba(255,255,255,.16) !important;
+  border-radius:14px !important;
+  padding:0.32rem !important;
+  color:var(--p5-tx) !important;
+}
+body.pal-demo.pal-5 .subbar a,
+body.pal-demo.pal-5 .subbar button,
+body.pal-demo.pal-5 .sum-toggle button{
+  color:var(--p5-tx2) !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+}
+body.pal-demo.pal-5 .subbar a.active,
+body.pal-demo.pal-5 .subbar button.active,
+body.pal-demo.pal-5 .sum-toggle button.active{
+  background:var(--p5-rim) !important;
+  color:var(--p5-fill) !important;
+  box-shadow:0 0 10px rgba(var(--p5-rgb),.55) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .subbar a.active,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .subbar button.active,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .sum-toggle button.active{
+  background:#14607A !important;
+  color:#FFFFFF !important;
+  box-shadow:0 6px 14px -6px rgba(10,60,80,.55), inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+
+body.pal-demo.pal-5 #view-course .plan-head{
+  --p5-fill:#342A1E; --p5-rim:#FFE3A2; --p5-rgb:255,227,162; --p5-tx:#F6FAFF; --p5-tx2:#D9C49A;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--p5-rim) 18%, var(--p5-fill)) 0%, var(--p5-fill) 62%) !important;
+  border:1.5px solid var(--p5-rim) !important;
+  box-shadow:0 0 14px 1px rgba(var(--p5-rgb),.38), inset 0 1px 0 rgba(255,255,255,.14) !important;
+  border-radius:14px !important;
+  padding:0.62rem 0.9rem !important;
+  color:var(--p5-tx) !important;
+}
+body.pal-demo.pal-5 #view-course .plan-head h2{ color:var(--p5-tx) !important; }
+body.pal-demo.pal-5 #view-course .plan-head .muted,
+body.pal-demo.pal-5 #view-course .plan-head .ue-all{ color:var(--p5-tx2) !important; }
+
+/* سطور خطة المذاكرة */
+body.pal-demo.pal-5 ol.plan > li.layer{
+  background:linear-gradient(180deg, color-mix(in srgb, var(--p5-rim) 20%, var(--p5-fill)) 0%, var(--p5-fill) 58%) !important;
+  border:1.5px solid var(--p5-rim) !important;
+  box-shadow:0 0 16px 2px rgba(var(--p5-rgb),.44), 0 0 5px 0 rgba(var(--p5-rgb),.58), inset 0 1px 0 rgba(255,255,255,.18) !important;
+  color:var(--p5-tx) !important;
+}
+body.pal-demo.pal-5 ol.plan > li.layer h3,
+body.pal-demo.pal-5 ol.plan > li.layer b{ color:var(--p5-tx) !important; }
+body.pal-demo.pal-5 ol.plan > li.layer p,
+body.pal-demo.pal-5 ol.plan > li.layer .muted{ color:var(--p5-tx2) !important; }
+body.pal-demo.pal-5 ol.plan > li.layer .hz-code{
+  background:color-mix(in srgb, var(--p5-rim) 26%, var(--p5-fill)) !important;
+  color:var(--p5-tx) !important;
+  box-shadow:inset 0 0 0 1px rgba(var(--p5-rgb),.60) !important;
+  border:0 !important;
+}
+body.pal-demo.pal-5 ol.plan > li.layer .now{
+  background:var(--p5-rim) !important; color:var(--p5-fill) !important;
+  box-shadow:0 0 10px rgba(var(--p5-rgb),.5) !important;
+}
+body.pal-demo.pal-5 ol.plan .plan-rest summary{ color:var(--p5-tx) !important; }
+body.pal-demo.pal-5 ol.plan .plan-rest summary::before{ color:var(--p5-rim) !important; }
+
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .course-bar{
+  --p5-fill:#CCE3FF; --p5-rim:#4C7FE8; --p5-rgb:76,127,232; --p5-tx:#1C335C; --p5-tx2:#305397;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .subbar,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .sum-toggle{
+  --p5-fill:#C9EDFB; --p5-rim:#2E9FBF; --p5-rgb:46,159,191; --p5-tx:#143C51; --p5-tx2:#17556B;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-course .plan-head{
+  --p5-fill:#FEEFCE; --p5-rim:#B5821F; --p5-rgb:181,130,31; --p5-tx:#3A3424; --p5-tx2:#6D5522;
+}
+/* سطور الخطة (وضع ليلي): النص الثانوي مشدود فوق قمة التدرّج */
+body.pal-demo.pal-5 ol.plan > li.layer.p5-h0 p, body.pal-demo.pal-5 ol.plan > li.layer.p5-h0 .muted{ color:#A3B8EE !important; }
+body.pal-demo.pal-5 ol.plan > li.layer.p5-h1 p, body.pal-demo.pal-5 ol.plan > li.layer.p5-h1 .muted{ color:#9BD8E8 !important; }
+body.pal-demo.pal-5 ol.plan > li.layer.p5-h2 p, body.pal-demo.pal-5 ol.plan > li.layer.p5-h2 .muted{ color:#9ADFC0 !important; }
+body.pal-demo.pal-5 ol.plan > li.layer.p5-h3 p, body.pal-demo.pal-5 ol.plan > li.layer.p5-h3 .muted{ color:#C9BBF2 !important; }
+body.pal-demo.pal-5 ol.plan > li.layer.p5-h4 p, body.pal-demo.pal-5 ol.plan > li.layer.p5-h4 .muted{ color:#E2D2AE !important; }
+body.pal-demo.pal-5 ol.plan > li.layer.p5-h5 p, body.pal-demo.pal-5 ol.plan > li.layer.p5-h5 .muted{ color:#C6D5EE !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 ol.plan > li.layer.p5-h1 p,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 ol.plan > li.layer.p5-h1 .muted{ color:#1A5C72 !important; }
+
+/* ===== وضع النهاري: حافة مضيئة على كل سطح (شعرة نور + هالة خفيفة، من غير ما تغرق الصفحة) ===== */
+html:not([data-theme="dark"]) body.pal-demo.pal-5{
+  --rim-l:#4C9FC0; --rim-l-rgb:76,159,192;
+  --rim-g:#2FA873; --rim-g-rgb:47,168,115;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .ai-fab{
+  border:1.5px solid var(--rim-g) !important;
+  color:#0C6A45 !important;
+  box-shadow:0 0 14px 1px rgba(var(--rim-g-rgb),.32), 0 0 5px rgba(var(--rim-g-rgb),.40), 0 12px 22px -14px rgba(16,40,60,.42) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock .dock-bg{
+  border:1.5px solid #4FB3C9 !important;
+  box-shadow:0 0 16px 1px rgba(var(--rim-l-rgb),.26), 0 0 5px rgba(var(--rim-l-rgb),.34), 0 12px 28px rgba(16,40,60,.16), inset 0 1px 0 #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .topbar{
+  border-bottom:1.5px solid #7FB4CE !important;
+  box-shadow:0 8px 16px -12px rgba(var(--rim-l-rgb),.85) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .icon-btn,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .top-streak{
+  border:1.5px solid rgba(var(--rim-l-rgb),.72) !important;
+  box-shadow:0 0 9px rgba(var(--rim-l-rgb),.24) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .section-head,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .plan-head,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .ue-group > h3{
+  border:1.5px solid #7FB4CE !important;
+  box-shadow:0 0 13px 1px rgba(var(--rim-l-rgb),.20), inset 0 1px 0 #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .chip,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .tag,
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .btn.ghost{
+  border:1px solid color-mix(in srgb, var(--p5-rim, #7FB4CE) 62%, transparent) !important;
+  box-shadow:0 0 8px color-mix(in srgb, var(--p5-rim, #7FB4CE) 24%, transparent) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-home .hero-badges .hbadge{
+  box-shadow:0 0 8px rgba(var(--p5-rgb),.26) !important;
+}
+
+/* ===== التجويف تحت الأيقونة الطالعة: حفرة بتنوّر من جوه (ليل/نهار) ===== */
+body.pal-demo.pal-5 .mob-dock .dock-well{
+  position:absolute; left:var(--px); top:-8px; width:150px; height:150px;
+  margin-left:-75px; margin-top:-75px; border-radius:50%;
+  --p5-rgb:46,212,126;
+  background:
+    radial-gradient(circle 40px at 50% 50%,
+      rgba(0,0,0,0) 0 33px,
+      rgba(46,212,126,.55) 33.6px,
+      rgba(60,228,140,.95) 35px,
+      rgba(46,212,126,.70) 37px,
+      rgba(46,212,126,.22) 39.5px,
+      rgba(0,0,0,0) 43px),
+    radial-gradient(ellipse 38px 15px at 50% 20%, rgba(60,228,140,.55), rgba(0,0,0,0) 76%),
+    radial-gradient(circle 60px at 50% 50%,
+      rgba(0,0,0,0) 0 38px,
+      rgba(46,212,126,.22) 41px,
+      rgba(46,212,126,.09) 49px,
+      rgba(0,0,0,0) 58px),
+    radial-gradient(circle 36px at 50% 54%,
+      rgba(0,0,0,.95) 0 31px,
+      rgba(0,0,0,.70) 33.5px,
+      rgba(0,0,0,.26) 35.5px,
+      rgba(0,0,0,0) 37px);
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock .dock-well{
+  --p5-rgb:12,122,70;
+  background:
+    radial-gradient(circle 50px at 50% 50%,
+      rgba(0,0,0,0) 0 36px,
+      rgba(20,168,100,.30) 39.5px,
+      rgba(20,168,100,.09) 44.5px,
+      rgba(0,0,0,0) 48px),
+    radial-gradient(circle 40px at 50% 50%,
+      rgba(0,0,0,0) 0 34px,
+      rgba(12,148,84,1) 34.3px,
+      rgba(38,204,126,1) 35.3px,
+      rgba(24,176,108,1) 36.4px,
+      rgba(20,168,100,.50) 37.6px,
+      rgba(0,0,0,0) 39.5px),
+    radial-gradient(circle 40px at 50% 50%,
+      rgba(0,0,0,0) 0 26px,
+      rgba(20,160,96,.16) 30px,
+      rgba(20,160,96,.34) 34px,
+      rgba(0,0,0,0) 34.9px),
+    radial-gradient(circle 36px at 50% 52%,
+      rgba(6,18,26,.94) 0 24px,
+      rgba(6,18,26,.86) 28px,
+      rgba(6,18,26,.62) 31.5px,
+      rgba(6,18,26,.20) 33.6px,
+      rgba(6,18,26,0) 34.3px);
+}      rgba(0,0,0,.96) 0 25px,
+      rgba(0,0,0,.84) 29px,
+      rgba(0,0,0,.58) 32.5px,
+      rgba(0,0,0,.20) 34.6px,
+      rgba(0,0,0,0) 36px);
+}
+/* وضع النهاري: ظل الدايرة يخفى عشان ما يطفيش نور التجويف */
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active::before{
+  box-shadow:
+    0 0 0 1.5px #0C7A46,
+    0 0 18px rgba(12,122,70,.30),
+    0 6px 10px -9px rgba(16,40,60,.20),
+    inset 0 6px 9px -6px rgba(255,255,255,.95),
+    inset 0 -9px 12px -9px rgba(12,60,40,.22) !important;
+}
+
+/* ===== مستواك (النهاري): عنوان بخانة، كارت المقرر، صفوف المحاضرات، الأزرار ===== */
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress h3.sub{
+  background:#FBFEFF !important;
+  border:1.5px solid #7FB4CE !important;
+  border-radius:14px !important;
+  padding:.62rem .9rem !important;
+  margin:1.15rem 0 .75rem !important;
+  box-shadow:0 0 13px 1px rgba(76,159,192,.22), inset 0 1px 0 #FFFFFF !important;
+  color:#15283C !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .prog-card{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F6FBFA 100%) !important;
+  border:1.5px solid color-mix(in srgb, var(--ca, #35A47A) 68%, #FFFFFF) !important;
+  border-top:3px solid var(--ca, #35A47A) !important;
+  box-shadow:0 0 16px 1px color-mix(in srgb, var(--ca, #35A47A) 24%, transparent),
+             0 12px 22px -18px rgba(16,40,60,.42),
+             inset 0 1px 0 #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .prog-card h3{ color:#14312A !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .prog-card small.muted{ color:#3A5A50 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .pl-row{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F6FBFA 100%) !important;
+  border:1px solid color-mix(in srgb, var(--ca, #35A47A) 46%, transparent) !important;
+  box-shadow:0 0 8px color-mix(in srgb, var(--ca, #35A47A) 16%, transparent) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .pl-row span{ color:#14312A !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .pl-row small.muted{ color:#3A5A50 !important; }
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .pc-meters .bar{
+  background:#E7F1ED !important;
+  box-shadow:inset 0 0 0 1px rgba(76,159,192,.38) !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 #view-progress .btn.primary{
+  box-shadow:0 0 0 1.5px #127243, 0 0 14px rgba(18,114,67,.32), 0 10px 18px -14px rgba(16,40,60,.45) !important;
+}
+
+body.pal-demo.pal-5 #view-progress h3.sub{
+  background:#061826 !important;
+  border:1px solid rgba(80,200,220,.30) !important;
+  border-radius:14px !important;
+  padding:.62rem .9rem !important;
+  margin:1.15rem 0 .75rem !important;
+  box-shadow:0 12px 26px -20px #000, inset 0 1px 0 rgba(255,255,255,.07) !important;
+  color:#F3F7FF !important;
+}
+
+/* ===== توسيط أيقونة التاب النشط جوّه الدايرة + وهج زرار اسأل Bahaa AI ===== */
+body.pal-demo.pal-5 .mob-dock a.active svg{
+  transform:translateY(-29px) scale(1.06) !important;
+  transition:color .2s ease !important;
+}
+html:not([data-theme="dark"]) body.pal-demo.pal-5 .ai-fab{
+  border:2px solid #12A263 !important;
+  color:#08512F !important;
+  box-shadow:
+    0 0 0 1px rgba(18,162,99,.75),
+    0 0 7px 1.5px rgba(28,196,124,.72),
+    0 0 18px 4px rgba(28,196,124,.45),
+    0 0 34px 10px rgba(28,196,124,.26),
+    0 0 58px 20px rgba(28,196,124,.14),
+    inset 0 1px 0 #FFFFFF !important;
+}
+body.pal-demo.pal-5 .ai-fab{
+  border:2px solid #46E5A0 !important;
+  box-shadow:
+    0 0 0 1px rgba(70,229,160,.60),
+    0 0 9px 2px rgba(70,229,160,.60),
+    0 0 22px 5px rgba(70,229,160,.40),
+    0 0 40px 12px rgba(70,229,160,.24),
+    0 0 66px 22px rgba(70,229,160,.12),
+    0 14px 26px -16px #000 !important;
+}
+
+/* ===== أجزاء المادة (أسس علم البيئة: جزء أول وجزء تاني) ===== */
+body.pal-demo .course-parts{display:flex;flex-direction:column;gap:.5rem;margin-top:.7rem}
+body.pal-demo .part-pill{display:flex;flex-direction:column;gap:.12rem;padding:.5rem .75rem;border-radius:.8rem;
+ background:#FBFEFF;border:1.5px solid #7FB4CE;box-shadow:0 0 0 1px rgba(127,180,206,.35),0 6px 16px rgba(41,120,150,.12)}
+body.pal-demo .part-pill b{font-size:.85rem;color:#0F2A3A;font-weight:800}
+body.pal-demo .part-pill span{font-size:.73rem;line-height:1.6;color:#3C5C6B}
+body.pal-demo .part-pill.waiting{background:#FFF9EC;border-color:#E0B457;box-shadow:0 0 0 1px rgba(224,180,87,.35),0 6px 16px rgba(160,120,30,.12)}
+body.pal-demo .part-pill.waiting b{color:#6B4A0B}
+body.pal-demo .part-pill.waiting span{color:#7A5A1A}
+html[data-theme="dark"] body.pal-demo .part-pill{background:#071B26;border-color:rgba(80,200,220,.42);box-shadow:0 0 0 1px rgba(80,200,220,.18),0 6px 18px rgba(0,0,0,.4)}
+html[data-theme="dark"] body.pal-demo .part-pill b{color:#DCF3FA}
+html[data-theme="dark"] body.pal-demo .part-pill span{color:#9FC3CF}
+html[data-theme="dark"] body.pal-demo .part-pill.waiting{background:#241B08;border-color:rgba(224,180,87,.55);box-shadow:0 0 0 1px rgba(224,180,87,.2),0 6px 18px rgba(0,0,0,.45)}
+html[data-theme="dark"] body.pal-demo .part-pill.waiting b{color:#FFE6A8}
+html[data-theme="dark"] body.pal-demo .part-pill.waiting span{color:#D8BE85}
+
+/* ===== أيقونات الشل SVG بدل الإيموجي ===== */
+#themeBtn .ic-sun{display:none}
+html[data-theme="dark"] #themeBtn .ic-moon{display:none}
+html[data-theme="dark"] #themeBtn .ic-sun{display:block}
+.top-streak .st-ic,.streak-pill .st-ic{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.top-streak svg,.streak-pill svg{display:block}
+body.pal-demo #themeBtn svg{color:#0F4C5C}
+body.pal-demo .top-streak svg,body.pal-demo .streak-pill svg{color:#E0620D}
+html[data-theme="dark"] body.pal-demo #themeBtn svg{color:#8FE3FF}
+html[data-theme="dark"] body.pal-demo .top-streak svg,html[data-theme="dark"] body.pal-demo .streak-pill svg{color:#FF9A3C}
+
+/* ===== ڤاريانتس اسم الهيدر ===== */
+.brand-text .brand-name{display:block}
+.brand-text .bn1,.brand-text .bn2{display:inline-block}
+/* أ: سطر واحد */
+html.brand-v1 .brand-text .brand-name{white-space:nowrap;font-size:.86em;letter-spacing:-.2px;line-height:1.2}
+/* ب: سطرين بمسافة مظبوطة */
+html.brand-v2 .brand-text .brand-name{line-height:1.62;white-space:normal}
+html.brand-v2 .brand-text .bn1,html.brand-v2 .brand-text .bn2{display:block}
+/* ج: سطرين مع تدرج في الوزن */
+html.brand-v3 .brand-text .brand-name{line-height:1.58;white-space:normal}
+html.brand-v3 .brand-text .bn1{display:block;font-weight:900;letter-spacing:-.3px}
+html.brand-v3 .brand-text .bn2{display:block;font-weight:600;opacity:.88}
+html.brand-v3 .brand-text .bn2::first-letter{font-size:.86em;font-weight:500}
+@media (max-width:340px){
+  html.brand-v1 .brand-text .brand-name{font-size:.76em}
+  html.brand-v2 .brand-text .brand-name,html.brand-v3 .brand-text .brand-name{line-height:1.5}
+}
+@media (max-width:360px){
+  html.brand-v1 .brand-text small{display:none}
+  html.brand-v1 .brand-text .brand-name{font-size:.66em}
+  html.brand-v1 .brand-text{min-width:0}
+}
+
+/* ===== شكل الامتحان جوه كارت التنبيه ===== */
+body.pal-demo .ea-shape{display:flex;align-items:center;gap:.4rem;margin:.5rem 0 .1rem;padding:.45rem .7rem;border-radius:.7rem;
+ background:rgba(255,255,255,.92);border:1.5px solid rgba(255,255,255,.85);color:#0F2A3A;font-size:.86rem;font-weight:800;line-height:1.5;
+ box-shadow:0 4px 14px rgba(0,0,0,.10)}
+body.pal-demo .ea-shape b{font-weight:900;opacity:.85}
+html[data-theme="dark"] body.pal-demo .ea-shape{background:rgba(4,20,30,.55);border-color:rgba(255,255,255,.28);color:#EAF7FB;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+
+/* ===== اسم الهيدر: الڤاريانت المختار (ج) ===== */
+.brand-text .brand-name{display:block;line-height:1.58;white-space:normal}
+.brand-text .bn1{display:block;font-weight:900;letter-spacing:-.3px}
+.brand-text .bn2{display:block;font-weight:600;opacity:.88}
+@media (max-width:360px){
+  .brand-text .brand-name{line-height:1.5;font-size:.92em}
+}
+
+/* ملفات سكاشن الجزء الأول */
+.part-files{display:flex;flex-direction:column;gap:.45rem;margin-top:.6rem;color:#0F2A3A}
+.pf-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:space-between;
+ background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.22);border-radius:.6rem;padding:.5rem .6rem}
+.pf-t{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.pf-t b{font-size:.86rem;line-height:1.35}
+.pf-t i{font-style:normal;font-size:.72rem;color:#4A6C7C}
+.pf-a{display:flex;gap:.35rem;flex-shrink:0}
+.pf-a .btn.sm{padding:.3rem .6rem;font-size:.74rem}
+.pf-a .btn.sm:not(.primary){background:#F1F7FB;color:#0F4C5C;border:1.5px solid #9CC4D6}
+.pf-a .btn.sm.primary{background:#177A6E;color:#fff;border:1.5px solid #177A6E}
+.pf-hint{font-size:.7rem;color:#4A6C7C;line-height:1.5;margin-top:.1rem}
+html[data-theme="dark"] body.pal-demo .part-files{color:#DCF3FA}
+html[data-theme="dark"] body.pal-demo .pf-row{background:rgba(80,200,220,.08);border-color:rgba(80,200,220,.22)}
+html[data-theme="dark"] body.pal-demo .pf-t i,html[data-theme="dark"] body.pal-demo .pf-hint{color:#9FC3CF}
+html[data-theme="dark"] body.pal-demo .pf-a .btn.sm:not(.primary){background:rgba(80,200,220,.12);color:#BDEBF5;border-color:rgba(80,200,220,.45)}
+html[data-theme="dark"] body.pal-demo .pf-a .btn.sm.primary{background:#1D9B8C;color:#03151B;border-color:#1D9B8C}
+@media (max-width:360px){.pf-row{flex-direction:column;align-items:stretch}.pf-a .btn.sm{flex:1;text-align:center}}
+
+/* ===== كارت ملفات الجزء الأول — كارت لوحده تحت كارت الامتحان ===== */
+.parts-card{background:var(--surface,#fff);border:1px solid var(--border,rgba(148,163,184,.3));border-radius:var(--r-lg,1rem);
+ box-shadow:var(--shadow,0 6px 18px rgba(0,0,0,.06));padding:1rem 1.1rem;margin:0 0 1.2rem;color:var(--text,#0f172a)}
+.parts-card[hidden]{display:none}
+.pc-h{margin:0 0 .75rem;font-size:.95rem;font-weight:900;line-height:1.55;text-align:start}
+.part-files{display:flex;flex-direction:column;gap:.6rem;color:inherit}
+.pf-row{display:flex;flex-direction:column;align-items:stretch;gap:.55rem;background:rgba(148,163,184,.09);
+ border:1px solid rgba(148,163,184,.22);border-radius:.7rem;padding:.7rem .8rem}
+.pf-t{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.pf-t b{display:block;font-size:.9rem;line-height:1.45}
+.pf-a{display:flex;gap:.45rem;flex-wrap:nowrap}
+.pf-a .btn.sm{flex:0 0 auto;padding:.35rem .85rem;font-size:.78rem}
+.pf-a .btn.sm:not(.primary){background:#F1F7FB;color:#0F4C5C;border:1.5px solid #9CC4D6}
+.pf-a .btn.sm.primary{background:#177A6E;color:#fff;border:1.5px solid #177A6E}
+.pf-hint{font-size:.72rem;color:#4A6C7C;line-height:1.6;margin-top:.75rem}
+html[data-theme="dark"] body.pal-demo .parts-card{background:#0A1622;border-color:rgba(80,200,220,.25);
+ box-shadow:0 6px 20px rgba(0,0,0,.45);color:#E6F6FB}
+html[data-theme="dark"] body.pal-demo .part-files{color:#DCF3FA}
+html[data-theme="dark"] body.pal-demo .pf-row{background:rgba(80,200,220,.08);border-color:rgba(80,200,220,.22)}
+html[data-theme="dark"] body.pal-demo .pf-t i,html[data-theme="dark"] body.pal-demo .pf-hint{color:#9FC3CF}
+html[data-theme="dark"] body.pal-demo .pf-a .btn.sm:not(.primary){background:rgba(80,200,220,.12);color:#BDEBF5;border-color:rgba(80,200,220,.45)}
+html[data-theme="dark"] body.pal-demo .pf-a .btn.sm.primary{background:#1D9B8C;color:#03151B;border-color:#1D9B8C}

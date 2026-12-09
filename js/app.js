@@ -332,7 +332,6 @@
 
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
-    $("#themeBtn").textContent = t === "dark" ? "☀️" : "🌙";
     $('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#090d16" : "#065f46");
     applyAccent(activeMeta);
   }
@@ -1313,6 +1312,7 @@
       } catch (err) { /* الكاش مش متاح */ }
       return done;
     })();
+    window.__partsCache = partsCachePromise;
   }
 
     const ea = activeExam(C) || activeExam(activeMeta), eaEl = $("#examAlert");
@@ -1320,7 +1320,7 @@
       if (ea && !(ea.expires && Date.now() > new Date(ea.expires).getTime())) {
         eaEl.hidden = false;
         const datePills = (ea.dates || (ea.date ? [ea.date] : [])).map((d) => '<span class="ea-date">' + d + '</span>').join("");
-        eaEl.innerHTML = '<div class="ea-title"><span>' + ea.title + '</span>' + datePills + '</div><p>' + ea.note + '</p><div class="ea-chips">' +
+        eaEl.innerHTML = '<div class="ea-title"><span>' + ea.title + '</span>' + datePills + '</div>' + (ea.note ? '<p>' + ea.note + '</p>' : '') + (ea.shape ? '<div class="ea-shape"><b>الامتحان:</b> ' + ea.shape + '</div>' : '') + '<div class="ea-chips">' +
           (ea.links || []).map((l) => '<a class="fchip" href="#c/' + C.id + '/' + l.go + '">' + l.label + '</a>').join("") + '</div>';
       } else eaEl.hidden = true;
     }
@@ -1365,7 +1365,7 @@
     $("#plan").innerHTML =
       stepLi(steps) +
       (rest && rest.length
-        ? `<li class="layer plan-rest"><details><summary>${restLabel}</summary><ul class="plan-rest-list">${stepLi(rest)}</ul></details></li>`
+        ? `<li class="layer plan-rest"><details><summary><span class="pr-t">${restLabel}</span><span class="pr-n">${arD(rest.length)} خطوات</span></summary><ul class="plan-rest-list">${stepLi(rest)}</ul></details></li>`
         : `<li class="layer bedrock ${st.plan.size === C.plan.length ? "reached" : ""}">
         <div class="hz-code">🪨</div>
         <div class="layer-body"><h3>${st.plan.size === C.plan.length ? C.bedrock.done : C.bedrock.todo}</h3></div>
