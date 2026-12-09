@@ -32,7 +32,9 @@
       var a = bar.querySelector("a.active");
       if (!a || !a.getClientRects().length) return;
       if (!bar.getBoundingClientRect().width) return;
-      bar.style.setProperty("--px", (a.offsetLeft + a.offsetWidth / 2) + "px");
+      // v79: من الـrects مش offsetLeft — فتحة النوتش على مركز التاب بالظبط
+      var dr = bar.getBoundingClientRect(), ar = a.getBoundingClientRect();
+      bar.style.setProperty("--px", Math.round(ar.left + ar.width / 2 - dr.left - bar.clientLeft) + "px");
     });
     var rows = document.querySelectorAll(".ue-row");
     Array.prototype.forEach.call(rows, function (c, i) {

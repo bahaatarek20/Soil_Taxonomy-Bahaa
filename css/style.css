@@ -2596,3 +2596,8 @@ html[data-theme="dark"] .pf-row{background:rgba(148,163,184,.08);border-color:rg
 .boot-skel { display: block; }
 html.app-ready .boot-skel { display: none; }
 html:not(.app-ready) .foot { visibility: hidden; }
+
+/* v79: الفراغ الكبير تحت آخر كارت قبل الفوتر */
+@media (max-width: 980px) {
+  main#app { padding-bottom: 0.6rem !important; }
+}

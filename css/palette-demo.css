@@ -1408,3 +1408,35 @@ body.pal-demo.pal-5 .mob-dock a.active::before {
 }
 body.pal-demo.pal-5 .mob-dock a.active svg { transform: translateY(-20px) scale(1) !important; }
 body.pal-demo.pal-5 .mob-dock a.active span { opacity: .55 !important; }
+
+/* =========================================================
+   v79: الفوتر الداكن + إخفاء الشريط في آخر الصفحة — أعلى أولوية
+   ========================================================= */
+@media (max-width: 980px) {
+  html body .foot,
+  html body.pal-demo .foot {
+    background: linear-gradient(180deg, #0E2232 0%, #07141F 100%) !important;
+    color: #E8F1F7 !important;
+    border: 0 !important;
+    border-radius: 18px 18px 0 0 !important;
+    box-shadow: 0 -10px 24px -14px rgba(0, 0, 0, .6) !important;
+  }
+  html body .foot *,
+  html body.pal-demo .foot * { color: #E8F1F7 !important; }
+  html body.at-end .mob-dock,
+  html body.pal-demo.at-end .mob-dock,
+  html body.at-end .ai-fab,
+  html body.pal-demo.at-end .ai-fab {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(140%) !important;
+    pointer-events: none !important;
+  }
+}
+
+/* v79: تقليل الفراغ تحت آخر كارت (كان 6.6rem) */
+@media (max-width: 980px) {
+  html body.pal-demo.pal-5 main#app,
+  html body.pal-demo main#app,
+  html body main#app { padding-bottom: 0.6rem !important; }
+}
