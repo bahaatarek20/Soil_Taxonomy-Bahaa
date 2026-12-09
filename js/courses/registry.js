@@ -566,6 +566,30 @@
       stats: {},
       tools: [],
       ready: true
+    },
+    {
+      id: "organic",
+      title: "أساسيات الزراعة العضوية",
+      en: "Fundamentals of Organic Agriculture",
+      icon: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 21v-7'/><path d='M12 14C12 10.7 9.3 8 6 8c0 3.3 2.7 6 6 6z'/><path d='M12 14c0-3.9 3.1-7 7-7 0 3.9-3.1 7-7 7z'/></svg>",
+      category: "أساسيات الزراعة العضوية",
+      group: "مقررات الفرقة الأولى والثانية",
+      bare: true,
+      accent: "#4d7c0f",
+      accentDark: "#a3e635",
+      status: "العملي نازل ✅ • المحاضرات والشفوي لسه",
+      statsRow: [
+        { i: "🧪", t: "٧ سكاشن" },
+        { i: "📄", t: "٤ ملفات" },
+        { i: "🗣", t: "الشفوي لسه" }
+      ],
+      exams: [],
+      description: "أساسيات الزراعة العضوية (٣١٦ أرض): الجزء العملي كامل من ملفات الدكتور — المادة العضوية والدبال، تقدير المادة العضوية وكربونات الكالسيوم، تنفس التربة، الزراعة البيوديناميكية، نسبة الكربون للنيتروجين، النيتروجين الكلي بطريقة كلداهل، والفسفور الميسر بطريقة أولسن. المحاضرات النظرية والشفوي لسه مجابوش.",
+      hasLab: false,
+      file: "js/courses/organic.js",
+      stats: {},
+      tools: [],
+      ready: true
     }
   ];
 
