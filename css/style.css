@@ -2351,11 +2351,11 @@ body.pwa-shown .ai-fab { bottom: calc(84px + var(--pwa-h, 112px) + 8px + env(saf
 @media (min-width: 900px) { body.pwa-shown .ai-fab { bottom: 9rem !important; } }
 
 /* ===== v67: مساحة تحت المحتوى على الموبايل عشان الزرار العايم ما يغطيش آخر كارت ===== */
-@media (max-width: 480px) { main#app { padding-bottom: calc(7rem + env(safe-area-inset-bottom)) !important; } }
+@media (max-width: 480px) { main#app { padding-bottom: calc(8rem + env(safe-area-inset-bottom)) !important; } }
 
 /* ===== v67: بانر التثبيت ما يعديش فوق أي أوفرلاي ولا فوق آخر محتوى ===== */
 body.drawer-open .pwa-bar, body.ai-open .pwa-bar { display: none !important; }
-@media (max-width: 480px) { body.pwa-shown main#app { padding-bottom: calc(8.7rem + var(--pwa-h, 112px) + env(safe-area-inset-bottom)) !important; } }
+@media (max-width: 480px) { body.pwa-shown main#app { padding-bottom: calc(9.4rem + var(--pwa-h, 112px) + env(safe-area-inset-bottom)) !important; } }
 
 /* ===== v67: أفيوردنس أوضح لكروت المحاضرة المنسدلة (رأس الكارت كله قابل للضغط) ===== */
 details.sec > summary {

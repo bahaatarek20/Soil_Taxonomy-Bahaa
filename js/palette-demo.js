@@ -8,7 +8,6 @@
     if (t === "light" || t === "dark") localStorage.setItem("sw:v2:theme", JSON.stringify(t));
     if (p.get("nobar") === "1") localStorage.setItem("sw_install_dismiss_count", "2");
   } catch (e) {}
-  var labels = {"1":"باليتة ١ — قراءة دافئة","2":"باليتة ٢ — أزرق هادي","3":"باليتة ٣ — ورقي سيبيا","4":"باليتة ٤ — كروت النيون","5":"فاريانت ٥ — كل كارت بلونه"};
   document.documentElement.classList.add("pal-" + n);
   var ICONS = ["<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.7c0 0 6 6.4 6 10.4a6 6 0 0 1-12 0c0-4 6-10.4 6-10.4z'/></svg>", "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 11.5c2.4 0 2.4-2.6 4.8-2.6s2.4 2.6 4.8 2.6 2.4-2.6 4.8-2.6 2.4 2.6 4.6 2.6'/><path d='M2.5 17c2.4 0 2.4-2.6 4.8-2.6s2.4 2.6 4.8 2.6 2.4-2.6 4.8-2.6 2.4 2.6 4.6 2.6'/></svg>", "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20c0-9 6.5-15 16-16 1 9.5-5 16-14 16z'/><path d='M4 20c2.6-4.1 6.2-7.6 10.6-10.2'/></svg>", "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 3h6'/><path d='M10 3v6.6L4.8 19a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.6V3'/></svg>", "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='4'/><path d='M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7'/></svg>", "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/></svg>"];
   var NUMS  = ["\u0661","\u0662","\u0663","\u0664","\u0665","\u0666"];
@@ -55,7 +54,6 @@
   }
   document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.add("pal-demo", "pal-" + n);
-    document.body.setAttribute("data-demo-label", labels[n]);
     var done = false;
     var close = function () {
       if (done) return;

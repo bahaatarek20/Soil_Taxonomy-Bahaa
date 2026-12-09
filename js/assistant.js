@@ -79,10 +79,13 @@
 .ai-close{width:1.6rem;display:inline-flex;align-items:center;justify-content:center}
 .ai-quiz:active{transform:scale(.96)}
 .ai-undo button{background:none;border:none;color:#7dd3fc;font:inherit;font-weight:800;cursor:pointer;padding:.1rem .3rem}
-@media (max-width:480px){.ai-panel{inset-inline-start:.5rem;inset-inline-end:.5rem;top:5.9rem;bottom:calc(5.1rem + env(safe-area-inset-bottom));width:auto;height:auto;max-height:none;border-radius:1rem}.ai-panel .ai-log,.ai-panel .ai-msgs{padding-bottom:.4rem}.ai-fab{bottom:calc(6.95rem + env(safe-area-inset-bottom));font-size:.78rem;padding:.4rem .72rem;gap:.3rem;box-shadow:0 4px 16px rgba(14,165,233,.32)}.ai-fab svg,.ai-fab img{width:1rem;height:1rem}}
+@media (max-width:480px){.ai-panel{inset-inline-start:.5rem;inset-inline-end:.5rem;top:5.9rem;bottom:calc(5.1rem + env(safe-area-inset-bottom));width:auto;height:auto;max-height:none;border-radius:1rem}.ai-panel .ai-log,.ai-panel .ai-msgs{padding-bottom:.4rem}.ai-fab{bottom:calc(4.9rem + env(safe-area-inset-bottom));font-size:.78rem;padding:.4rem .72rem;gap:.3rem;box-shadow:0 4px 16px rgba(14,165,233,.32)}.ai-fab svg,.ai-fab img{width:1rem;height:1rem}}
 @media (max-width:340px){.ai-fab{padding:.55rem .8rem;font-size:.82rem}.ai-form .ai-attach{width:2.3rem;height:2.3rem}.ai-send{padding:0 1rem}}
 @media (min-width:900px){.ai-panel{width:28rem;height:min(40rem,calc(100dvh - 8rem))}}
 body.drawer-open .ai-fab{opacity:0;visibility:hidden;pointer-events:none}
+body.fab-min .ai-fab{padding:.5rem;width:2.6rem;height:2.6rem;justify-content:center;box-shadow:0 4px 14px rgba(14,165,233,.3)}
+body.fab-min .ai-fab .fab-tx{display:none}
+.ai-fab{transition:transform .18s ease,padding .18s ease,box-shadow .18s ease}
 `;
 
   const style = document.createElement("style");
@@ -92,7 +95,7 @@ body.drawer-open .ai-fab{opacity:0;visibility:hidden;pointer-events:none}
   const fab = document.createElement("button");
   fab.className = "ai-fab";
   fab.type = "button";
-  fab.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4.5"/><circle cx="12" cy="3.6" r="1.1" fill="currentColor"/><circle cx="9" cy="13" r="1.3" fill="currentColor"/><circle cx="15" cy="13" r="1.3" fill="currentColor"/><path d="M2 12.5v3M22 12.5v3"/></svg> اسأل Bahaa AI';
+  fab.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4.5"/><circle cx="12" cy="3.6" r="1.1" fill="currentColor"/><circle cx="9" cy="13" r="1.3" fill="currentColor"/><circle cx="15" cy="13" r="1.3" fill="currentColor"/><path d="M2 12.5v3M22 12.5v3"/></svg><span class="fab-tx">اسأل Bahaa AI</span>';
 
   // لما الفوتر يظهر، الزرار يطلع فوقه بدل ما يغطيه
   function liftFab() {
@@ -105,9 +108,21 @@ body.drawer-open .ai-fab{opacity:0;visibility:hidden;pointer-events:none}
       fab.style.transform = "translateY(" + -Math.round(b.bottom - f.top + 8) + "px)";
     }
   }
-  window.addEventListener("scroll", liftFab, { passive: true });
-  window.addEventListener("resize", liftFab);
-  setInterval(liftFab, 800);
+  // الزرار يصغر لما تنزل في الصفحة (مش يغطي الكروت) ويرجع كامل في أول الصفحة
+  let fabTick = false;
+  function fabSync() {
+    fabTick = false;
+    document.body.classList.toggle("fab-min", window.scrollY > 120);
+    liftFab();
+  }
+  function fabQueue() {
+    if (fabTick) return;
+    fabTick = true;
+    requestAnimationFrame(fabSync);
+  }
+  window.addEventListener("scroll", fabQueue, { passive: true });
+  window.addEventListener("resize", fabQueue);
+  fabQueue();
 
   const ICON = {
     hist: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg>',

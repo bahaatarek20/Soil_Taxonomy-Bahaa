@@ -154,12 +154,6 @@ body.pal-demo.pal-3 details.sec, body.pal-demo.pal-3 .p-card, body.pal-demo.pal-
 }
 
 body.pal-demo .pwa-bar, body.pal-demo .toast, body.pal-demo #installBar { display: none !important; }
-body.pal-demo::after {
-  content: attr(data-demo-label);
-  position: fixed; inset-inline-start: 12px; top: calc(4.4rem + env(safe-area-inset-top));
-  z-index: 90; font: 800 0.72rem/1 var(--font-head); padding: 0.42rem 0.7rem; border-radius: 999px;
-  color: #fff; background: rgba(15,23,42,.82); border: 1px solid rgba(255,255,255,.22); pointer-events: none;
-}
 
 /* ===== الزجاج والأشرطة تاخد لون الباليتة بدل الأبيض الناصع ===== */
 body.pal-demo .topbar,
