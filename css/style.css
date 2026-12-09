@@ -2633,8 +2633,16 @@ html:not(.app-ready) .foot { visibility: hidden; }
     box-shadow: -16px 0 38px rgba(4, 12, 24, 0.2);
   }
 
-  /* المحتوى بياخد العرض كله ما عدا شريط الأيقونات */
-  .workspace { padding-inline-end: 68px; }
+  /* المحتوى بياخد العرض كله ما عدا شريط الأيقونات (الشريط على اليمين في RTL،
+     فالحجز لازم يكون على inline-start = يمين، مش inline-end = شمال) */
+  .workspace { padding-inline-start: 68px; padding-inline-end: 0; }
+
+  /* الهيدر بيمتد لآخر الشاشة: بنلغي حجز الـworkspace على اليمين بالمارجن السالب،
+     وبنزوّد نفس المقدار padding من جوه عشان الكلام والأزرار تفضل بره الشريط */
+  .topbar {
+    margin-inline-start: -68px;
+    padding-inline-start: calc(1.6rem + 68px);
+  }
 
   /* مقفولة: أيقونات بس */
   #sidebar:not(:hover):not(:focus-within) .brand-text,
