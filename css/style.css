@@ -2518,3 +2518,9 @@ html[data-theme="dark"] .pf-row{background:rgba(148,163,184,.08);border-color:rg
   background: var(--surface) !important;
   border: 1.5px solid var(--border-strong) !important;
 }
+
+/* v72: مساحة أعلى محتوى المقرر عشان أول عنصر ميختفيش تحت الهيدر */
+@media (max-width: 980px) {
+  #app .cview.active { padding-top: 0.6rem; }
+  #app .cview.active > :first-child { margin-top: 0 !important; }
+}

@@ -155,7 +155,7 @@ body.ai-open .mob-dock{display:none !important}
           <button type="button" class="ai-close" aria-label="قفل">×</button>
         </div>
       </div>
-      <small class="ai-sub">بيجاوب من مقرراتك</small>
+      <small class="ai-sub">يجاوب على أسئلتك من مقرراتك</small>
     </div>
     <div class="ai-log"></div>
     <div class="ai-typing" hidden>بيفكر…</div>

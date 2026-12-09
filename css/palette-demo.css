@@ -1335,3 +1335,37 @@ html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock {
   border: 1px solid #C9DFEA !important;
   box-shadow: 0 12px 28px rgba(16, 40, 60, 0.18), inset 0 1px 0 #FFFFFF !important;
 }
+
+/* =========================================================
+   v72: شرائح تاب الكروت صلبة + القايمة خلفية صلبة + شارة صغيرة
+   ========================================================= */
+body.pal-demo.pal-5 .card-actions .btn:not(.primary),
+body.pal-demo.pal-5 .card-actions .btn.again,
+body.pal-demo.pal-5 .card-actions .btn.ok,
+body.pal-demo.pal-5 .card-actions .btn.hard {
+  background: var(--p5-fill) !important;
+  border: 1.5px solid var(--p5-rim) !important;
+  color: var(--p5-tx) !important;
+  box-shadow: 0 0 10px 0 rgba(var(--p5-rgb), .28), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  opacity: 1 !important;
+}
+body.pal-demo.pal-5 .card-actions .btn:not(.primary) svg { color: var(--p5-rim) !important; }
+
+/* شارة العنصر النشط في القايمة: صغيرة جوه حدود الكارت */
+body.pal-demo.pal-5 .sidebar .side-nav a.active::before {
+  display: none !important;
+}
+body.pal-demo.pal-5 .sidebar .side-nav a.active {
+  box-shadow: inset 0 0 0 2px rgba(var(--p5-rgb), .55) !important;
+}
+
+/* خلفية القايمة صلبة ١٠٠٪ */
+html[data-theme="light"] body.drawer-open .sidebar,
+body.pal-demo.pal-5 .sidebar {
+  background: var(--surface) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-theme="dark"] body.drawer-open .sidebar {
+  background: var(--surface) !important;
+}
