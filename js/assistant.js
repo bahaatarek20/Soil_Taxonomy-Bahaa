@@ -32,7 +32,7 @@
 .ai-attach{background:rgba(148,163,184,.15);color:inherit}
 .ai-thumb{display:flex;align-items:center;gap:.4rem;padding:.35rem .6rem;font-size:.75rem;opacity:.85}
 .ai-thumb img{height:2.2rem;border-radius:.35rem}
-@media (max-width:480px){.ai-panel{inset-inline-start:.5rem;inset-inline-end:.5rem;bottom:4.8rem;width:auto;height:calc(100dvh - 6.5rem)}.ai-fab{bottom:4.8rem}}
+@media (max-width:480px){.ai-panel{inset-inline-start:.5rem;inset-inline-end:.5rem;bottom:4.8rem;width:auto;height:calc(100dvh - 6.5rem)}.ai-fab{bottom:7.4rem}}
 @media (max-width:340px){.ai-fab{padding:.55rem .8rem;font-size:.82rem}.ai-form .ai-attach{width:2.3rem;height:2.3rem}.ai-send{padding:0 1rem}}
 @media (min-width:900px){.ai-panel{width:28rem;height:min(40rem,calc(100dvh - 8rem))}}
 `;
