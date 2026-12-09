@@ -1336,3 +1336,29 @@ body.pal-demo.pal-5 .mob-dock a.active::before {
   width: 48px !important; height: 48px !important; margin-left: -24px !important;
 }
 body.pal-demo.pal-5 .mob-dock a.active svg { transform: translateY(-26px) scale(1.02) !important; }
+
+/* v75: شرائح الفلاتر صلبة (زي باقي الكروت) */
+body.pal-demo.pal-5 .fchip,
+body.pal-demo.pal-5 .subbar a,
+body.pal-demo.pal-5 .subbar button {
+  background: var(--p5-fill) !important;
+  border: 1.5px solid var(--p5-rim) !important;
+  color: var(--p5-tx) !important;
+  opacity: 1 !important;
+}
+body.pal-demo.pal-5 .fchip small { background: rgba(var(--p5-rgb), .18) !important; color: var(--p5-tx) !important; }
+body.pal-demo.pal-5 .fchip.active,
+body.pal-demo.pal-5 .fchip[aria-pressed="true"] {
+  background: var(--p5-rim) !important;
+  color: #062018 !important;
+  border-color: var(--p5-rim) !important;
+}
+
+/* v75: الأزرار الثانوية صلبة في الدارك واللايت */
+body.pal-demo.pal-5 .btn:not(.primary):not(.danger),
+body.pal-demo.pal-5 .btn.sm:not(.primary) {
+  background: var(--p5-fill) !important;
+  border: 1.5px solid var(--p5-rim) !important;
+  color: var(--p5-tx) !important;
+  opacity: 1 !important;
+}
