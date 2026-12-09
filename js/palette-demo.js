@@ -79,19 +79,8 @@
   }
   document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.add("pal-demo", "pal-" + n);
-    var done = false;
-    var close = function () {
-      if (done) return;
-      var open = document.querySelectorAll(".sections details.sec[open]");
-      if (!open.length) return;
-      done = true;
-      open.forEach(function (d) { d.removeAttribute("open"); });
-    };
-    new MutationObserver(close).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open"] });
-    document.addEventListener("click", function (e) {
-      var sm = e.target.closest && e.target.closest("details.sec > summary");
-      if (sm) { done = false; setTimeout(close, 0); }
-    }, true);
+    /* v81: اتشال الإغلاق التلقائي القديم — كان بيقفل القسم اللي المستخدم لسه فاتحه،
+       فزرار «اعرض» ماكانش بيفتح حاجة. الـ<details> بيتحكم في نفسه. */
     function wells() {
       Array.prototype.forEach.call(document.querySelectorAll(".mob-dock"), function (bar) {
         if (bar.querySelector(".dock-well-clip")) return;
