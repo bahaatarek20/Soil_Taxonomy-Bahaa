@@ -1695,15 +1695,19 @@ polygon[data-tex].active { fill: color-mix(in srgb, var(--clay) 38%, transparent
   }
   body.drawer-open .sidebar { transform: translateX(0); }
 
-  /* القائمة بتاخد عرض الشاشة كامل (full-bleed) على الموبايل */
+  /* v83: الدراور نص الشاشة بالظبط + overlay معتم على الباقي */
   .sidebar {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    inset-inline-start: 0 !important;
+    width: 50vw !important;
+    max-width: 50vw !important;
+    inset-inline-start: auto !important;
     inset-inline-end: 0 !important;
-    border-inline-start: 0 !important;
+    left: auto !important;
+    right: 0 !important;
+    border-inline-start: 1px solid var(--border) !important;
     border-inline-end: 0 !important;
+    padding-inline: 0.5rem !important;
   }
+  .drawer-backdrop { background: rgba(6, 12, 24, 0.62) !important; }
 
   /* أقسام المادة جوه المقرر: إزاحة وخط رأسي وحجم أصغر */
   .sidebar .side-group .side-nav {
@@ -2420,31 +2424,18 @@ details.sec > summary::after {
   white-space: nowrap; transition: color .2s ease;
 }
 details.sec[open] > summary::after { content: "اقفل"; color: var(--clay); }
-details.sec > summary .chev {
-  order: 5; flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 65%, transparent);
-  font-size: 1rem; line-height: 1; color: var(--text-2);
-  transition: transform .2s ease, color .2s ease, border-color .2s ease;
-}
-details.sec[open] > summary .chev { transform: rotate(180deg); color: var(--clay); border-color: var(--clay); }
-details.sec > summary:hover .chev { border-color: var(--clay); }
+/* v83: مفيش أيقونة سهم لوحدها — النص المكتوب هو اللي بيقول الوظيفة */
+details.sec > summary .chev { display: none !important; }
 
 /* نفس الأفيوردنس لمُحدِّد المحاضرة (سهم أكبر في دايرة بيتقلب) */
-.dd-btn .chev {
-  width: 2.1rem; height: 2.1rem; border-radius: 50%; flex: none;
-  display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 65%, transparent);
-  font-size: 1rem; color: var(--text-2);
-}
-.dd-btn[aria-expanded="true"] .chev { transform: rotate(180deg); color: var(--clay); border-color: var(--clay); }
+.dd-btn .chev { display: none !important; }
 .dd-btn { min-height: 48px; }
 
 /* نص حالة على مُحدِّد المحاضرة نفسه */
 .dd-btn { display: flex; align-items: center; gap: .5rem; }
 .dd-btn .dd-cur { order: 1; flex: 1; min-width: 0; }
 .dd-btn::after {
-  content: "اعرض المحاضرة"; order: 2; font-size: .74rem; font-weight: 800;
+  content: attr(data-lbl); order: 2; font-size: .74rem; font-weight: 800;
   color: var(--muted); white-space: nowrap;
 }
 .dd-btn[aria-expanded="true"]::after { content: "اقفل"; color: var(--clay); }
@@ -2600,5 +2591,128 @@ html:not(.app-ready) .foot { visibility: hidden; }
 
 /* v79: الفراغ الكبير تحت آخر كارت قبل الفوتر */
 @media (max-width: 980px) {
-  main#app { padding-bottom: 0.6rem !important; }
+  main#app { padding-bottom: 2.6rem !important; }
 }
+
+/* v83: مساحة محفوظة تحت المحتوى = الشريط السفلي + بروز النوتش + زر اسأل العايم
+   (الشريط وزر اسأل بيختفوا في آخر الصفحة، فالمساحة بتترجع صغيرة وقتها) */
+@media (max-width: 980px) {
+  main#app { padding-bottom: calc(11.6rem + env(safe-area-inset-bottom)) !important; }
+  body.at-end main#app { padding-bottom: calc(1.4rem + env(safe-area-inset-bottom)) !important; }
+}
+
+/* =========================================================
+   v83: قائمة الديسكتوب — شريط أيقونات ٦٨px بيتفتح فوق المحتوى
+   ========================================================= */
+@media (min-width: 981px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+
+  #sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    bottom: 0;
+    width: 68px;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 45;
+    padding: 0.8rem 0.45rem 1rem;
+    gap: 0.8rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-left: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    transition: width 0.2s ease, padding 0.2s ease, box-shadow 0.2s ease;
+  }
+  #sidebar:hover,
+  #sidebar:focus-within {
+    width: 280px;
+    padding: 0.8rem 0.9rem 1rem;
+    box-shadow: -16px 0 38px rgba(4, 12, 24, 0.2);
+  }
+
+  /* المحتوى بياخد العرض كله ما عدا شريط الأيقونات */
+  .workspace { padding-inline-end: 68px; }
+
+  /* مقفولة: أيقونات بس */
+  #sidebar:not(:hover):not(:focus-within) .brand-text,
+  #sidebar:not(:hover):not(:focus-within) .side-label,
+  #sidebar:not(:hover):not(:focus-within) .side-course-pill,
+  #sidebar:not(:hover):not(:focus-within) .side-dua,
+  #sidebar:not(:hover):not(:focus-within) .streak-pill > div,
+  #sidebar:not(:hover):not(:focus-within) .side-nav a > span:not(.dot) { display: none; }
+  #sidebar:not(:hover):not(:focus-within) .side-top-row { justify-content: center; }
+  #sidebar:not(:hover):not(:focus-within) .brand { justify-content: center; padding: 0.1rem 0; gap: 0; }
+  #sidebar:not(:hover):not(:focus-within) .side-group { gap: 0.2rem; }
+  #sidebar:not(:hover):not(:focus-within) .side-nav a {
+    justify-content: center;
+    padding: 0.62rem 0 !important;
+    gap: 0;
+  }
+  #sidebar:not(:hover):not(:focus-within) .side-nav a svg { opacity: 0.85; }
+  #sidebar:not(:hover):not(:focus-within) .side-nav a .dot { width: 10px; height: 10px; }
+  #sidebar:not(:hover):not(:focus-within) .streak-pill { justify-content: center; padding: 0.55rem 0; }
+  #sidebar:hover .side-nav a,
+  #sidebar:focus-within .side-nav a { justify-content: flex-start; }
+
+  /* شريط الأيقونات لازم يفضل فوق المحتوى اللي بيتحرك */
+  #sidebar { isolation: isolate; }
+  #sidebar:hover, #sidebar:focus-within { z-index: 55; }
+
+  /* زر «اسأل» العايم ميجيش فوق شريط الأيقونات */
+  .ai-fab { inset-inline-start: calc(68px + 0.9rem) !important; }
+
+  /* الشريط مايعملش سكرول أفقي */
+  #sidebar { overflow-x: hidden !important; }
+  #sidebar * { max-width: 100%; }
+}
+
+/* =========================================================
+   v83: شبكة كروت المعمل — أعمدة ممتلئة من غير فجوات
+   ========================================================= */
+@media (min-width: 1280px) {
+  .tools.lab-grid {
+    display: block;
+    column-count: 3;
+    column-gap: 1rem;
+  }
+  .tools.lab-grid > .tool {
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 1rem;
+  }
+  .tools.lab-grid > .tool.tool-wide { column-span: all; }
+}
+@media (min-width: 1440px) {
+  .tools.lab-grid { column-count: 4; }
+}
+
+/* =========================================================
+   v83: تابات الموبايل بتتظبط كلها على العرض — مفيش تاب مقطوع
+   ========================================================= */
+@media (max-width: 560px) {
+  .subbar {
+    flex-wrap: nowrap;
+    overflow-x: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline-end: 0.32rem;
+  }
+  .subbar a,
+  .subbar button {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: normal;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    padding: 0.46rem 0.28rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* v83: لابل السكاشن في تاب العملي — جمع وواضح */
+#prac-experiments details.sec > summary::after { content: "اعرض السكاشن"; }
+#prac-experiments details.sec[open] > summary::after { content: "اقفل السكاشن"; color: var(--clay); }

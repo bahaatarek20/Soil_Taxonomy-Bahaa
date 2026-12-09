@@ -1454,7 +1454,7 @@
     const idx = list.findIndex((l) => l.id === st.lecture);
     const L = list[idx];
     $("#lecTabs").innerHTML = `<div class="dd">
-      <button type="button" class="dd-btn" aria-expanded="false"><span class="dd-cur"><span class="chip ${L.badgeType}">${L.badge}</span><span class="dd-tt">${L.title}</span></span><span class="chev">⌄</span></button>
+      <button type="button" class="dd-btn" data-lbl="${st.sumGroup === "sec" ? "اعرض السكاشن" : "اعرض المحاضرات"}" aria-expanded="false"><span class="dd-cur"><span class="chip ${L.badgeType}">${L.badge}</span><span class="dd-tt">${L.title}</span></span></button>
       <div class="dd-panel" hidden>${list.map((l) => `<button type="button" class="dd-opt ${l.id === st.lecture ? "active" : ""}" data-lec="${l.id}"><span class="chip ${l.badgeType}">${l.badge}</span><span class="dd-tt">${l.title}</span></button>`).join("")}</div>
     </div>`;
     const openIdx = pendingSectionOpen != null ? pendingSectionOpen : 0;
@@ -1728,7 +1728,7 @@
     if (cat && cat.items.length) {
       const curIt = cat.items.find((x) => x.id === cards.item) || (cat.items.length === 1 ? cat.items[0] : null);
       html += `<div class="card-items"><h4 class="label">اختار ${cat.word || "المحاضرة"}</h4><div class="dd">
-        <button type="button" class="dd-btn" aria-expanded="false"><span class="dd-cur"><span class="dd-tt">${curIt ? curIt.label : "اختار…"}</span>${curIt ? `<small>${cnt(curIt.fn)}</small>` : ""}</span><span class="chev">⌄</span></button>
+        <button type="button" class="dd-btn" data-lbl="${cat.word === "السكشن" ? "اعرض السكاشن" : "اعرض المحاضرات"}" aria-expanded="false"><span class="dd-cur"><span class="dd-tt">${curIt ? curIt.label : "اختار…"}</span>${curIt ? `<small>${cnt(curIt.fn)}</small>` : ""}</span></button>
         <div class="dd-panel" hidden>${cat.items.map((it) =>
           `<button type="button" class="dd-opt ${cards.item === it.id ? "active" : ""}" data-item="${it.id}"><span class="dd-tt">${it.label}</span><small>${cnt(it.fn)}</small></button>`).join("")}</div>
       </div></div>`;
@@ -1960,7 +1960,7 @@
       const selN = quiz.secs.size;
       const poolN = selN ? basePool4Count.filter((q) => secsShown.some((s) => quiz.secs.has(s.id) && (s.filter || (() => true))(q))).length : basePool4Count.length;
       $("#sectionChoice").innerHTML = `<div class="dd dd-multi">
-        <button type="button" class="dd-btn" aria-expanded="${wasOpen}"><span class="dd-cur"><span class="dd-tt">${selN ? arD(selN) + " مختارة" : "الكل"}</span><small>${arD(poolN)} سؤال</small></span><span class="chev">⌄</span></button>
+        <button type="button" class="dd-btn" data-lbl="اختار المحاضرات" aria-expanded="${wasOpen}"><span class="dd-cur"><span class="dd-tt">${selN ? arD(selN) + " مختارة" : "الكل"}</span><small>${arD(poolN)} سؤال</small></span></button>
         <div class="dd-panel"${wasOpen ? "" : " hidden"}>
           <button type="button" class="dd-opt dd-all ${selN ? "" : "active"}" data-sec="all"><span class="tick">${selN ? "" : "✓"}</span><span class="dd-tt">تحديد الكل</span><small>${arD(basePool4Count.length)}</small></button>
           ${secsShown.map((s) => { const on = quiz.secs.has(s.id); const n = basePool4Count.filter(s.filter || (() => true)).length; return `<button type="button" class="dd-opt ${on ? "active" : ""}" data-sec="${s.id}"><span class="tick">${on ? "✓" : ""}</span><span class="dd-tt">${s.label}</span><small>${arD(n)}</small></button>`; }).join("")}
@@ -2302,7 +2302,7 @@
       const h = $("#examLecRow h4"); if (h) h.textContent = sw;
       const curSL = examState.lec === "all" ? null : secs.find((s) => s.id === examState.lec);
       $("#examLecFilters").innerHTML = `<div class="dd">
-        <button type="button" class="dd-btn" aria-expanded="false"><span class="dd-cur"><span class="dd-tt">${curSL ? curSL.label : allWord}</span></span><span class="chev">⌄</span></button>
+        <button type="button" class="dd-btn" data-lbl="اختار المحاضرات" aria-expanded="false"><span class="dd-cur"><span class="dd-tt">${curSL ? curSL.label : allWord}</span></span></button>
         <div class="dd-panel" hidden>
           <button type="button" class="dd-opt ${examState.lec === "all" ? "active" : ""}" data-elec="all"><span class="dd-tt">${allWord}</span></button>
           ${secs.map((s) => `<button type="button" class="dd-opt ${examState.lec === s.id ? "active" : ""}" data-elec="${s.id}"><span class="dd-tt">${s.label}</span></button>`).join("")}
