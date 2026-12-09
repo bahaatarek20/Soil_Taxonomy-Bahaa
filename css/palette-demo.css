@@ -1228,7 +1228,9 @@ html[data-theme="dark"] body.pal-demo .pf-a .btn.sm.primary{background:#1D9B8C;c
   }
 }
 
-/* ===== القائمة الجانبية (drawer) بنفس نظام البالِت ===== */
+/* ===== القائمة الجانبية — لون واحد بس (v89) =====
+   بالِت ٥ للكروت بس وممنوع يوصل للسايدبار: صفوف شفافة، الأيقونة والنص بلون واحد،
+   hover رمادي محايد، والمفعّل بلمسة الأكسنت. */
 body.pal-demo.pal-5 .sidebar{
   background: var(--surface) !important;
   border-inline-start: 1.5px solid var(--border-strong) !important;
@@ -1236,49 +1238,50 @@ body.pal-demo.pal-5 .sidebar{
 body.pal-demo.pal-5 .sidebar .side-nav a{
   display: flex; align-items: center; gap: .55rem;
   box-sizing: border-box; width: auto; max-width: none; align-self: stretch;
-  background: var(--p5-fill) !important;
-  border: 1.5px solid var(--p5-rim) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 0 12px 1px rgba(var(--p5-rgb), .34), inset 0 1px 0 rgba(255,255,255,.14) !important;
-  color: var(--p5-tx) !important;
-  margin-bottom: .38rem !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  color: var(--text-2) !important;
+  margin-bottom: .2rem !important;
   padding: .5rem .7rem !important;
+  transform: none !important;
 }
-body.pal-demo.pal-5 .sidebar .side-nav a span{ color: var(--p5-tx) !important; }
-body.pal-demo.pal-5 .sidebar .side-nav a svg{ color: var(--p5-rim) !important; }
-body.pal-demo.pal-5 .sidebar .side-nav a .dot{ background: var(--p5-rim) !important; box-shadow: 0 0 8px rgba(var(--p5-rgb), .7) !important; }
+body.pal-demo.pal-5 .sidebar .side-nav a svg{ color: inherit !important; opacity: .9; }
+body.pal-demo.pal-5 .sidebar .side-nav a span{ color: inherit !important; }
+body.pal-demo.pal-5 .sidebar .side-nav a .dot{ background: var(--border-strong) !important; box-shadow: none !important; }
+body.pal-demo.pal-5 .sidebar .side-nav a:hover{ background: var(--surface-2) !important; color: var(--text) !important; }
 body.pal-demo.pal-5 .sidebar .side-nav a.active,
 body.pal-demo.pal-5 .sidebar .side-nav a[aria-current="page"]{
-  border-color: var(--p5-rim) !important;
-  box-shadow: 0 0 0 2px rgba(var(--p5-rgb), .35), 0 0 16px 2px rgba(var(--p5-rgb), .45) !important;
+  background: var(--clay-soft) !important;
+  color: var(--clay) !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
+body.pal-demo.pal-5 .sidebar .side-nav a.active svg{ color: var(--clay) !important; opacity: 1 !important; }
+body.pal-demo.pal-5 .sidebar .side-nav a.active span{ color: var(--clay) !important; }
+body.pal-demo.pal-5 .sidebar .side-nav a.active .dot{ background: var(--clay) !important; }
+body.pal-demo.pal-5 .sidebar .side-nav a.active::before{ display: none !important; }
 body.pal-demo.pal-5 .sidebar .side-course-pill{
-  background: var(--p5-fill) !important;
-  border: 1.5px solid var(--p5-rim) !important;
-  border-radius: 14px !important;
-  color: var(--p5-tx) !important;
-  box-shadow: 0 0 12px 1px rgba(var(--p5-rgb), .34) !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  color: var(--text-2) !important;
+  box-shadow: none !important;
 }
 body.pal-demo.pal-5 .sidebar .streak-pill{
-  background: var(--p5-fill) !important;
-  border: 1.5px solid var(--p5-rim) !important;
-  border-radius: 14px !important;
-  color: var(--p5-tx) !important;
-  box-shadow: 0 0 12px 1px rgba(var(--p5-rgb), .34) !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  color: var(--text-2) !important;
+  box-shadow: none !important;
 }
 body.pal-demo.pal-5 .sidebar .streak-pill b,
-body.pal-demo.pal-5 .sidebar .streak-pill small{ color: var(--p5-tx) !important; }
+body.pal-demo.pal-5 .sidebar .streak-pill small{ color: inherit !important; }
 body.pal-demo.pal-5 .sidebar .side-group .side-h,
-body.pal-demo.pal-5 .sidebar .side-title{ color: var(--p5-tx2) !important; }
-
-/* خط رأسي يوضّح إن أقسام المادة تابعة لاسم المقرر */
-body.pal-demo.pal-5 .sidebar .side-group .side-nav{
-  border-inline-start-color: rgba(var(--p5-rgb), .55) !important;
-}
-body.pal-demo.pal-5 .sidebar .side-group .side-nav a{
-  font-size: .82rem !important;
-  box-shadow: 0 0 9px 0 rgba(var(--p5-rgb), .26), inset 0 1px 0 rgba(255,255,255,.10) !important;
-}
+body.pal-demo.pal-5 .sidebar .side-title{ color: var(--text-2) !important; }
+body.pal-demo.pal-5 .sidebar .side-group .side-nav{ border-inline-start-color: var(--border) !important; }
+body.pal-demo.pal-5 .sidebar .side-group .side-nav a{ font-size: .82rem !important; box-shadow: none !important; }
 
 /* v71: صفوف ملفات PDF تاخد سكِن البالِت زي باقي الكروت */
 body.pal-demo.pal-5 .pf-row,
@@ -1308,9 +1311,7 @@ body.pal-demo.pal-5 .card-actions .btn.hard {
 }
 body.pal-demo.pal-5 .card-actions .btn:not(.primary) svg { color: var(--p5-rim) !important; }
 body.pal-demo.pal-5 .sidebar .side-nav a.active::before { display: none !important; }
-body.pal-demo.pal-5 .sidebar .side-nav a.active {
-  box-shadow: inset 0 0 0 2px rgba(var(--p5-rgb), .55) !important;
-}
+body.pal-demo.pal-5 .sidebar .side-nav a.active { box-shadow: none !important; }
 html[data-theme="light"] body.drawer-open .sidebar,
 body.pal-demo.pal-5 .sidebar {
   background: var(--surface) !important;
@@ -1526,4 +1527,18 @@ body.pal-demo.pal-5 .mob-dock a.active::before{
     0 13px 20px -10px rgba(0,0,0,.9),
     inset 0 6px 9px -6px rgba(255,255,255,.34),
     inset 0 -5px 5px -2px rgba(0,0,0,.55) !important;
+}
+
+/* =========================================================
+   v89: مفيش فراغ ميت في نص البانل + زر اسأل ميقفش فوق البانل
+   ========================================================= */
+@media (min-width: 981px) {
+  body.pal-demo.pal-5 #sidebar .side-foot{ margin-top: .9rem !important; }
+  .ai-fab{ transition: opacity .18s ease, visibility .18s ease; }
+  body:has(#sidebar:hover) .ai-fab,
+  body:has(#sidebar:focus-within) .ai-fab{
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
 }
