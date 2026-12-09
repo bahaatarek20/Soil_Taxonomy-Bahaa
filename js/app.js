@@ -1260,6 +1260,61 @@
       <p>${C.hero.desc}</p>
       <div class="scope">${(C.hero.chips || []).map((ch) => `<span class="chip ${ch.type}">${ch.text}</span>`).join("")}</div>`;
 
+  /* كارت ملفات الأجزاء — كارت لوحده تحت كارت الامتحان */
+  function renderParts(C) {
+    const box = $("#courseParts");
+    if (!box) return;
+    const nowMs = Date.now();
+    const vis = (C.parts || []).filter((pt) => !pt.unlock || nowMs >= new Date(pt.unlock).getTime());
+    if (!vis.length) { box.hidden = true; box.innerHTML = ""; return; }
+    let html = "", urls = [];
+    vis.forEach((pt) => {
+      if (pt.files && pt.files.length) {
+        html += '<h3 class="pc-h">' + pt.title + (pt.note ? " — " + pt.note : "") + '</h3><div class="part-files">' +
+          pt.files.map((f) => '<div class="pf-row"><div class="pf-t"><b>' + f.title + '</b>' + (f.meta ? '<i>' + f.meta + '</i>' : '') + '</div>' +
+            '<div class="pf-a"><a class="btn sm primary" href="' + f.href + '" target="_blank" rel="noopener">فتح الـ PDF</a>' +
+            '<a class="btn sm" href="' + f.href + '" download>تحميل</a></div></div>').join("") + '</div>';
+        urls = urls.concat(pt.files.map((f) => f.href));
+      } else {
+        html += '<div class="part-pill ' + (pt.state || "") + '"><b>' + pt.title + '</b><span>' + (pt.note || "") + '</span></div>';
+      }
+    });
+    if (urls.length) html += '<div class="pf-hint">الملفات بتتحمل تلقائياً أول ما تفتح صفحة المادة، فبتشتغل من غير نت بعد كده.</div>';
+    box.innerHTML = html;
+    box.hidden = false;
+    if (urls.length) precacheFiles(urls);
+  }
+
+  /* تحميل ملفات المادة في كاش الأب شل أول ما الطالب يفتح صفحة المادة */
+  let partsCachePromise = null;
+  function precacheFiles(urls) {
+    if (!("caches" in window) || navigator.onLine === false) return;
+    if (partsCachePromise) return;
+    const abs = urls.map((u) => new URL(u, location.href).href);
+    const shell = new URL("index.html", location.href).href;
+    partsCachePromise = (async () => {
+      let done = 0;
+      try {
+        if ("serviceWorker" in navigator) { try { await navigator.serviceWorker.ready; } catch (e) { /* مش مدعوم */ } }
+        const names = await caches.keys();
+        let box = null;
+        for (const n of names) {
+          const c = await caches.open(n);
+          if (await c.match(shell)) { box = c; break; }
+        }
+        if (!box) return 0;
+        for (const u of abs) {
+          try {
+            if (await box.match(u)) { done++; continue; }
+            const res = await fetch(u, { credentials: "same-origin" });
+            if (res && res.status === 200) { await box.put(u, res.clone()); done++; }
+          } catch (err) { /* ملف مش موجود أو النت قطع — بنكمل الباقي */ }
+        }
+      } catch (err) { /* الكاش مش متاح */ }
+      return done;
+    })();
+  }
+
     const ea = activeExam(C) || activeExam(activeMeta), eaEl = $("#examAlert");
     if (eaEl) {
       if (ea && !(ea.expires && Date.now() > new Date(ea.expires).getTime())) {
@@ -1269,6 +1324,7 @@
           (ea.links || []).map((l) => '<a class="fchip" href="#c/' + C.id + '/' + l.go + '">' + l.label + '</a>').join("") + '</div>';
       } else eaEl.hidden = true;
     }
+    renderParts(C);
     renderStats();
     let steps = C.plan, rest = null, restLabel = "";
     if (ea && ea.plan && ea.plan.length) {
