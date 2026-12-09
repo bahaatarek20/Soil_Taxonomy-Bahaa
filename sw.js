@@ -1,9 +1,17 @@
-const CACHE = "soil-water-v65";
+const CACHE = "soil-water-v66";
 const CORE = [
   "./",
   "./index.html",
   "./manifest.json",
   "./assets/icon.svg",
+  "./assets/bg-hex.mp4",
+  "./assets/bg-hex.jpg",
+  "./assets/bg-hex-light.mp4",
+  "./assets/bg-hex-light.jpg",
+  "./assets/bg-hex-m.mp4",
+  "./assets/bg-hex-m.jpg",
+  "./assets/bg-hex-light-m.mp4",
+  "./assets/bg-hex-light-m.jpg",
   "./css/style.css",
   "./js/courses/registry.js",
   "./js/courses/soil-survey.js",

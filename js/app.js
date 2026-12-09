@@ -2694,3 +2694,64 @@
   new MutationObserver(sched).observe(document.body, { childList: true, subtree: true });
   sched();
 })();
+
+
+/* =========================================================
+   خلفية hex حسب الثيم + الماجيك إنديكيتور على أيقونات الموقع
+   ========================================================= */
+(function () {
+  var vid = document.getElementById("bgv");
+  var mq = window.matchMedia("(max-width: 980px)");
+  function srcFor() {
+    var dark = document.documentElement.dataset.theme !== "light";
+    var base = dark ? "assets/bg-hex" : "assets/bg-hex-light";
+    return base + (mq.matches ? "-m" : "") + ".mp4";
+  }
+  function sync() {
+    if (!vid) return;
+    var s = srcFor();
+    if (vid.getAttribute("data-src") === s) return;
+    vid.setAttribute("data-src", s);
+    vid.setAttribute("poster", s.replace(".mp4", ".jpg"));
+    vid.src = s;
+    var pr = vid.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  }
+  sync();
+  if (mq.addEventListener) mq.addEventListener("change", sync);
+  var tb = document.getElementById("themeBtn");
+  if (tb) tb.addEventListener("click", function () { setTimeout(sync, 0); });
+
+  function popInit(barId, railId) {
+    var bar = document.getElementById(barId), rail = document.getElementById(railId);
+    if (bar && !bar.querySelector(".dock-bg")) {
+      var bg = document.createElement("div");
+      bg.className = "dock-bg";
+      bar.insertBefore(bg, bar.firstChild);
+    }
+    function mark() {
+      if (bar) {
+        var a = bar.querySelector("a.active");
+        if (a && a.getClientRects().length) {
+          var br = bar.getBoundingClientRect();
+          bar.style.setProperty("--px", (a.getBoundingClientRect().left - br.left + a.offsetWidth / 2) + "px");
+        }
+      }
+      if (rail) {
+        var b = rail.querySelector("a.active");
+        if (b && b.getClientRects().length) {
+          var rr = rail.getBoundingClientRect();
+          rail.parentNode.style.setProperty("--py", (b.getBoundingClientRect().top - rr.top + b.offsetHeight / 2) + "px");
+        }
+      }
+    }
+    [bar, rail].forEach(function (n) {
+      if (!n) return;
+      n.addEventListener("click", function () { setTimeout(mark, 0); });
+    });
+    window.addEventListener("hashchange", function () { setTimeout(mark, 50); });
+    window.addEventListener("resize", mark);
+    setTimeout(mark, 0); setTimeout(mark, 350);
+  }
+  popInit("deptTabs", "sideDeptNav");
+})();
