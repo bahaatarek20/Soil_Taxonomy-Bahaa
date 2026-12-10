@@ -1716,6 +1716,10 @@
       [[1, 5], [6, 10], [11, 15]].forEach(([a1, b1]) => items.push({ id: "r" + a1, label: `م${arD(a1)}–م${arD(b1)}`, fn: (c) => { const m = String(c.l).match(/^موديل (\S+) •/); if (!m) return false; const k = m[1].split("").reduce((t, ch) => t * 10 + "٠١٢٣٤٥٦٧٨٩".indexOf(ch), 0); return k >= a1 && k <= b1; } }));
       for (let n = 1; n <= 15; n++) items.push({ id: "m" + n, label: "م" + arD(n), fn: (c) => String(c.l).startsWith("موديل " + arD(n) + " •") });
       cats.push({ id: "oralq", label: "🗣 أسئلة الشفوي", word: "الموديل", items });
+    } else if (C.id === "maintenance") {
+      const items = [{ id: "l1", label: "م١", fn: (c) => c.l === "l1" }];
+      for (let n = 1; n <= 7; n++) items.push({ id: "s" + n, label: "س" + arD(n), fn: (c) => c.l === "s" + n });
+      cats.push({ id: "lec", label: "📖 المحاضرات والسكاشن", word: "المحاضرة", flat: true, items: items.filter((it) => (C.cards || []).some((c) => it.fn(c))) });
     } else {
       const items = (C.cardFilters || []).map((f, i) => ({ id: f.id, label: f.label, fn: f.filter || ((c) => String(c.l) === f.id) }));
       cats.push({ id: "lec", label: "📖 المحاضرات", word: "المحاضرة", items, flat: true });
