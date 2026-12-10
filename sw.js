@@ -1,4 +1,4 @@
-const CACHE = "soil-water-v97";
+const CACHE = "soil-water-v98";
 const FONTS = "soil-water-fonts-v1";
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap";
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];

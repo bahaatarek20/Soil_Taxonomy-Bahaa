@@ -1457,7 +1457,7 @@
   function renderSummaryIndex(C, st, list) {
     const isSec = st.sumGroup === "sec";
     $("#lecTabs").innerHTML = "";
-    const head = `<div class="sum-head"><h2>${isSec ? "السكاشن" : "المحاضرات"}</h2>
+    const head = `<div class="sum-head">
       <p>${isSec ? "كل سيكشن لوحده — اضغط على السيكشن يفتح في صفحته." : "كل محاضرة لوحدها — اضغط على المحاضرة تفتح في صفحتها."}</p></div>`;
     if (!list.length) {
       $("#lecture").innerHTML = head + `<div class="sum-empty">${isSec
