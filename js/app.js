@@ -1720,6 +1720,10 @@
       const items = [{ id: "l1", label: "م١", fn: (c) => c.l === "l1" }];
       for (let n = 1; n <= 7; n++) items.push({ id: "s" + n, label: "س" + arD(n), fn: (c) => c.l === "s" + n });
       cats.push({ id: "lec", label: "📖 المحاضرات والسكاشن", word: "المحاضرة", flat: true, items: items.filter((it) => (C.cards || []).some((c) => it.fn(c))) });
+    } else if (C.id === "chem-min") {
+      const items = ["م١", "م٢", "م٣"].map((id) => ({ id, label: id, fn: (c) => String(c.l) === id || (c.l === "أسئلة نهاية الملفات" && String(c.f).indexOf("[" + id) === 0) }));
+      items.push({ id: "eof", label: "أسئلة نهاية الملفات", fn: (c) => c.l === "أسئلة نهاية الملفات" });
+      cats.push({ id: "lec", label: "📖 المحاضرات", word: "المحاضرة", flat: true, items });
     } else if (C.id === "albaan") {
       const items = [{ id: "n", label: "🧪 النماذج", fn: (c) => c.l === "عملي" }];
       for (let n = 1; n <= 10; n++) items.push({ id: "s" + n, label: "س" + arD(n), fn: (c) => c.l === "s" + n });

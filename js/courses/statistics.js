@@ -846,7 +846,7 @@
     quizCats: [
       {
         id: "theory", label: "نظري", sub: "صح وغلط — المحاضرات", secWord: "المحاضرة",
-        base: () => true,
+        base: (q) => typeof q.l === "number",
         groupWord: "المحاضرات",
         groups: [
           { id: "g1", label: "م١–م٥", filter: (q) => typeof q.l === "number" && q.l <= 5 },
@@ -867,7 +867,7 @@
       },
       {
         id: "prac", label: "عملي", sub: "صح وغلط — السكاشن", secWord: "السكشن",
-        base: () => true,
+        base: (q) => typeof q.l === "string",
         groupWord: "السكاشن",
         groups: [
           { id: "s1g", label: "س١–س٥", filter: (q) => typeof q.l === "string" && ["س١","س٢","س٣","س٤","س٥"].includes(q.l) },
