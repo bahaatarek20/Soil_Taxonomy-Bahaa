@@ -1,4 +1,4 @@
-const CACHE = "soil-water-v94";
+const CACHE = "soil-water-v95";
 const FONTS = "soil-water-fonts-v1";
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap";
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
@@ -138,6 +138,18 @@ const CORE = [
   "./files/pollution/part2-mohamed-kamel.pdf"
 ];
 
+// خلفية الصفحة (فيديو + بوستر) — بتتكاش مع التثبيت عشان تشتغل أوفلاين من غير نت
+const BG = [
+  "./assets/bg-hex-light.mp4",
+  "./assets/bg-hex-light-m.mp4",
+  "./assets/bg-hex.mp4",
+  "./assets/bg-hex-m.mp4",
+  "./assets/bg-hex-light.jpg",
+  "./assets/bg-hex-light-m.jpg",
+  "./assets/bg-hex.jpg",
+  "./assets/bg-hex-m.jpg"
+];
+
 // الخطوط من جوجل: بتتكاش عند التثبيت عشان تشتغل أوفلاين
 async function precacheFonts() {
   try {
@@ -156,13 +168,15 @@ async function precacheFonts() {
 
 // الهيكل بس (HTML/CSS/JS/manifest/أيقونات): الصور والفيديو والـPDF بتتكاش وقت الاستخدام
 // عشان تحديث النسخة مايسحبش ٨٠ ميجا في نفس وقت تحميل الصفحة
-const SHELL = CORE.filter((u) => !/\.(png|jpe?g|webp|avif|gif|svg|ico|mp4|webm|mp3|pdf)$/i.test(u));
+const SHELL = CORE.filter((u) => !/\.(png|jpe?g|webp|avif|gif|ico|mp4|webm|mp3|pdf)$/i.test(u));
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     // ملف ملف مش addAll: لو ملف واحد فشل التثبيت كله مايفشلش
     await Promise.all(SHELL.map((u) => c.add(u).catch(() => {})));
+    // خلفية الصفحة: ملف ملف عشان ملف واحد فاشل مايوقفش الباقي
+    await Promise.all(BG.map((u) => c.add(u).catch(() => {})));
     await self.skipWaiting();
   })());
   // الخطوط في الخلفية: مش بتوقف التثبيت ولا أول رسم
