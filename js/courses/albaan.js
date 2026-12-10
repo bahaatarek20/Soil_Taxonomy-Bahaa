@@ -1313,7 +1313,7 @@
           { id: "s8", label: "س٨", filter: (q) => q.l === "s8" },
           { id: "s9", label: "س٩", filter: (q) => q.l === "s9" },
           { id: "s10", label: "س١٠", filter: (q) => q.l === "s10" },
-          { id: "x", label: "ملخص الأسئلة", filter: (q) => q.l === "x" },
+          { id: "x", label: "ملخص الأسئلة", filter: (q) => q.l === "x" || q.l === "عملي" },
           { id: "prac", label: "العملي", filter: (q) => q.l === "عملي" }
         ] }
     ],
