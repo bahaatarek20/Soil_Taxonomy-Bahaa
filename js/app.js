@@ -1467,10 +1467,11 @@
     }
     $("#lecture").innerHTML = head + `<div class="sum-grid">${list.map((l, i) => {
       const n = (l.sections || []).length;
+      const ttl = String(l.title).replace(/^[\u0600-\u06FF]{1,3}\s?[0-9٠-٩]+\s*[:：]\s*/, "");
       return `<a class="sum-card" href="#c/${C.id}/summary/${l.id}">
         <span class="sum-n">${isSec ? "سيكشن" : "محاضرة"} ${arD(i + 1)}</span>
-        <b class="sum-t">${l.title}</b>
-        <small class="sum-m">${n ? arD(n) + (n === 1 ? " جزء" : " أجزاء") : "لسه فاضية"}${l.badge ? " • " + l.badge : ""}</small>
+        <b class="sum-t">${ttl}</b>
+        <small class="sum-m">${n ? arD(n) + (n === 1 ? " جزء" : " أجزاء") : "لسه فاضية"}</small>
       </a>`;
     }).join("")}</div>`;
   }
