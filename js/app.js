@@ -631,10 +631,12 @@
         if (sub === "plan") renderPlan();
         if (sub === "summary") {
           const p = getProgress(course.id, course.defaultLecture || 1);
+          summaryRouteArg = null;
           if (arg && course.lectures.some((l) => String(l.id) === String(arg))) {
             const n = +arg; p.lecture = isNaN(n) ? arg : n;
             p.sumGroup = isSecSummary(arg) ? "sec" : "lec";
             p.save.sumGroup();
+            summaryRouteArg = arg;
           }
           renderSummary();
           touchStreak();
@@ -1434,29 +1436,62 @@
     window.print();
   }
 
-  function isSecSummary(id) { return typeof id === "string" && /^s\d+$/.test(id); }
+  /* السكشن = اللي اسمه أو الـid بتاعه سكشن: s1.. أو p1.. أو c1.. أو عنوانه «س١ / سكشن ١» */
+  function isSecSummary(x) {
+    let l = x;
+    if (typeof x === "string" || typeof x === "number") {
+      l = (activeCourse && (activeCourse.lectures || []).find((it) => String(it.id) === String(x))) || { id: x };
+    }
+    if (!l) return false;
+    if (l.sec === true) return true;
+    if (l.sec === false) return false;
+    const id = String(l.id == null ? "" : l.id);
+    const t = String(l.title == null ? "" : l.title).replace(/<[^>]+>/g, " ").trim();
+    return /^(s|p|c)\d+$/i.test(id) || /^س\s?[0-9٠-٩]/.test(t) || /^سكشن/.test(t);
+  }
 
   let pendingLecScroll = false;
+  let summaryRouteArg = null;
+
+  /* فهرس المحاضرات/السكاشن: زرارين، وتحتهم قايمة — كل عنصر بيفتح لوحده */
+  function renderSummaryIndex(C, st, list) {
+    const isSec = st.sumGroup === "sec";
+    $("#lecTabs").innerHTML = "";
+    const head = `<div class="sum-head"><h2>${isSec ? "السكاشن" : "المحاضرات"}</h2>
+      <p>${isSec ? "كل سيكشن لوحده — اضغط على السيكشن يفتح في صفحته." : "كل محاضرة لوحدها — اضغط على المحاضرة تفتح في صفحتها."}</p></div>`;
+    if (!list.length) {
+      $("#lecture").innerHTML = head + `<div class="sum-empty">${isSec
+        ? "المادة دي مفيهاش سكاشن لحد دلوقتي — كل محتواها محاضرات. أول ما السكاشن تنزل هتلاقيها هنا."
+        : "المادة دي كلها سكاشن — مفيش فيها محاضرات منفصلة."}</div>`;
+      return;
+    }
+    $("#lecture").innerHTML = head + `<div class="sum-grid">${list.map((l, i) => {
+      const n = (l.sections || []).length;
+      return `<a class="sum-card" href="#c/${C.id}/summary/${l.id}">
+        <span class="sum-n">${isSec ? "سيكشن" : "محاضرة"} ${arD(i + 1)}</span>
+        <b class="sum-t">${l.title}</b>
+        <small class="sum-m">${n ? arD(n) + (n === 1 ? " جزء" : " أجزاء") : "لسه فاضية"}${l.badge ? " • " + l.badge : ""}</small>
+      </a>`;
+    }).join("")}</div>`;
+  }
+
   function renderSummary() {
     const C = activeCourse;
     const st = getProgress(C.id, C.defaultLecture);
-    const hasSecs = C.lectures.some((l) => isSecSummary(l.id));
     const toggle = $("#sumToggle");
     if (toggle) {
-      toggle.hidden = !hasSecs;
+      toggle.hidden = false;
       $$("#sumToggle button").forEach((b) => b.classList.toggle("active", b.dataset.sg === st.sumGroup));
     }
     const list = C.lectures.filter((l) => (st.sumGroup === "sec" ? isSecSummary(l.id) : !isSecSummary(l.id)));
+    if (!summaryRouteArg) { renderSummaryIndex(C, st, list); return; }
     if (!list.length) list.push(...C.lectures);
     if (!list.some((l) => l.id === st.lecture)) st.lecture = list[0].id;
     st.save.lecture();
 
     const idx = list.findIndex((l) => l.id === st.lecture);
     const L = list[idx];
-    $("#lecTabs").innerHTML = `<div class="dd">
-      <button type="button" class="dd-btn" data-lbl="${st.sumGroup === "sec" ? "اعرض السكاشن" : "اعرض المحاضرات"}" aria-expanded="false"><span class="dd-cur"><span class="chip ${L.badgeType}">${L.badge}</span><span class="dd-tt">${L.title}</span></span></button>
-      <div class="dd-panel" hidden>${list.map((l) => `<button type="button" class="dd-opt ${l.id === st.lecture ? "active" : ""}" data-lec="${l.id}"><span class="chip ${l.badgeType}">${l.badge}</span><span class="dd-tt">${l.title}</span></button>`).join("")}</div>
-    </div>`;
+    $("#lecTabs").innerHTML = "";
     const openIdx = pendingSectionOpen != null ? pendingSectionOpen : 0;
     pendingSectionOpen = null;
 
@@ -1484,6 +1519,7 @@
       </div>`;
 
     $("#lecture").innerHTML = `
+      <a class="sum-back" href="#c/${C.id}/summary">→ ${st.sumGroup === "sec" ? "كل السكاشن" : "كل المحاضرات"}</a>
       ${headHTML}
       ${secsHTML}
       <div class="lec-nav">
@@ -1529,9 +1565,10 @@
     if (st.sumGroup === b.dataset.sg) return;
     st.sumGroup = b.dataset.sg;
     st.save.sumGroup();
-    const first = activeCourse.lectures.find((l) => (st.sumGroup === "sec" ? isSecSummary(l.id) : !isSecSummary(l.id)));
-    if (first) { st.lecture = first.id; st.save.lecture(); }
-    renderSummary();
+    const target = `#c/${activeCourse.id}/summary`;
+    summaryRouteArg = null;
+    if (location.hash === target || location.hash === target + "/") { renderSummary(); return; }
+    location.hash = target;
   });
 
   const cmpState = { groupId: null, a: 0, b: 1 };

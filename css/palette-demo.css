@@ -1558,3 +1558,38 @@ body.pal-demo.pal-5 .mob-dock a.active::before{
   .part-files .pf-row .pf-t { flex: 1 1 auto; min-width: 0; }
   .part-files .pf-row .pf-a { flex: 0 0 auto; flex-wrap: nowrap; }
 }
+
+/* =========================================================
+   v96: صفحة الملخصات بقت فهرس — زرارين (محاضرات / سكاشن)
+   وتحتهم قايمة، وكل عنصر بيفتح في صفحته لوحده
+   ========================================================= */
+.sum-head {
+  margin: 0.1rem 0 0.85rem; padding: 0.8rem 0.95rem; border-radius: 0.9rem;
+  background: var(--surface); border: 1.5px solid var(--border);
+}
+.sum-head h2 { margin: 0 0 0.2rem; font-size: 1.05rem; font-weight: 900; }
+.sum-head p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+.sum-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 0.65rem; margin-bottom: 1.1rem; }
+.sum-card {
+  display: flex; flex-direction: column; gap: 0.4rem; padding: 0.85rem 0.95rem;
+  border-radius: 0.9rem; border: 1.5px solid var(--border); background: var(--surface);
+  text-decoration: none; color: inherit; transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.sum-card:hover, .sum-card:focus-visible { border-color: var(--clay); transform: translateY(-1px); }
+.sum-n {
+  align-self: flex-start; font-size: 0.7rem; font-weight: 800; color: var(--clay);
+  background: var(--clay-soft); border-radius: 999px; padding: 0.15rem 0.6rem; line-height: 1.7;
+}
+.sum-t { font-size: 0.93rem; font-weight: 800; line-height: 1.55; }
+.sum-m { font-size: 0.71rem; color: var(--muted); }
+.sum-back {
+  display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.8rem;
+  font-size: 0.78rem; font-weight: 800; color: var(--clay); text-decoration: none;
+  background: var(--clay-soft); border-radius: 999px; padding: 0.3rem 0.8rem;
+}
+.sum-empty {
+  border: 1.5px dashed var(--border); border-radius: 0.9rem; padding: 1rem 1.1rem;
+  font-size: 0.82rem; color: var(--muted); line-height: 1.7; background: var(--surface);
+}
+html[data-theme="dark"] .sum-back { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
+html[data-theme="dark"] .sum-n { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
