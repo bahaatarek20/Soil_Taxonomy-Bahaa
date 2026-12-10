@@ -565,7 +565,18 @@
       { id: "6", label: "🧪 س٦: النيتروجين الكلي" },
       { id: "7", label: "🧪 س٧: الفسفور الميسر" }
     ],
-    quizCats: [],
+    quizCats: [
+      { id: "mid", label: "📝 أسئلة السكاشن", sub: "اختيار من متعدد من نوتس السكاشن", secWord: "المحاضرة", base: () => true, groups: [],
+        sections: [
+          { id: "o1", label: "س١", filter: (q) => q.l === 1 },
+{ id: "o2", label: "س٢", filter: (q) => q.l === 2 },
+{ id: "o3", label: "س٣", filter: (q) => q.l === 3 },
+{ id: "o4", label: "س٤", filter: (q) => q.l === 4 },
+{ id: "o5", label: "س٥", filter: (q) => q.l === 5 },
+{ id: "o6", label: "س٦", filter: (q) => q.l === 6 },
+{ id: "o7", label: "س٧", filter: (q) => q.l === 7 }
+        ] }
+    ],
     plan: PLAN,
     lectures: LECTURES,
     comparisons: [

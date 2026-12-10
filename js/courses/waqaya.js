@@ -689,7 +689,18 @@
       { id: "6", label: "🦠 س٦: البكتيريا والفيروسات والفيرويد" },
       { id: "7", label: "🌱 س٧: شبيهات البكتيريا والنباتات المتطفلة" }
     ],
-    quizCats: [],
+    quizCats: [
+      { id: "mid", label: "📝 أسئلة السكاشن", sub: "اختيار من متعدد من نوتس السكاشن", secWord: "المحاضرة", base: () => true, groups: [],
+        sections: [
+          { id: "w1", label: "س١", filter: (q) => q.l === 1 },
+{ id: "w2", label: "س٢", filter: (q) => q.l === 2 },
+{ id: "w3", label: "س٣", filter: (q) => q.l === 3 },
+{ id: "w4", label: "س٤", filter: (q) => q.l === 4 },
+{ id: "w5", label: "س٥", filter: (q) => q.l === 5 },
+{ id: "w6", label: "س٦", filter: (q) => q.l === 6 },
+{ id: "w7", label: "س٧", filter: (q) => q.l === 7 }
+        ] }
+    ],
     plan: PLAN,
     lectures,
     comparisons,

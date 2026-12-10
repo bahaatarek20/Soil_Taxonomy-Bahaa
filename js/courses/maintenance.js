@@ -344,7 +344,16 @@
     bedrock: { todo: "ابدأ بملخص المحاضرة الأخيرة، الشفوي عليها.", done: "قفّلت المحاضرة الأخيرة في صيانة." },
     capsuleNote: "صيانة: الخميس ١٠ ديسمبر — شفوي على المحاضرة الأخيرة، والعملي على كل السكاشن (نازلة كلها).",
     cardFilters: [{ id: "1", label: "📘 المحاضرة والسكاشن" }],
-    quizCats: [],
+    quizCats: [
+      { id: "mid", label: "📝 أسئلة المادة", sub: "اختيار من متعدد من نوتس المحاضرة والسكاشن", secWord: "المحاضرة", base: () => true, groups: [],
+        sections: [
+          { id: "l1", label: "م١", filter: (q) => q.l === 1 },
+{ id: "s4", label: "س٤", filter: (q) => q.l === "s4" },
+{ id: "s5", label: "س٥", filter: (q) => q.l === "s5" },
+{ id: "s6", label: "س٦", filter: (q) => q.l === "s6" },
+{ id: "s7", label: "س٧", filter: (q) => q.l === "s7" }
+        ] }
+    ],
     plan: PLAN,
     lectures: LECTURES,
     comparisons: [

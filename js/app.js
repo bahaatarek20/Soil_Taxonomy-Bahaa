@@ -2011,10 +2011,10 @@
       const selN = quiz.secs.size;
       const poolN = selN ? basePool4Count.filter((q) => secsShown.some((s) => quiz.secs.has(s.id) && (s.filter || (() => true))(q))).length : basePool4Count.length;
       $("#sectionChoice").innerHTML = `<div class="dd dd-multi">
-        <button type="button" class="dd-btn" data-lbl="اختار المحاضرات" aria-expanded="${wasOpen}"><span class="dd-cur"><span class="dd-tt">${selN ? arD(selN) + " مختارة" : "الكل"}</span><small>${arD(poolN)} سؤال</small></span></button>
+        <button type="button" class="dd-btn" data-lbl="اختار المحاضرات" aria-expanded="${wasOpen}"><span class="dd-cur"><span class="dd-tt">${selN ? selN + " مختارة" : "الكل"}</span><small>${poolN} سؤال</small></span></button>
         <div class="dd-panel"${wasOpen ? "" : " hidden"}>
-          <button type="button" class="dd-opt dd-all ${selN ? "" : "active"}" data-sec="all"><span class="tick">${selN ? "" : "✓"}</span><span class="dd-tt">تحديد الكل</span><small>${arD(basePool4Count.length)}</small></button>
-          ${secsShown.map((s) => { const on = quiz.secs.has(s.id); const n = basePool4Count.filter(s.filter || (() => true)).length; return `<button type="button" class="dd-opt ${on ? "active" : ""}" data-sec="${s.id}"><span class="tick">${on ? "✓" : ""}</span><span class="dd-tt">${s.label}</span><small>${arD(n)}</small></button>`; }).join("")}
+          <button type="button" class="dd-opt dd-all ${selN ? "" : "active"}" data-sec="all"><span class="tick">${selN ? "" : "✓"}</span><span class="dd-tt">تحديد الكل</span><small>${basePool4Count.length}</small></button>
+          ${secsShown.map((s) => { const on = quiz.secs.has(s.id); const n = basePool4Count.filter(s.filter || (() => true)).length; return `<button type="button" class="dd-opt ${on ? "active" : ""}" data-sec="${s.id}"><span class="tick">${on ? "✓" : ""}</span><span class="dd-tt">${s.label}</span><small>${n}</small></button>`; }).join("")}
         </div></div>`;
     }
 
