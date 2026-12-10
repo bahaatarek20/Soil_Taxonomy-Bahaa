@@ -1361,7 +1361,7 @@
     cardFilters: [...new Set(ORAL.lectures.qa.map((x) => x.tag))].map((t) => ({ id: t, label: t })),
     quizCats: [
       {
-        id: "oral", label: "🎙️ شفوي", sub: "صح وغلط — ٦ محاضرات", secWord: "المحاضرة",
+        id: "oral", label: "📝 أسئلة المحاضرات", sub: "صح وغلط — ٦ محاضرات", secWord: "المحاضرة",
         base: () => true,
         groupWord: "المحاضرات",
         groups: [],
