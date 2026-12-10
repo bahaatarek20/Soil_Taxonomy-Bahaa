@@ -1720,6 +1720,11 @@
       const items = [{ id: "l1", label: "م١", fn: (c) => c.l === "l1" }];
       for (let n = 1; n <= 7; n++) items.push({ id: "s" + n, label: "س" + arD(n), fn: (c) => c.l === "s" + n });
       cats.push({ id: "lec", label: "📖 المحاضرات والسكاشن", word: "المحاضرة", flat: true, items: items.filter((it) => (C.cards || []).some((c) => it.fn(c))) });
+    } else if (C.id === "albaan") {
+      const items = [{ id: "n", label: "🧪 النماذج", fn: (c) => c.l === "عملي" }];
+      for (let n = 1; n <= 10; n++) items.push({ id: "s" + n, label: "س" + arD(n), fn: (c) => c.l === "s" + n });
+      items.push({ id: "x", label: "ملخص الأسئلة", fn: (c) => c.l === "x" });
+      cats.push({ id: "lec", label: "📖 النماذج والسكاشن", word: "المحاضرة", flat: true, items: items.filter((it) => (C.cards || []).some((c) => it.fn(c))) });
     } else {
       const items = (C.cardFilters || []).map((f, i) => ({ id: f.id, label: f.label, fn: f.filter || ((c) => String(c.l) === f.id) }));
       cats.push({ id: "lec", label: "📖 المحاضرات", word: "المحاضرة", items, flat: true });
