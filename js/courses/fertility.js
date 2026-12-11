@@ -76,11 +76,43 @@
    "id": "plant",
    "title": "سكاشن النبات — Plant analysis",
    "note": "س٧–س١٢ • Practical Plant Nutrition • د. داليا علي",
-   "state": "soon"
+   "state": "ready",
+   "files": [
+    {
+     "title": "Plant 1 — Plant Analysis",
+     "meta": "١٠ سلايدات",
+     "href": "files/fertility/plant-s1.pptx"
+    },
+    {
+     "title": "Plant 2 — Sample Preparation",
+     "meta": "٨ سلايدات",
+     "href": "files/fertility/plant-s2.pptx"
+    },
+    {
+     "title": "Plant 3 — Dry Ashing",
+     "meta": "٧ سلايدات",
+     "href": "files/fertility/plant-s3.pptx"
+    },
+    {
+     "title": "Plant 4 — Wet Ashing",
+     "meta": "٦ سلايدات",
+     "href": "files/fertility/plant-s4.pptx"
+    },
+    {
+     "title": "Plant 5 — Laboratory Analysis & Critical Values",
+     "meta": "٦ سلايدات",
+     "href": "files/fertility/plant-s5.pptx"
+    },
+    {
+     "title": "Plant 6 — Interpretation of Results",
+     "meta": "٥ سلايدات",
+     "href": "files/fertility/plant-s6.pptx"
+    }
+   ]
   }
  ],
  "bedrock": {
-  "todo": "سكاشن التربة خلصت. الباقي س٧–س١٢ سكاشن النبات (تحليل النبات).",
+  "todo": "المقرر كامل: ١٢ سكشن. ابدأ بس١ وبعدها س٢، وامشي بالترتيب.",
   "done": "قفّلت سكاشن التربة الستة ✅"
  },
  "capsuleNote": "خصوبة ASS 418: امتحان الأربع ١٦ ديسمبر ١:٤٥ ظهراً (نظري + عملي). س١ وس٢ نازلين، والباقي بينزل ورا بعضه.",
@@ -124,6 +156,14 @@
   {
    "id": "10",
    "label": "⚗️ س١٠: الهضم الرطب"
+  },
+  {
+   "id": "11",
+   "label": "🔬 س١١: التحليل المعملي"
+  },
+  {
+   "id": "12",
+   "label": "📊 س١٢: تفسير النتائج"
   }
  ],
  "quizCats": [
@@ -183,6 +223,16 @@
      "id": "s10",
      "label": "س١٠",
      "filter": (q) => q.l === 10
+    },
+    {
+     "id": "s11",
+     "label": "س١١",
+     "filter": (q) => q.l === 11
+    },
+    {
+     "id": "s12",
+     "label": "س١٢",
+     "filter": (q) => q.l === 12
     }
    ]
   }
@@ -191,79 +241,93 @@
   {
    "id": "s1",
    "hz": "س١",
-   "title": "أخذ عينات التربة — Soil Sampling",
+   "title": "أخذ عينات التربة",
    "desc": "أهداف أخذ العينة، الخمس خطوات، الطرق الثلاث، أنواع العينات، الأدوات، والتعامل مع العينة في المعمل.",
    "go": "summary/s1"
   },
   {
    "id": "s2",
    "hz": "س٢",
-   "title": "استخلاص التربة و pH و EC — Soil Extractions",
+   "title": "استخلاص التربة و pH و EC",
    "desc": "جاهزية العناصر، العجينة المشبعة، نسب الاستخلاص وخطوات ١:٢.٥، pH التربة، والملوحة والتوصيل الكهربي.",
    "go": "summary/s2"
   },
   {
    "id": "s3",
    "hz": "س٣",
-   "title": "الفسفور المتاح — Available Phosphorus",
+   "title": "الفسفور المتاح",
    "desc": "الهدف من الاختبار، أولسن وبراي وباقي الطرق، المحاليل، خطوات العمل، والمحاليل القياسية ومنحنى المعايرة.",
    "go": "summary/s3"
   },
   {
    "id": "s4",
    "hz": "س٤",
-   "title": "البوتاسيوم — Potassium",
+   "title": "البوتاسيوم",
    "desc": "عوامل إتاحة البوتاسيوم، صوره في التربة ونسب إتاحتها، طريقة خلات الأمونيوم ١ عياري، والمحاليل القياسية.",
    "go": "summary/s4"
   },
   {
    "id": "s5",
    "hz": "س٥",
-   "title": "الكالسيوم والماغنسيوم — Ca & Mg",
+   "title": "الكالسيوم والماغنسيوم",
    "desc": "مبدأ الإيديتا، الفرق بين pH ١٢ و pH ١٠، المحاليل والأدلة، وخطوات المعايرة والحساب.",
    "go": "summary/s5"
   },
   {
    "id": "s6",
    "hz": "س٦",
-   "title": "الكلوريد — Chloride",
+   "title": "الكلوريد",
    "desc": "الكلوريد في مستخلص التشبع، معايرة نترات الفضة، البلانك، ومعايرة المحلول والحساب.",
    "go": "summary/s6"
   },
   {
    "id": "s7",
    "hz": "س٧",
-   "title": "تحليل النبات وأخذ العينات — Plant Analysis",
+   "title": "تحليل النبات وأخذ العينات",
    "desc": "أهداف تحليل النبات وخطواته وشروط أخذ العينة والنباتات اللي تتجنبها.",
    "go": "summary/s7"
   },
   {
    "id": "s8",
    "hz": "س٨",
-   "title": "تحضير العينة والتجفيف — Sample Preparation",
+   "title": "تحضير العينة والتجفيف",
    "desc": "الغسل، صور الماء، طرق التجفيف، حسابات الرطوبة، والطحن.",
    "go": "summary/s8"
   },
   {
    "id": "s9",
    "hz": "س٩",
-   "title": "الحرق الجاف — Dry Ashing",
+   "title": "الحرق الجاف",
    "desc": "المبدأ والبواتق، المزايا والعيوب، وخطوات العمل.",
    "go": "summary/s9"
   },
   {
    "id": "s10",
    "hz": "س١٠",
-   "title": "الهضم الرطب — Wet Ashing",
+   "title": "الهضم الرطب",
    "desc": "خلطات الأحماض، العيوب والاحتياطات، والمقارنة مع الحرق الجاف.",
    "go": "summary/s10"
+  },
+  {
+   "id": "s11",
+   "hz": "س١١",
+   "title": "التحليل المعملي والقيم الحرجة",
+   "desc": "طرق التحليل لكل عنصر، القيم الحرجة، وأعراض النقص.",
+   "go": "summary/s11"
+  },
+  {
+   "id": "s12",
+   "hz": "س١٢",
+   "title": "تفسير النتائج",
+   "desc": "منحنى النمو، الجوع الخفي، التركيز الحرج، ومستويات التركيز.",
+   "go": "summary/s12"
   }
  ],
  "lectures": [
   {
    "id": "s1",
    "title": "س١: أخذ عينات التربة",
-   "topic": "أخذ عينات التربة — Soil Sampling",
+   "topic": "أخذ عينات التربة",
    "badge": "Practical 1",
    "badgeType": "read",
    "quizLabel": "س١",
@@ -294,7 +358,7 @@
   {
    "id": "s2",
    "title": "س٢: استخلاص التربة و pH و EC",
-   "topic": "استخلاص التربة و pH و EC — Soil Extractions, pH & EC",
+   "topic": "استخلاص التربة و pH و EC",
    "badge": "Practical 2",
    "badgeType": "read",
    "quizLabel": "س٢",
@@ -325,7 +389,7 @@
   {
    "id": "s3",
    "title": "س٣: الفسفور المتاح",
-   "topic": "الفسفور المتاح — Available Phosphorus Determination",
+   "topic": "الفسفور المتاح",
    "badge": "Practical 3",
    "badgeType": "read",
    "quizLabel": "س٣",
@@ -356,7 +420,7 @@
   {
    "id": "s4",
    "title": "س٤: البوتاسيوم",
-   "topic": "البوتاسيوم — Determination of Potassium in Soil",
+   "topic": "البوتاسيوم",
    "badge": "Practical 4",
    "badgeType": "read",
    "quizLabel": "س٤",
@@ -383,7 +447,7 @@
   {
    "id": "s5",
    "title": "س٥: الكالسيوم والماغنسيوم",
-   "topic": "الكالسيوم والماغنسيوم — Calcium & Magnesium by EDTA",
+   "topic": "الكالسيوم والماغنسيوم",
    "badge": "Practical 5",
    "badgeType": "read",
    "quizLabel": "س٥",
@@ -410,7 +474,7 @@
   {
    "id": "s6",
    "title": "س٦: الكلوريد",
-   "topic": "الكلوريد — Determination of Chloride",
+   "topic": "الكلوريد",
    "badge": "Practical 6",
    "badgeType": "read",
    "quizLabel": "س٦",
@@ -433,7 +497,7 @@
   {
    "id": "s7",
    "title": "س٧: تحليل النبات وأخذ العينات",
-   "topic": "تحليل النبات — Plant Analysis",
+   "topic": "تحليل النبات",
    "badge": "Plant 1",
    "badgeType": "read",
    "quizLabel": "س٧",
@@ -464,7 +528,7 @@
   {
    "id": "s8",
    "title": "س٨: تحضير العينة والتجفيف",
-   "topic": "تحضير العينة — Sample Preparation",
+   "topic": "تحضير العينة",
    "badge": "Plant 2",
    "badgeType": "read",
    "quizLabel": "س٨",
@@ -499,7 +563,7 @@
   {
    "id": "s9",
    "title": "س٩: الحرق الجاف",
-   "topic": "الحرق الجاف — Dry Ashing",
+   "topic": "الحرق الجاف",
    "badge": "Plant 3",
    "badgeType": "read",
    "quizLabel": "س٩",
@@ -526,7 +590,7 @@
   {
    "id": "s10",
    "title": "س١٠: الهضم الرطب",
-   "topic": "الهضم الرطب — Wet Ashing",
+   "topic": "الهضم الرطب",
    "badge": "Plant 4",
    "badgeType": "read",
    "quizLabel": "س١٠",
@@ -547,6 +611,52 @@
     {
      "title": "📋 طريقة كبريتيك + بيركلوريك",
      "html": "<p class=\"sec-en\">The H₂SO₄ + HClO₄ method</p><div class=\"def\"><div class=\"bi-en\">Take the weight of a plant sample, which varies depending on the element and on the digestion flask.</div><div class=\"bi-ar\"><b>١)</b> خد وزن عينة النبات، وهو بيختلف حسب العنصر وحسب دورق الهضم.</div></div><div class=\"def\"><div class=\"bi-en\">Add the quantity of sulfuric acid, which varies according to the weight of the sample, and keep it throughout the night.</div><div class=\"bi-ar\"><b>٢)</b> أضف كمية حمض الكبريتيك، وهي بتختلف حسب وزن العينة، وسيبها طول الليل.</div></div><div class=\"def\"><div class=\"bi-en\">Heat on a hot plate until the colour turns brown.</div><div class=\"bi-ar\"><b>٣)</b> سخّن على سخّان (Hot plate) لحد ما اللون يبقى بني.</div></div><div class=\"def\"><div class=\"bi-en\">Leave the flask to cool.</div><div class=\"bi-ar\"><b>٤)</b> سيب الدورق يبرد.</div></div><div class=\"def\"><div class=\"bi-en\">Add 5 mL of the mixture of (H₂SO₄ + HClO₄) in a 1:1 ratio.</div><div class=\"bi-ar\"><b>٥)</b> أضف ٥ مل من خليط (كبريتيك + بيركلوريك) بنسبة ١:١.</div></div><div class=\"def\"><div class=\"bi-en\">Heating converts the colour to red, then orange, then yellow, and then white crystals.</div><div class=\"bi-ar\"><b>٦)</b> التسخين بيحوّل اللون لأحمر، ثم برتقالي، ثم أصفر، وبعدها بلورات بيضاء.</div></div><div class=\"def\"><div class=\"bi-en\">Leave the flask to cool.</div><div class=\"bi-ar\"><b>٧)</b> سيب الدورق يبرد.</div></div><p class=\"src-line\">المصدر: .</p>"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "س١١: التحليل المعملي والقيم الحرجة",
+   "topic": "التحليل المعملي والقيم الحرجة",
+   "badge": "Plant 5",
+   "badgeType": "read",
+   "quizLabel": "س١١",
+   "note": "طرق التحليل لكل عنصر، القيم الحرجة والنطاق الحرج، والأعراض التشخيصية للنقص.",
+   "sections": [
+    {
+     "title": "🔬 طرق التحليل المعملي",
+     "html": "<p class=\"sec-en\">Laboratory analysis procedures</p><div class=\"def\"><div class=\"bi-en\">Procedures in common use in plant analysis laboratories include:</div><div class=\"bi-ar\">الإجراءات الشائعة في معامل تحليل النبات بتشمل:</div></div><div class=\"tbl-scroll\"><table class=\"tbl\"><thead><tr><th>Method / الطريقة</th><th>Element / العنصر</th></tr></thead><tbody><tr><td>Kjeldahl<br>كجدال</td><td><div class=\"bi-en\">Nitrogen (N).</div><div class=\"bi-ar\">النيتروجين.</div></td></tr><tr><td>Colorimetry<br>القياس اللوني</td><td><div class=\"bi-en\">Boron (B), phosphorus (P) and molybdenum (Mo).</div><div class=\"bi-ar\">البورون والفسفور والموليبدينوم.</div></td></tr><tr><td>Flame emission spectrophotometry<br>الانبعاث اللهبي الطيفي</td><td><div class=\"bi-en\">Potassium (K) and sodium (Na).</div><div class=\"bi-ar\">البوتاسيوم والصوديوم.</div></td></tr><tr><td>Flame atomic absorption spectrometry<br>الامتصاص الذري اللهبي</td><td><div class=\"bi-en\">Calcium (Ca), copper (Cu), iron (Fe), magnesium (Mg), manganese (Mn) and zinc (Zn).</div><div class=\"bi-ar\">الكالسيوم والنحاس والحديد والماغنسيوم والمنجنيز والزنك.</div></td></tr></tbody></table></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "📏 القيم الحرجة والنطاق الحرج",
+     "html": "<p class=\"sec-en\">Critical values and the critical nutrient range</p><div class=\"def\"><div class=\"bi-en\">A critical value is the concentration below which deficiency occurs.</div><div class=\"bi-ar\">القيمة الحرجة هي التركيز اللي تحتيه بيحصل النقص.</div></div><div class=\"def\"><div class=\"bi-en\">This single value is difficult to use when a plant analysis result is considerably above or below the critical value.</div><div class=\"bi-ar\">القيمة الواحدة دي صعب تُستخدم لما نتيجة التحليل تكون أعلى أو أقل من القيمة الحرجة بكتير.</div></div><div class=\"def\"><div class=\"bi-en\">Some authorities have suggested that the twin transition zone be used to designate the range in elemental concentration that exists between deficiency and sufficiency.</div><div class=\"bi-ar\">بعض المراجع اقترحت استخدام المنطقة الانتقالية المزدوجة لتحديد مدى التركيز العنصري بين النقص والكفاية.</div></div><div class=\"def\"><div class=\"bi-en\">Others have termed this range in concentration the critical nutrient range.</div><div class=\"bi-ar\">وآخرون سمّوا مدى التركيز ده النطاق الغذائي الحرج.</div></div><div class=\"def\"><div class=\"bi-en\">This concentration range lies within the transition zone, a range in concentration in which a 0 to 10% reduction in yield occurs, with the 10% reduction in yield point specified as the critical value of the element.</div><div class=\"bi-ar\">مدى التركيز ده بيقع جوه المنطقة الانتقالية، وهي مدى تركيز بيحصل فيه نقص في المحصول من ٠ لـ١٠٪، ونقطة نقص المحصول ١٠٪ هي اللي بتتحدد كقيمة حرجة للعنصر.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "👁️ الأعراض التشخيصية للنقص",
+     "html": "<p class=\"sec-en\">Diagnostic plant symptoms of nutrient insufficiency</p><div class=\"def\"><div class=\"bi-en\">When a nutrient element insufficiency (deficiency and/or toxicity) occurs, visual symptoms may or may not appear, although normal plant development will be slowed.</div><div class=\"bi-ar\">لما يحصل نقص في عنصر غذائي (نقص و/أو سُمّية)، الأعراض المرئية ممكن تظهر أو ما تظهرش، لكن النمو الطبيعي للنبات بيبطأ في كل الأحوال.</div></div><div class=\"def\"><div class=\"bi-en\">When visual symptoms do occur, such symptoms can frequently be used to identify the source of the insufficiency.</div><div class=\"bi-ar\">ولما الأعراض المرئية تظهر، فغالباً بتستخدم لتحديد مصدر النقص.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Visual symptoms of deficiency may take various forms:</b></div><div class=\"bi-ar\"><b>أعراض النقص المرئية ممكن تاخد صور مختلفة:</b></div></div><div class=\"def\"><div class=\"bi-en\"><b>1. Chlorosis:</b> of leaves, either interveinal or of the whole leaf itself, with symptoms on the younger and/or older leaves, or both. Chlorosis is due to the loss or lack of chlorophyll production.</div><div class=\"bi-ar\"><b>١) الاصفرار (Chlorosis):</b> في الأوراق، إما بين العروق أو الورقة كلها، والأعراض على الأوراق الصغيرة و/أو الكبيرة أو الاتنين. الاصفرار سببه فقد أو نقص إنتاج الكلوروفيل.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2. Necrosis:</b> death of a portion of a leaf (margins or interveinal areas) or the whole leaf, usually occurring on the older leaves.</div><div class=\"bi-ar\"><b>٢) الموت الموضعي (Necrosis):</b> موت جزء من الورقة (الحواف أو المناطق بين العروق) أو الورقة كلها، وبيحصل عادةً في الأوراق القديمة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3. Rosetting:</b> of leaves, slow or stunted growth of terminals, the lack of terminal growth, or death of the terminal portions of the plant.</div><div class=\"bi-ar\"><b>٣) التورد (Rosetting):</b> في الأوراق، مع نمو بطيء أو متقزم للقمم، أو غياب النمو القمي، أو موت الأجزاء القمية من النبات.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4. Reddish purpling:</b> of leaves, frequently more intense on the underside of older leaves due to the accumulation of anthocyanin.</div><div class=\"bi-ar\"><b>٤) التلون الأرجواني المحمر:</b> في الأوراق، وغالباً بيكون أشد على السطح السفلي للأوراق القديمة بسبب تراكم الأنثوسيانين.</div></div><p class=\"src-line\">المصدر: .</p>"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "س١٢: تفسير النتائج",
+   "topic": "تفسير النتائج",
+   "badge": "Plant 6",
+   "badgeType": "read",
+   "quizLabel": "س١٢",
+   "note": "العلاقة بين تركيز العنصر والنمو، الجوع الخفي، التركيز الحرج، ومستويات التركيز الخمسة.",
+   "sections": [
+    {
+     "title": "📈 العلاقة بين تركيز العنصر والنمو",
+     "html": "<p class=\"sec-en\">The relationship between nutrient concentration and plant growth</p><div class=\"def\"><div class=\"bi-en\">If the level of nutrient element concentration within the plant is very low, the growth is weak and the plant shows symptoms of a lack of that nutrient element.</div><div class=\"bi-ar\">لو تركيز العنصر في النبات منخفض جداً، النمو بيكون ضعيف والنبات بيظهر عليه أعراض نقص العنصر.</div></div><div class=\"def\"><div class=\"bi-en\">With increasing concentration of the element, the growth is gradually increasing, and that stage is called hidden hunger, where the symptoms do not appear on the plant but the nutrient element is not sufficient to give maximum yield.</div><div class=\"bi-ar\">مع زيادة تركيز العنصر، النمو بيزيد بالتدريج، والمرحلة دي بتتسمى الجوع الخفي، وفيها الأعراض ما بتظهرش على النبات لكن العنصر مش كفاية لتحقيق أعلى محصول.</div></div><div class=\"def\"><div class=\"bi-en\">The increase in plant growth continues with increased concentration of the element until it comes to the critical concentration, a limit at which, if the concentration increases, plant growth does not increase and remains constant.</div><div class=\"bi-ar\">زيادة النمو بتكمل مع زيادة تركيز العنصر لحد ما نوصل للتركيز الحرج، وهو حد لو زاد التركيز بعده ما بيزيدش النمو ويفضل ثابت.</div></div><div class=\"def\"><div class=\"bi-en\">If the concentration of the element is very large, it leads to toxicity of the plant and thus to decreased yield.</div><div class=\"bi-ar\">ولو تركيز العنصر كبير جداً، بيوصل لسمية النبات وبالتالي نقص المحصول.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "📊 مستويات تركيز العناصر",
+     "html": "<p class=\"sec-en\">The levels of element concentration</p><div class=\"tbl-scroll\"><table class=\"tbl\"><thead><tr><th>Level / المستوى</th><th>Meaning / المعنى</th></tr></thead><tbody><tr><td>Deficiency<br>نقص</td><td><div class=\"bi-en\">Clear symptoms of the shortage appear on the plants.</div><div class=\"bi-ar\">أعراض النقص بتظهر بوضوح على النبات.</div></td></tr><tr><td>Low<br>منخفض</td><td><div class=\"bi-en\">The plant appearance is normal, but it will respond to this element by fertilization.</div><div class=\"bi-ar\">شكل النبات طبيعي، لكنه بيستجيب للعنصر بالتسميد.</div></td></tr><tr><td>Sufficiency<br>كفاية</td><td><div class=\"bi-en\">The plant appearance is normal and the concentration is sufficient to give the maximum yield.</div><div class=\"bi-ar\">شكل النبات طبيعي والتركيز كافي لتحقيق أعلى محصول.</div></td></tr><tr><td>High<br>مرتفع</td><td><div class=\"bi-en\">Normal appearance with the expectation of maximum yield, but the concentration inside the plant is higher than normal.</div><div class=\"bi-ar\">شكل طبيعي مع توقع أعلى محصول، لكن التركيز داخل النبات أعلى من الطبيعي.</div></td></tr><tr><td>Excessive<br>زائد</td><td><div class=\"bi-en\">Plant growth is not normal, with disturbances in nutrition and reduced yield.</div><div class=\"bi-ar\">نمو النبات غير طبيعي، مع اضطرابات في التغذية ونقص المحصول.</div></td></tr></tbody></table></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "🧭 إزاي تقرا نتيجة التحليل",
+     "html": "<p class=\"sec-en\">How to read an analysis result</p><div class=\"def\"><div class=\"bi-en\">Start from the concentration: below the deficiency level the plant shows clear symptoms.</div><div class=\"bi-ar\">ابدأ من التركيز: تحت مستوى النقص النبات بيظهر أعراض واضحة.</div></div><div class=\"def\"><div class=\"bi-en\">In the low level the plant looks normal but still responds to fertilization with that element.</div><div class=\"bi-ar\">في المستوى المنخفض النبات شكله طبيعي لكنه لسه بيستجيب للتسميد بالعنصر.</div></div><div class=\"def\"><div class=\"bi-en\">At sufficiency the concentration is enough for the maximum yield, and at high it is above normal with the expectation of maximum yield.</div><div class=\"bi-ar\">عند الكفاية التركيز كافي لأعلى محصول، وعند المرتفع بيكون أعلى من الطبيعي مع توقع أعلى محصول.</div></div><div class=\"def\"><div class=\"bi-en\">Above that, excessive concentration gives abnormal growth, disturbed nutrition and a lower yield.</div><div class=\"bi-ar\">وفوق كده، التركيز الزائد بيدّي نمو غير طبيعي واضطراب تغذية ومحصول أقل.</div></div><div class=\"def\"><div class=\"bi-en\">The critical concentration is the limit where increasing the concentration no longer increases growth.</div><div class=\"bi-ar\">التركيز الحرج هو الحد اللي بعديه زيادة التركيز ما بتزيدش النمو.</div></div><p class=\"src-line\">المصدر: .</p>"
     }
    ]
   }
@@ -1269,6 +1379,131 @@
    "l": 10,
    "f": "H₂SO₄ + HClO₄ steps — colour change\nخطوات الكبريتيك والبيركلوريك — تغيّر اللون",
    "b": "<b>Cool, add 5 mL of H₂SO₄ + HClO₄ (1:1), heat: red, then orange, then yellow, then white crystals.</b><br>برّد، أضف ٥ مل كبريتيك + بيركلوريك (١:١)، سخّن: أحمر ثم برتقالي ثم أصفر ثم بلورات بيضاء."
+  },
+  {
+   "l": 11,
+   "f": "Kjeldahl method\nطريقة كجدال",
+   "b": "<b>Used for nitrogen (N).</b><br>بتُستخدم لتقدير النيتروجين."
+  },
+  {
+   "l": 11,
+   "f": "Colorimetry\nالقياس اللوني",
+   "b": "<b>Used for boron (B), phosphorus (P) and molybdenum (Mo).</b><br>بتُستخدم للبورون والفسفور والموليبدينوم."
+  },
+  {
+   "l": 11,
+   "f": "Flame emission spectrophotometry\nالانبعاث اللهبي الطيفي",
+   "b": "<b>Used for potassium (K) and sodium (Na).</b><br>بتُستخدم للبوتاسيوم والصوديوم."
+  },
+  {
+   "l": 11,
+   "f": "Flame atomic absorption\nالامتصاص الذري اللهبي",
+   "b": "<b>Used for Ca, Cu, Fe, Mg, Mn and Zn.</b><br>بتُستخدم للكالسيوم والنحاس والحديد والماغنسيوم والمنجنيز والزنك."
+  },
+  {
+   "l": 11,
+   "f": "Critical value\nالقيمة الحرجة",
+   "b": "<b>The concentration below which deficiency occurs.</b><br>التركيز اللي تحتيه بيحصل النقص."
+  },
+  {
+   "l": 11,
+   "f": "Why a single critical value is difficult\nليه القيمة الواحدة صعبة",
+   "b": "<b>Because it is hard to use when the result is considerably above or below that value.</b><br>لأنها صعبة الاستخدام لما النتيجة تكون أعلى أو أقل من القيمة دي بكتير."
+  },
+  {
+   "l": 11,
+   "f": "Twin transition zone\nالمنطقة الانتقالية المزدوجة",
+   "b": "<b>The range in elemental concentration that exists between deficiency and sufficiency.</b><br>مدى التركيز العنصري اللي بين النقص والكفاية."
+  },
+  {
+   "l": 11,
+   "f": "Critical nutrient range\nالنطاق الغذائي الحرج",
+   "b": "<b>Another name for that range between deficiency and sufficiency.</b><br>اسم تاني للمدى اللي بين النقص والكفاية."
+  },
+  {
+   "l": 11,
+   "f": "Transition zone and yield\nالمنطقة الانتقالية والمحصول",
+   "b": "<b>A range where 0 to 10% reduction in yield occurs, and the 10% reduction point is the critical value.</b><br>مدى بيحصل فيه نقص محصول من ٠ لـ١٠٪، ونقطة نقص ١٠٪ هي القيمة الحرجة."
+  },
+  {
+   "l": 11,
+   "f": "Symptoms and yield\nالأعراض والمحصول",
+   "b": "<b>When an insufficiency occurs, visual symptoms may or may not appear, but normal plant development is slowed.</b><br>لما يحصل نقص، الأعراض المرئية ممكن تظهر أو لأ، لكن النمو الطبيعي بيبطأ."
+  },
+  {
+   "l": 11,
+   "f": "Chlorosis\nالاصفرار",
+   "b": "<b>Interveinal or whole-leaf yellowing on younger and/or older leaves, due to loss or lack of chlorophyll production.</b><br>اصفرار بين العروق أو للورقة كلها في الأوراق الصغيرة و/أو الكبيرة، بسبب فقد أو نقص إنتاج الكلوروفيل."
+  },
+  {
+   "l": 11,
+   "f": "Necrosis\nالموت الموضعي",
+   "b": "<b>Death of a portion of the leaf (margins or interveinal areas) or the whole leaf, usually on older leaves.</b><br>موت جزء من الورقة (الحواف أو بين العروق) أو الورقة كلها، وبيحصل عادةً في الأوراق القديمة."
+  },
+  {
+   "l": 11,
+   "f": "Rosetting\nالتورد",
+   "b": "<b>Rosetting of leaves, slow or stunted terminal growth, lack of terminal growth, or death of the terminal portions.</b><br>تورد الأوراق، ونمو قمي بطيء أو متقزم، أو غياب النمو القمي، أو موت الأجزاء القمية."
+  },
+  {
+   "l": 11,
+   "f": "Reddish purpling\nالتلون الأرجواني المحمر",
+   "b": "<b>Purpling of leaves, more intense on the underside of older leaves, due to anthocyanin accumulation.</b><br>تلون الأوراق بالأرجواني، وأشده على السطح السفلي للأوراق القديمة، بسبب تراكم الأنثوسيانين."
+  },
+  {
+   "l": 12,
+   "f": "Very low concentration\nالتركيز المنخفض جداً",
+   "b": "<b>Growth is weak and the plant shows deficiency symptoms.</b><br>النمو ضعيف والنبات بيظهر أعراض نقص."
+  },
+  {
+   "l": 12,
+   "f": "Hidden hunger\nالجوع الخفي",
+   "b": "<b>A stage where growth increases with concentration, no symptoms appear, but the element is not sufficient for maximum yield.</b><br>مرحلة النمو بيزيد فيها مع التركيز، ومفيش أعراض، لكن العنصر مش كفاية لأعلى محصول."
+  },
+  {
+   "l": 12,
+   "f": "Critical concentration\nالتركيز الحرج",
+   "b": "<b>The limit at which increasing the concentration no longer increases growth, which stays constant.</b><br>الحد اللي بعده زيادة التركيز ما بتزيدش النمو، ويفضل ثابت."
+  },
+  {
+   "l": 12,
+   "f": "Very high concentration\nالتركيز العالي جداً",
+   "b": "<b>It leads to toxicity of the plant and a decrease in yield.</b><br>بيوصل لسمية النبات ونقص المحصول."
+  },
+  {
+   "l": 12,
+   "f": "Deficiency level\nمستوى النقص",
+   "b": "<b>Clear symptoms of the shortage appear on the plants.</b><br>أعراض النقص بتظهر بوضوح على النبات."
+  },
+  {
+   "l": 12,
+   "f": "Low level\nالمستوى المنخفض",
+   "b": "<b>The plant appearance is normal, but it will respond to fertilization with that element.</b><br>شكل النبات طبيعي، لكنه بيستجيب للتسميد بالعنصر."
+  },
+  {
+   "l": 12,
+   "f": "Sufficiency level\nمستوى الكفاية",
+   "b": "<b>Normal appearance, and the concentration is sufficient for the maximum yield.</b><br>شكل طبيعي، والتركيز كافي لأعلى محصول."
+  },
+  {
+   "l": 12,
+   "f": "High level\nالمستوى المرتفع",
+   "b": "<b>Normal appearance with the expectation of maximum yield, but the concentration is higher than normal.</b><br>شكل طبيعي مع توقع أعلى محصول، لكن التركيز أعلى من الطبيعي."
+  },
+  {
+   "l": 12,
+   "f": "Excessive level\nالمستوى الزائد",
+   "b": "<b>Growth is not normal, nutrition is disturbed, and yield is reduced.</b><br>النمو غير طبيعي، والتغذية مضطربة، والمحصول أقل."
+  },
+  {
+   "l": 12,
+   "f": "Order of the levels\nترتيب المستويات",
+   "b": "<b>Deficiency, low, sufficiency, high, excessive.</b><br>نقص، منخفض، كفاية، مرتفع، زائد."
+  },
+  {
+   "l": 12,
+   "f": "Growth curve shape\nشكل منحنى النمو",
+   "b": "<b>Growth rises with concentration up to the critical concentration, stays constant, then falls with toxicity.</b><br>النمو بيزيد مع التركيز لحد التركيز الحرج، ويفضل ثابت، وبعدها يقل مع السمية."
   }
  ],
  "questions": [
@@ -2688,6 +2923,279 @@
    "a": 0,
    "e": "<b>5 mL of the (H₂SO₄ + HClO₄) mixture is added in a 1:1 ratio.</b><br>بيتضاف ٥ مل من خليط كبريتيك + بيركلوريك بنسبة ١:١.",
    "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 11,
+   "q": "Nitrogen in plant analysis is determined by…\nالنيتروجين في تحليل النبات بيتحدد بـ…",
+   "o": [
+    "Kjeldahl\nكجدال",
+    "Colorimetry\nالقياس اللوني",
+    "Flame emission\nالانبعاث اللهبي",
+    "Atomic absorption\nالامتصاص الذري"
+   ],
+   "a": 0,
+   "e": "<b>Kjeldahl is the method listed for nitrogen.</b><br>كجدال هي الطريقة المذكورة للنيتروجين.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 11,
+   "q": "Boron, phosphorus and molybdenum are determined by…\nالبورون والفسفور والموليبدينوم بيتحددوا بـ…",
+   "o": [
+    "Colorimetry\nالقياس اللوني",
+    "Kjeldahl\nكجدال",
+    "Flame atomic absorption\nالامتصاص الذري اللهبي",
+    "Titration with EDTA\nالمعايرة بالإيديتا"
+   ],
+   "a": 0,
+   "e": "<b>Colorimetry is used for B, P and Mo.</b><br>القياس اللوني بيُستخدم للبورون والفسفور والموليبدينوم.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 11,
+   "q": "Potassium and sodium are determined by…\nالبوتاسيوم والصوديوم بيتحددوا بـ…",
+   "o": [
+    "Flame emission spectrophotometry\nالانبعاث اللهبي الطيفي",
+    "Kjeldahl\nكجدال",
+    "Colorimetry\nالقياس اللوني",
+    "Dry ashing\nالحرق الجاف"
+   ],
+   "a": 0,
+   "e": "<b>Flame emission spectrophotometry is used for K and Na.</b><br>الانبعاث اللهبي الطيفي بيُستخدم للبوتاسيوم والصوديوم.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 11,
+   "q": "Which elements are determined by flame atomic absorption?\nأنهي عناصر بتتحدد بالامتصاص الذري اللهبي؟",
+   "o": [
+    "Ca, Cu, Fe, Mg, Mn and Zn\nالكالسيوم والنحاس والحديد والماغنسيوم والمنجنيز والزنك",
+    "N and P only\nالنيتروجين والفسفور بس",
+    "K and Na only\nالبوتاسيوم والصوديوم بس",
+    "B and Mo only\nالبورون والموليبدينوم بس"
+   ],
+   "a": 0,
+   "e": "<b>Flame atomic absorption spectrometry is used for Ca, Cu, Fe, Mg, Mn and Zn.</b><br>الامتصاص الذري اللهبي بيُستخدم للكالسيوم والنحاس والحديد والماغنسيوم والمنجنيز والزنك.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 11,
+   "q": "A critical value is…\nالقيمة الحرجة هي…",
+   "o": [
+    "The concentration below which deficiency occurs\nالتركيز اللي تحتيه بيحصل النقص",
+    "The maximum concentration before toxicity\nأعلى تركيز قبل السمية",
+    "The concentration at maximum yield\nالتركيز عند أعلى محصول",
+    "The average of all samples\nمتوسط كل العينات"
+   ],
+   "a": 0,
+   "e": "<b>A critical value is the concentration below which deficiency occurs.</b><br>القيمة الحرجة هي التركيز اللي تحتيه بيحصل النقص.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 11,
+   "q": "The transition zone corresponds to a yield reduction of…\nالمنطقة الانتقالية بتمثّل نقص في المحصول مقداره…",
+   "o": [
+    "0 to 10%\n٠ لـ١٠٪",
+    "10 to 20%\n١٠ لـ٢٠٪",
+    "50%\n٥٠٪",
+    "More than 30%\nأكتر من ٣٠٪"
+   ],
+   "a": 0,
+   "e": "<b>The transition zone is a range where a 0 to 10% reduction in yield occurs, and the 10% point is the critical value.</b><br>المنطقة الانتقالية مدى بيحصل فيه نقص محصول من ٠ لـ١٠٪، ونقطة ١٠٪ هي القيمة الحرجة.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 11,
+   "q": "Another name for the range between deficiency and sufficiency is…\nاسم تاني للمدى بين النقص والكفاية هو…",
+   "o": [
+    "Critical nutrient range\nالنطاق الغذائي الحرج",
+    "Hidden hunger\nالجوع الخفي",
+    "Toxicity level\nمستوى السمية",
+    "Sufficiency point\nنقطة الكفاية"
+   ],
+   "a": 0,
+   "e": "<b>Some authorities call it the twin transition zone, and others the critical nutrient range.</b><br>بعض المراجع بتسميه المنطقة الانتقالية المزدوجة، وآخرون النطاق الغذائي الحرج.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 11,
+   "q": "When a nutrient insufficiency occurs, visual symptoms…\nلما يحصل نقص في عنصر، الأعراض المرئية…",
+   "o": [
+    "May or may not appear, but normal development is slowed\nممكن تظهر أو لأ، لكن النمو الطبيعي بيبطأ",
+    "Always appear immediately\nبتظهر دايماً على طول",
+    "Never appear\nما بتظهرش أبداً",
+    "Only appear after harvest\nبتظهر بعد الحصاد بس"
+   ],
+   "a": 0,
+   "e": "<b>Visual symptoms may or may not appear, although normal plant development will be slowed.</b><br>الأعراض المرئية ممكن تظهر أو لأ، لكن النمو الطبيعي بيبطأ.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 11,
+   "q": "Chlorosis is caused by…\nالاصفرار سببه…",
+   "o": [
+    "Loss or lack of chlorophyll production\nفقد أو نقص إنتاج الكلوروفيل",
+    "Accumulation of anthocyanin\nتراكم الأنثوسيانين",
+    "Death of leaf margins\nموت حواف الورقة",
+    "Excess nitrogen only\nزيادة النيتروجين بس"
+   ],
+   "a": 0,
+   "e": "<b>Chlorosis is due to the loss or lack of chlorophyll production.</b><br>الاصفرار سببه فقد أو نقص إنتاج الكلوروفيل.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 11,
+   "q": "Reddish purpling of leaves is due to…\nالتلون الأرجواني المحمر للأوراق سببه…",
+   "o": [
+    "Accumulation of anthocyanin, more intense on the underside of older leaves\nتراكم الأنثوسيانين، وأشده على السطح السفلي للأوراق القديمة",
+    "Loss of chlorophyll\nفقد الكلوروفيل",
+    "Death of the whole leaf\nموت الورقة كلها",
+    "Rosetting of the leaves\nتورد الأوراق"
+   ],
+   "a": 0,
+   "e": "<b>Reddish purpling is due to anthocyanin accumulation, frequently more intense on the underside of older leaves.</b><br>التلون الأرجواني سببه تراكم الأنثوسيانين، وغالباً أشد على السطح السفلي للأوراق القديمة.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 11,
+   "q": "Necrosis usually occurs on…\nالموت الموضعي بيحصل عادةً في…",
+   "o": [
+    "The older leaves\nالأوراق القديمة",
+    "The youngest leaves only\nالأوراق الأحدث بس",
+    "The roots only\nالجذور بس",
+    "The stem only\nالساق بس"
+   ],
+   "a": 0,
+   "e": "<b>Necrosis is the death of a portion of the leaf or the whole leaf, usually occurring on the older leaves.</b><br>الموت الموضعي هو موت جزء من الورقة أو الورقة كلها، وبيحصل عادةً في الأوراق القديمة.",
+   "src": "Practical Plant Nutrition 5 — Laboratory Analysis & Critical Values"
+  },
+  {
+   "l": 12,
+   "q": "At very low nutrient concentration, the plant…\nعند تركيز منخفض جداً للعنصر، النبات…",
+   "o": [
+    "Grows weakly and shows deficiency symptoms\nبينمو بضعف وبيظهر أعراض نقص",
+    "Grows at maximum rate\nبينمو بأقصى معدل",
+    "Shows toxicity\nبيظهر سمية",
+    "Shows no change at all\nمفيش أي تغيير"
+   ],
+   "a": 0,
+   "e": "<b>If the concentration is very low, growth is weak and the plant shows deficiency symptoms.</b><br>لو التركيز منخفض جداً، النمو ضعيف والنبات بيظهر أعراض نقص.",
+   "src": "Practical Plant Nutrition 6 — Interpretation of Results"
+  },
+  {
+   "l": 12,
+   "q": "Hidden hunger means…\nالجوع الخفي معناه…",
+   "o": [
+    "No symptoms appear, but the element is not sufficient for maximum yield\nمفيش أعراض، لكن العنصر مش كفاية لأعلى محصول",
+    "Symptoms appear clearly\nالأعراض بتظهر بوضوح",
+    "The plant is dead\nالنبات ميت",
+    "The element is toxic\nالعنصر سام"
+   ],
+   "a": 0,
+   "e": "<b>In hidden hunger the symptoms do not appear, but the element is not sufficient to give maximum yield.</b><br>في الجوع الخفي الأعراض ما بتظهرش، لكن العنصر مش كفاية لأعلى محصول.",
+   "src": "Practical Plant Nutrition 6 — Interpretation of Results"
+  },
+  {
+   "l": 12,
+   "q": "At the critical concentration…\nعند التركيز الحرج…",
+   "o": [
+    "Increasing the concentration no longer increases growth\nزيادة التركيز ما بتزيدش النمو",
+    "Growth starts to fall sharply\nالنمو يبدأ يقل بشدة",
+    "Deficiency symptoms appear\nأعراض النقص تظهر",
+    "Yield becomes zero\nالمحصول يبقى صفر"
+   ],
+   "a": 0,
+   "e": "<b>The critical concentration is the limit where, if the concentration increases, growth does not increase and stays constant.</b><br>التركيز الحرج هو الحد اللي بعده زيادة التركيز ما بتزيدش النمو ويفضل ثابت.",
+   "src": "Practical Plant Nutrition 6 — Interpretation of Results"
+  },
+  {
+   "l": 12,
+   "q": "A very large element concentration leads to…\nالتركيز الكبير جداً للعنصر بيوصل لـ…",
+   "o": [
+    "Toxicity and decreased yield\nالسمية ونقص المحصول",
+    "Maximum yield\nأعلى محصول",
+    "Hidden hunger\nالجوع الخفي",
+    "Higher dry matter only\nمادة جافة أعلى بس"
+   ],
+   "a": 0,
+   "e": "<b>A very large concentration leads to toxicity of the plant and thus decreased yield.</b><br>التركيز الكبير جداً بيوصل لسمية النبات وبالتالي نقص المحصول.",
+   "src": "Practical Plant Nutrition 6 — Interpretation of Results"
+  },
+  {
+   "l": 12,
+   "q": "In the low level, the plant…\nفي المستوى المنخفض، النبات…",
+   "o": [
+    "Looks normal but responds to fertilization with that element\nشكله طبيعي لكنه بيستجيب للتسميد بالعنصر",
+    "Shows clear deficiency symptoms\nبيظهر أعراض نقص واضحة",
+    "Shows toxicity\nبيظهر سمية",
+    "Cannot be fertilized\nما ينفعش يتسمد"
+   ],
+   "a": 0,
+   "e": "<b>At the low level the plant appearance is normal, but it will respond to this element by fertilization.</b><br>في المستوى المنخفض شكل النبات طبيعي، لكنه بيستجيب للعنصر بالتسميد.",
+   "src": "Practical Plant Nutrition 6 — Interpretation of Results"
+  },
+  {
+   "l": 12,
+   "q": "In the sufficiency level…\nفي مستوى الكفاية…",
+   "o": [
+    "The concentration is sufficient to give the maximum yield\nالتركيز كافي لتحقيق أعلى محصول",
+    "The concentration is higher than normal\nالتركيز أعلى من الطبيعي",
+    "Growth is abnormal\nالنمو غير طبيعي",
+    "Symptoms of shortage appear\nأعراض النقص تظهر"
+   ],
+   "a": 0,
+   "e": "<b>At sufficiency the appearance is normal and the concentration is sufficient for maximum yield.</b><br>في الكفاية الشكل طبيعي والتركيز كافي لأعلى محصول.",
+   "src": "Practical Plant Nutrition 6 — Interpretation of Results"
+  },
+  {
+   "l": 12,
+   "q": "In the high level…\nفي المستوى المرتفع…",
+   "o": [
+    "The concentration is higher than normal with the expectation of maximum yield\nالتركيز أعلى من الطبيعي مع توقع أعلى محصول",
+    "Growth is abnormal and yield falls\nالنمو غير طبيعي والمحصول يقل",
+    "Clear deficiency symptoms appear\nأعراض نقص واضحة تظهر",
+    "The plant responds to fertilization\nالنبات يستجيب للتسميد"
+   ],
+   "a": 0,
+   "e": "<b>At the high level the appearance is normal and maximum yield is expected, but the concentration inside the plant is higher than normal.</b><br>في المرتفع الشكل طبيعي وأعلى محصول متوقع، لكن التركيز داخل النبات أعلى من الطبيعي.",
+   "src": "Practical Plant Nutrition 6 — Interpretation of Results"
+  },
+  {
+   "l": 12,
+   "q": "In the excessive level…\nفي المستوى الزائد…",
+   "o": [
+    "Growth is not normal and yield is reduced\nالنمو غير طبيعي والمحصول أقل",
+    "Growth is at maximum\nالنمو في أقصاه",
+    "The plant looks normal\nالنبات شكله طبيعي",
+    "The concentration is below normal\nالتركيز أقل من الطبيعي"
+   ],
+   "a": 0,
+   "e": "<b>At the excessive level plant growth is not normal, with disturbances in nutrition and reduced yield.</b><br>في المستوى الزائد النمو غير طبيعي، مع اضطراب في التغذية ونقص المحصول.",
+   "src": "Practical Plant Nutrition 6 — Interpretation of Results"
+  },
+  {
+   "l": 12,
+   "q": "Which order of levels is correct?\nأنهي ترتيب صحيح للمستويات؟",
+   "o": [
+    "Deficiency, low, sufficiency, high, excessive\nنقص، منخفض، كفاية، مرتفع، زائد",
+    "Low, deficiency, high, sufficiency, excessive\nمنخفض، نقص، مرتفع، كفاية، زائد",
+    "Deficiency, high, low, excessive, sufficiency\nنقص، مرتفع، منخفض، زائد، كفاية",
+    "Sufficiency, deficiency, low, excessive, high\nكفاية، نقص، منخفض، زائد، مرتفع"
+   ],
+   "a": 0,
+   "e": "<b>The levels run: deficiency, low, sufficiency, high, excessive.</b><br>المستويات بالترتيب: نقص، منخفض، كفاية، مرتفع، زائد.",
+   "src": "Practical Plant Nutrition 6 — Interpretation of Results"
+  },
+  {
+   "l": 12,
+   "q": "What happens to growth after the critical concentration?\nبيحصل إيه للنمو بعد التركيز الحرج؟",
+   "o": [
+    "It stays constant, then falls if toxicity occurs\nبيفضل ثابت، وبعدها يقل لو حصلت سمية",
+    "It keeps rising steadily\nبيفضل يزيد بانتظام",
+    "It drops immediately to zero\nبيقل فوراً للصفر",
+    "It doubles\nبيتضاعف"
+   ],
+   "a": 0,
+   "e": "<b>At the critical concentration growth stays constant, and a very large concentration leads to toxicity and decreased yield.</b><br>عند التركيز الحرج النمو يفضل ثابت، والتركيز الكبير جداً بيوصل لسمية ونقص محصول.",
+   "src": "Practical Plant Nutrition 6 — Interpretation of Results"
   }
  ],
  "pastExams": [],
