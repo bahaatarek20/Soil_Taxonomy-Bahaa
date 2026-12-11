@@ -99,6 +99,10 @@
   {
    "id": "4",
    "label": "🌾 س٤: البوتاسيوم"
+  },
+  {
+   "id": "5",
+   "label": "💧 س٥: الكالسيوم والماغنسيوم"
   }
  ],
  "quizCats": [
@@ -128,6 +132,11 @@
      "id": "s4",
      "label": "س٤",
      "filter": (q) => q.l === 4
+    },
+    {
+     "id": "s5",
+     "label": "س٥",
+     "filter": (q) => q.l === 5
     }
    ]
   }
@@ -160,6 +169,13 @@
    "title": "البوتاسيوم — Potassium",
    "desc": "عوامل إتاحة البوتاسيوم، صوره في التربة ونسب إتاحتها، طريقة خلات الأمونيوم ١ عياري، والمحاليل القياسية.",
    "go": "summary/s4"
+  },
+  {
+   "id": "s5",
+   "hz": "س٥",
+   "title": "الكالسيوم والماغنسيوم — Ca & Mg",
+   "desc": "مبدأ الإيديتا، الفرق بين pH ١٢ و pH ١٠، المحاليل والأدلة، وخطوات المعايرة والحساب.",
+   "go": "summary/s5"
   }
  ],
  "lectures": [
@@ -280,6 +296,33 @@
     {
      "title": "📋 خطوات العمل والمحاليل القياسية",
      "html": "<p class=\"sec-en\">Procedure and standard solutions</p><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Weigh accurately 20 g of soil and transfer into a shaking bottle.</div><div class=\"bi-ar\"><b>١)</b> زِن بدقة ٢٠ جم تربة وانقلها لزجاجة الرج.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Add 100 ml of 1 N ammonium acetate solution to the bottle and shake for 15 minutes.</div><div class=\"bi-ar\"><b>٢)</b> أضف ١٠٠ مل محلول خلات أمونيوم ١ عياري ورج لمدة ١٥ دقيقة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Prepare a series of K standard solutions from the stock solution of 0.005 N KCl already prepared.</div><div class=\"bi-ar\"><b>٣)</b> حضّر سلسلة محاليل بوتاسيوم قياسية من المحلول الأصلي ٠.٠٠٥ عياري KCl المجهّز.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Determine the K concentration in the extract by flame photometer.</div><div class=\"bi-ar\"><b>٤)</b> حدّد تركيز البوتاسيوم في المستخلص بالفوتومتر اللهبي.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Stock solution — KCl 0.005 N:</b> dissolve 0.3728 g of dried KCl in one litre of the extracting solution (ammonium acetate).</div><div class=\"bi-ar\"><b>المحلول الأصلي — KCl ٠.٠٠٥ عياري:</b> ذوّب ٠.٣٧٢٨ جم من KCl المجفف في لتر من محلول الاستخلاص (خلات الأمونيوم).</div></div><div class=\"def\"><div class=\"bi-en\">The standard solutions are then read and a calibration curve is drawn, plotting the instrument reading against the K concentration in ppm, and the concentration of the sample is read from that curve.</div><div class=\"bi-ar\">بعدها المحاليل القياسية بتتقرأ ويتعمل منحنى معايرة، قراءة الجهاز مقابل تركيز البوتاسيوم بالجزء في المليون، وتركيز العينة بيتقرأ من المنحنى ده.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 4</bdi> — ص ١١–١٥.</p>"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "س٥: الكالسيوم والماغنسيوم",
+   "topic": "الكالسيوم والماغنسيوم — Calcium & Magnesium by EDTA",
+   "badge": "Practical 5",
+   "badgeType": "read",
+   "quizLabel": "س٥",
+   "note": "مبدأ الإيديتا، pH ١٢ للكالسيوم و pH ١٠ للاتنين مع بعض، المحاليل والأدلة، وخطوات المعايرة والحساب.",
+   "sections": [
+    {
+     "title": "🎯 المبدأ: الإيديتا وتقدير الكالسيوم والماغنسيوم",
+     "html": "<p class=\"sec-en\">Principle of the EDTA determination</p><div class=\"def\"><div class=\"bi-en\">EDTA-disodium salt solution is used to chelate Ca and Mg.</div><div class=\"bi-ar\">محلول ملح ثنائي الصوديوم للإيديتا (EDTA) بيُستخدم لعمل مخلب (Chelate) للكالسيوم والماغنسيوم.</div></div><div class=\"def\"><div class=\"bi-en\">Calcium is separately estimated by the versenate method using ammonium purpurate (Murexide) indicator.</div><div class=\"bi-ar\">الكالسيوم بيتقدّر لوحده بطريقة الفرسينات باستخدام دليل أمونيوم بيربيورات (موريكسيد).</div></div><div class=\"def\"><div class=\"bi-en\">Thus Mg can be obtained by deduction of Ca from the Ca + Mg content.</div><div class=\"bi-ar\">وبكده الماغنسيوم بيتحسب بالفرق: نطرح الكالسيوم من محتوى الكالسيوم + الماغنسيوم.</div></div><div class=\"def\"><div class=\"bi-en\">Both cations can also be estimated by atomic absorption spectrophotometer.</div><div class=\"bi-ar\">الاتنين كمان ممكن يتقدّروا بجهاز الامتصاص الذري (Atomic absorption spectrophotometer).</div></div><div class=\"def\"><div class=\"bi-en\">Calcium is determined at pH 12, where magnesium is quantitatively precipitated as the hydroxide and will not react with EDTA.</div><div class=\"bi-ar\">الكالسيوم بيتقدّر على pH ١٢، وعندها الماغنسيوم بيترسّب كمياً كهيدروكسيد ومابيتفاعلش مع الإيديتا.</div></div><div class=\"def\"><div class=\"bi-en\">Calcium and magnesium are determined together at pH 10, where both Ca and Mg are titrated, so the end point volume along with the EDTA concentration gives the sum of the number of moles of calcium and magnesium.</div><div class=\"bi-ar\">الكالسيوم والماغنسيوم بيتقدّروا مع بعض على pH ١٠، وعندها الاتنين بيتعايروا، فحجم نقطة النهاية مع تركيز الإيديتا بيدّي مجموع مولات الكالسيوم والماغنسيوم.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 5</bdi> — ص ٣–٥.</p>"
+    },
+    {
+     "title": "⚗️ المحاليل والأدلة",
+     "html": "<p class=\"sec-en\">Reagents and indicators</p><div class=\"tbl-scroll\"><table class=\"tbl\"><thead><tr><th>Reagent / المحلول</th><th>Role / الدور</th></tr></thead><tbody><tr><td>A. Buffer solution (NH₄Cl–NH₄OH)<br>محلول منظم</td><td><div class=\"bi-en\">Keeps the titration at the alkaline pH needed for Ca + Mg.</div><div class=\"bi-ar\">بيحافظ على الـ pH القلوي اللازم لمعايرة الكالسيوم والماغنسيوم مع بعض.</div></td></tr><tr><td>B. Eriochrome black indicator<br>دليل إيريوكروم أسود</td><td><div class=\"bi-en\">Indicator for the Ca + Mg titration.</div><div class=\"bi-ar\">الدليل المستخدم في معايرة الكالسيوم والماغنسيوم مع بعض.</div></td></tr><tr><td>C. EDTA, 0.01 N<br>إيديتا ٠.٠١ عياري</td><td><div class=\"bi-en\">The titrant that chelates Ca and Mg.</div><div class=\"bi-ar\">محلول المعايرة اللي بيعمل مخلب للكالسيوم والماغنسيوم.</div></td></tr><tr><td>D. NaOH, 2 N<br>هيدروكسيد صوديوم ٢ عياري</td><td><div class=\"bi-en\">Raises the pH to 12 so Mg precipitates and only Ca is titrated.</div><div class=\"bi-ar\">بيرفع الـ pH لـ١٢ عشان الماغنسيوم يترسّب والكالسيوم بس هو اللي بيتعاير.</div></td></tr><tr><td>E. Ammonium purpurate (Murexide)<br>أمونيوم بيربيورات (موريكسيد)</td><td><div class=\"bi-en\">Indicator for the calcium titration.</div><div class=\"bi-ar\">الدليل المستخدم في معايرة الكالسيوم.</div></td></tr><tr><td>F. Standard stock calcium chloride, 0.01 N<br>كلوريد كالسيوم قياسي ٠.٠١ عياري</td><td><div class=\"bi-en\">Standard solution used with the titration.</div><div class=\"bi-ar\">المحلول القياسي المستخدم مع المعايرة.</div></td></tr></tbody></table></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 5</bdi> — ص ٦.</p>"
+    },
+    {
+     "title": "📋 خطوات العمل: الكالسيوم لوحده",
+     "html": "<p class=\"sec-en\">Procedure A — calcium</p><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Pipette a suitable aliquot of soil solution (10 ml) into a 250-ml Erlenmeyer flask.</div><div class=\"bi-ar\"><b>١)</b> اسحب حجم مناسب من محلول التربة (١٠ مل) في دورق إرلنماير ٢٥٠ مل.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Add 2–3 ml of 2 N NaOH solution, and about 50 mg ammonium purpurate indicator (Murexide).</div><div class=\"bi-ar\"><b>٢)</b> أضف ٢–٣ مل هيدروكسيد صوديوم ٢ عياري، وحوالي ٥٠ مجم دليل أمونيوم بيربيورات (موريكسيد).</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Titrate with 0.01 N EDTA. The colour changes from red to lavender or purple.</div><div class=\"bi-ar\"><b>٣)</b> عاير بـ٠.٠١ عياري إيديتا. اللون بيتغير من أحمر إلى بنفسجي فاتح أو بنفسجي.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 5</bdi> — ص ٧.</p>"
+    },
+    {
+     "title": "📋 خطوات العمل: الكالسيوم والماغنسيوم مع بعض",
+     "html": "<p class=\"sec-en\">Procedure B — Ca + Mg</p><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Pipette a suitable aliquot of soil solution (10 ml) into a 250-ml Erlenmeyer flask.</div><div class=\"bi-ar\"><b>١)</b> اسحب حجم مناسب من محلول التربة (١٠ مل) في دورق إرلنماير ٢٥٠ مل.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Add 3–5 ml buffer solution.</div><div class=\"bi-ar\"><b>٢)</b> أضف ٣–٥ مل محلول منظم.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Add a few drops of eriochrome black indicator.</div><div class=\"bi-ar\"><b>٣)</b> أضف كام نقطة من دليل إيريوكروم أسود.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Titrate with 0.01 N EDTA until the colour changes from purple to blue.</div><div class=\"bi-ar\"><b>٤)</b> عاير بـ٠.٠١ عياري إيديتا لحد ما اللون يتغير من بنفسجي إلى أزرق.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Calculation:</b> Ca (meq/L) = (V₁ × N × 1000) ÷ V, where V₁ is the volume of EDTA titrated for the sample (ml), N is the normality of the EDTA solution, and V is the volume of soil solution used (ml).</div><div class=\"bi-ar\"><b>الحساب:</b> الكالسيوم (مللي مكافئ/لتر) = (V₁ × العيارية × ١٠٠٠) ÷ V، حيث V₁ حجم الإيديتا المستهلك في المعايرة (مل)، والعيارية هي عيارية محلول الإيديتا، وV حجم محلول التربة المستخدم (مل).</div></div><div class=\"def\"><div class=\"bi-en\">Magnesium is then obtained by subtracting the calcium result from the Ca + Mg result.</div><div class=\"bi-ar\">وبعدها الماغنسيوم بيتحسب بطرح نتيجة الكالسيوم من نتيجة الكالسيوم + الماغنسيوم.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 5</bdi> — ص ٨ و٩.</p>"
     }
    ]
   }
@@ -607,6 +650,66 @@
    "l": 4,
    "f": "K stock solution\nالمحلول الأصلي للبوتاسيوم",
    "b": "<b>0.3728 g of dried KCl dissolved in one litre of the ammonium acetate extracting solution gives 0.005 N KCl.</b><br>٠.٣٧٢٨ جم KCl مجفف في لتر من محلول خلات الأمونيوم بيدّي KCl ٠.٠٠٥ عياري."
+  },
+  {
+   "l": 5,
+   "f": "EDTA and Ca/Mg\nالإيديتا والكالسيوم والماغنسيوم",
+   "b": "<b>EDTA-disodium salt solution is used to chelate Ca and Mg.</b><br>محلول ملح ثنائي الصوديوم للإيديتا بيُستخدم لعمل مخلب للكالسيوم والماغنسيوم."
+  },
+  {
+   "l": 5,
+   "f": "Calcium alone — method\nالكالسيوم لوحده — الطريقة",
+   "b": "<b>The versenate method with ammonium purpurate (Murexide) indicator.</b><br>طريقة الفرسينات باستخدام دليل أمونيوم بيربيورات (موريكسيد)."
+  },
+  {
+   "l": 5,
+   "f": "How Mg is obtained\nإزاي بنحصل على الماغنسيوم",
+   "b": "<b>By deduction: Mg = (Ca + Mg) − Ca.</b><br>بالفرق: الماغنسيوم = (كالسيوم + ماغنسيوم) − كالسيوم."
+  },
+  {
+   "l": 5,
+   "f": "Alternative instrument\nجهاز بديل",
+   "b": "<b>Both cations can also be estimated by atomic absorption spectrophotometer.</b><br>الاتنين كمان ممكن يتقدّروا بجهاز الامتصاص الذري."
+  },
+  {
+   "l": 5,
+   "f": "Why pH 12 for calcium?\nليه pH ١٢ للكالسيوم؟",
+   "b": "<b>At pH 12 magnesium is quantitatively precipitated as the hydroxide and does not react with EDTA, so only Ca is titrated.</b><br>على pH ١٢ الماغنسيوم بيترسّب كمياً كهيدروكسيد ومابيتفاعلش مع الإيديتا، فالكالسيوم بس هو اللي بيتعاير."
+  },
+  {
+   "l": 5,
+   "f": "Why pH 10 for Ca + Mg?\nليه pH ١٠ للكالسيوم والماغنسيوم؟",
+   "b": "<b>At pH 10 both Ca and Mg are titrated, so the end point volume with the EDTA concentration gives the sum of moles of Ca and Mg.</b><br>على pH ١٠ الاتنين بيتعايروا، فحجم نقطة النهاية مع تركيز الإيديتا بيدّي مجموع مولات الكالسيوم والماغنسيوم."
+  },
+  {
+   "l": 5,
+   "f": "Buffer solution\nالمحلول المنظم",
+   "b": "<b>NH₄Cl–NH₄OH buffer, used in the Ca + Mg titration.</b><br>محلول منظم NH₄Cl–NH₄OH، بيُستخدم في معايرة الكالسيوم والماغنسيوم."
+  },
+  {
+   "l": 5,
+   "f": "Eriochrome black\nإيريوكروم أسود",
+   "b": "<b>The indicator used for the Ca + Mg titration, purple to blue end point.</b><br>الدليل المستخدم في معايرة الكالسيوم والماغنسيوم، ونهاية المعايرة من بنفسجي لأزرق."
+  },
+  {
+   "l": 5,
+   "f": "Murexide indicator\nدليل الموريكسيد",
+   "b": "<b>Ammonium purpurate, the indicator used for calcium alone; the colour changes from red to lavender or purple.</b><br>أمونيوم بيربيورات، الدليل المستخدم للكالسيوم لوحده، واللون بيتغير من أحمر لبنفسجي فاتح أو بنفسجي."
+  },
+  {
+   "l": 5,
+   "f": "NaOH in the Ca titration\nهيدروكسيد الصوديوم في معايرة الكالسيوم",
+   "b": "<b>2–3 ml of 2 N NaOH with about 50 mg Murexide, then titration with 0.01 N EDTA.</b><br>٢–٣ مل هيدروكسيد صوديوم ٢ عياري مع حوالي ٥٠ مجم موريكسيد، وبعدها معايرة بـ٠.٠١ عياري إيديتا."
+  },
+  {
+   "l": 5,
+   "f": "Ca + Mg titration steps\nخطوات معايرة الكالسيوم والماغنسيوم",
+   "b": "<b>10 ml soil solution + 3–5 ml buffer + a few drops eriochrome black, titrated with 0.01 N EDTA to a blue end point.</b><br>١٠ مل محلول تربة + ٣–٥ مل منظم + كام نقطة إيريوكروم أسود، ومعايرة بـ٠.٠١ عياري إيديتا لحد نهاية زرقاء."
+  },
+  {
+   "l": 5,
+   "f": "Ca calculation\nحساب الكالسيوم",
+   "b": "<b>Ca (meq/L) = (V₁ × N × 1000) ÷ V, with V₁ the EDTA volume, N its normality and V the soil solution volume.</b><br>الكالسيوم (مللي مكافئ/لتر) = (V₁ × العيارية × ١٠٠٠) ÷ V، وV₁ حجم الإيديتا والعيارية عياريتها وV حجم محلول التربة."
   }
  ],
  "questions": [
@@ -1207,6 +1310,136 @@
    "a": 0,
    "e": "<b>K concentration in the extract is determined by flame photometer, and the calibration curve converts the reading to ppm.</b><br>تركيز البوتاسيوم بيتحدد بالفوتومتر اللهبي، ومنحنى المعايرة بيحوّل القراءة لجزء في المليون.",
    "src": "ASS 418 — Practical 4: Potassium"
+  },
+  {
+   "l": 5,
+   "q": "EDTA-disodium salt is used to…\nملح الإيديتا ثنائي الصوديوم بيُستخدم عشان…",
+   "o": [
+    "Chelate Ca and Mg\nيعمل مخلب للكالسيوم والماغنسيوم",
+    "Precipitate chloride\nيرسّب الكلوريد",
+    "Oxidize organic matter\nيأكسد المادة العضوية",
+    "Measure soil pH\nيقيس pH التربة"
+   ],
+   "a": 0,
+   "e": "<b>EDTA-disodium salt solution chelates Ca and Mg so they can be titrated.</b><br>محلول الإيديتا بيعمل مخلب للكالسيوم والماغنسيوم عشان يتعايروا.",
+   "src": "ASS 418 — Practical 5: Calcium & Magnesium"
+  },
+  {
+   "l": 5,
+   "q": "Calcium alone is estimated by the versenate method using…\nالكالسيوم لوحده بيتقدّر بطريقة الفرسينات باستخدام…",
+   "o": [
+    "Ammonium purpurate (Murexide)\nأمونيوم بيربيورات (موريكسيد)",
+    "Eriochrome black\nإيريوكروم أسود",
+    "Potassium chromate\nكرومات بوتاسيوم",
+    "Stannous chloride\nكلوريد القصديروز"
+   ],
+   "a": 0,
+   "e": "<b>Calcium is estimated separately by the versenate method with ammonium purpurate (Murexide) indicator.</b><br>الكالسيوم بيتقدّر لوحده بطريقة الفرسينات بدليل أمونيوم بيربيورات (موريكسيد).",
+   "src": "ASS 418 — Practical 5: Calcium & Magnesium"
+  },
+  {
+   "l": 5,
+   "q": "Magnesium is obtained by…\nالماغنسيوم بيتحصل عليه بـ…",
+   "o": [
+    "Deduction: Mg = (Ca + Mg) − Ca\nالفرق: الماغنسيوم = (كالسيوم + ماغنسيوم) − كالسيوم",
+    "A separate EDTA titration at pH 12\nمعايرة إيديتا لوحدها على pH ١٢",
+    "Precipitation with silver nitrate\nترسيب بنترات الفضة",
+    "Reading on a flame photometer\nقراءة على الفوتومتر اللهبي"
+   ],
+   "a": 0,
+   "e": "<b>Mg can be obtained by deduction of Ca from the Ca + Mg content.</b><br>الماغنسيوم بيتحسب بطرح الكالسيوم من محتوى الكالسيوم + الماغنسيوم.",
+   "src": "ASS 418 — Practical 5: Calcium & Magnesium"
+  },
+  {
+   "l": 5,
+   "q": "Why is calcium titrated at pH 12?\nليه الكالسيوم بيتعاير على pH ١٢؟",
+   "o": [
+    "Because Mg precipitates as the hydroxide and does not react with EDTA\nلأن الماغنسيوم بيترسّب كهيدروكسيد ومابيتفاعلش مع الإيديتا",
+    "Because EDTA works only in acid\nلأن الإيديتا بتشتغل في الوسط الحامضي بس",
+    "To precipitate calcium instead\nعشان يترسّب الكالسيوم بدل الماغنسيوم",
+    "To change the indicator colour\nعشان لون الدليل يتغير"
+   ],
+   "a": 0,
+   "e": "<b>At pH 12 magnesium is quantitatively precipitated as the hydroxide and will not react with EDTA, so only calcium is titrated.</b><br>على pH ١٢ الماغنسيوم بيترسّب كمياً كهيدروكسيد ومابيتفاعلش مع الإيديتا، فالكالسيوم بس بيتعاير.",
+   "src": "ASS 418 — Practical 5: Calcium & Magnesium"
+  },
+  {
+   "l": 5,
+   "q": "At pH 10, the EDTA end point volume gives…\nعلى pH ١٠، حجم نهاية معايرة الإيديتا بيدّي…",
+   "o": [
+    "The sum of the moles of Ca and Mg\nمجموع مولات الكالسيوم والماغنسيوم",
+    "The moles of calcium only\nمولات الكالسيوم بس",
+    "The chloride content\nمحتوى الكلوريد",
+    "The soil pH\npH التربة"
+   ],
+   "a": 0,
+   "e": "<b>At pH 10 both Ca and Mg are titrated, so the volume with the EDTA concentration gives the sum of the moles of calcium and magnesium.</b><br>على pH ١٠ الاتنين بيتعايروا، فالحجم مع تركيز الإيديتا بيدّي مجموع مولات الكالسيوم والماغنسيوم.",
+   "src": "ASS 418 — Practical 5: Calcium & Magnesium"
+  },
+  {
+   "l": 5,
+   "q": "Which indicator is used for the Ca + Mg titration?\nأنهي دليل بيُستخدم في معايرة الكالسيوم والماغنسيوم؟",
+   "o": [
+    "Eriochrome black\nإيريوكروم أسود",
+    "Murexide\nموريكسيد",
+    "Potassium chromate\nكرومات بوتاسيوم",
+    "Starch\nنشا"
+   ],
+   "a": 0,
+   "e": "<b>Eriochrome black is the indicator for the Ca + Mg titration, with a purple to blue end point.</b><br>إيريوكروم أسود هو دليل معايرة الكالسيوم والماغنسيوم، ونهاية المعايرة من بنفسجي لأزرق.",
+   "src": "ASS 418 — Practical 5: Calcium & Magnesium"
+  },
+  {
+   "l": 5,
+   "q": "In the calcium procedure, what is added before titrating?\nفي طريقة الكالسيوم، بيتضاف إيه قبل المعايرة؟",
+   "o": [
+    "2–3 ml of 2 N NaOH and about 50 mg Murexide\n٢–٣ مل هيدروكسيد صوديوم ٢ عياري وحوالي ٥٠ مجم موريكسيد",
+    "3–5 ml buffer and eriochrome black\n٣–٥ مل منظم وإيريوكروم أسود",
+    "5 ml ammonium molybdate\n٥ مل موليبدات أمونيوم",
+    "1 ml of 5 N H₂SO₄\n١ مل حمض كبريتريک ٥ عياري"
+   ],
+   "a": 0,
+   "e": "<b>The calcium procedure adds 2–3 ml of 2 N NaOH and about 50 mg Murexide, then titrates with 0.01 N EDTA from red to lavender or purple.</b><br>طريقة الكالسيوم بتضيف ٢–٣ مل هيدروكسيد صوديوم ٢ عياري وحوالي ٥٠ مجم موريكسيد، وبعدها معايرة بـ٠.٠١ إيديتا من أحمر لبنفسجي.",
+   "src": "ASS 418 — Practical 5: Calcium & Magnesium"
+  },
+  {
+   "l": 5,
+   "q": "The colour at the end point of the Ca + Mg titration changes from…\nلون نهاية معايرة الكالسيوم والماغنسيوم بيتغير من…",
+   "o": [
+    "Purple to blue\nبنفسجي إلى أزرق",
+    "Red to lavender\nأحمر إلى بنفسجي فاتح",
+    "Yellow to orange\nأصفر إلى برتقالي",
+    "Colourless to pink\nعديم اللون إلى وردي"
+   ],
+   "a": 0,
+   "e": "<b>In the Ca + Mg procedure the colour changes from purple to blue; in the calcium procedure it is red to lavender or purple.</b><br>في معايرة الكالسيوم والماغنسيوم اللون من بنفسجي لأزرق، وفي معايرة الكالسيوم من أحمر لبنفسجي فاتح أو بنفسجي.",
+   "src": "ASS 418 — Practical 5: Calcium & Magnesium"
+  },
+  {
+   "l": 5,
+   "q": "If V₁ = 4.2 ml of 0.01 N EDTA is used for a 10 ml soil solution, Ca (meq/L) equals…\nلو استُخدم ٤.٢ مل إيديتا ٠.٠١ عياري لعينة ١٠ مل، الكالسيوم (مللي مكافئ/لتر) يساوي…",
+   "o": [
+    "4.2\n٤.٢",
+    "0.42\n٠.٤٢",
+    "42\n٤٢",
+    "2.1\n٢.١"
+   ],
+   "a": 0,
+   "e": "<b>Ca = (V₁ × N × 1000) ÷ V = (4.2 × 0.01 × 1000) ÷ 10 = 4.2 meq/L.</b><br>الكالسيوم = (٤.٢ × ٠.٠١ × ١٠٠٠) ÷ ١٠ = ٤.٢ مللي مكافئ/لتر.",
+   "src": "ASS 418 — Practical 5: Calcium & Magnesium"
+  },
+  {
+   "l": 5,
+   "q": "Besides titration, both cations can be estimated by…\nغير المعايرة، الاتنين ممكن يتقدّروا بـ…",
+   "o": [
+    "Atomic absorption spectrophotometer\nجهاز الامتصاص الذري",
+    "Flame photometer only\nالفوتومتر اللهبي بس",
+    "Conductivity bridge\nقنطرة توصيلية",
+    "pH meter\nجهاز pH"
+   ],
+   "a": 0,
+   "e": "<b>Both cations can also be estimated by atomic absorption spectrophotometer.</b><br>الاتنين كمان ممكن يتقدّروا بجهاز الامتصاص الذري.",
+   "src": "ASS 418 — Practical 5: Calcium & Magnesium"
   }
  ],
  "pastExams": [],
