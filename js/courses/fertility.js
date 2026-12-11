@@ -79,8 +79,8 @@
   }
  ],
  "bedrock": {
-  "todo": "ابدأ بس١ (أخذ عينات التربة)، وبعدها س٢ الاستخلاص و pH و EC، وبعدها الفسفور.",
-  "done": "قفّلت سكاشن التربة الستة."
+  "todo": "سكاشن التربة خلصت. الباقي س٧–س١٢ سكاشن النبات (تحليل النبات).",
+  "done": "قفّلت سكاشن التربة الستة ✅"
  },
  "capsuleNote": "خصوبة ASS 418: امتحان الأربع ١٦ ديسمبر ١:٤٥ ظهراً (نظري + عملي). س١ وس٢ نازلين، والباقي بينزل ورا بعضه.",
  "cardFilters": [
@@ -103,6 +103,10 @@
   {
    "id": "5",
    "label": "💧 س٥: الكالسيوم والماغنسيوم"
+  },
+  {
+   "id": "6",
+   "label": "🧂 س٦: الكلوريد"
   }
  ],
  "quizCats": [
@@ -137,6 +141,11 @@
      "id": "s5",
      "label": "س٥",
      "filter": (q) => q.l === 5
+    },
+    {
+     "id": "s6",
+     "label": "س٦",
+     "filter": (q) => q.l === 6
     }
    ]
   }
@@ -176,6 +185,13 @@
    "title": "الكالسيوم والماغنسيوم — Ca & Mg",
    "desc": "مبدأ الإيديتا، الفرق بين pH ١٢ و pH ١٠، المحاليل والأدلة، وخطوات المعايرة والحساب.",
    "go": "summary/s5"
+  },
+  {
+   "id": "s6",
+   "hz": "س٦",
+   "title": "الكلوريد — Chloride",
+   "desc": "الكلوريد في مستخلص التشبع، معايرة نترات الفضة، البلانك، ومعايرة المحلول والحساب.",
+   "go": "summary/s6"
   }
  ],
  "lectures": [
@@ -323,6 +339,29 @@
     {
      "title": "📋 خطوات العمل: الكالسيوم والماغنسيوم مع بعض",
      "html": "<p class=\"sec-en\">Procedure B — Ca + Mg</p><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Pipette a suitable aliquot of soil solution (10 ml) into a 250-ml Erlenmeyer flask.</div><div class=\"bi-ar\"><b>١)</b> اسحب حجم مناسب من محلول التربة (١٠ مل) في دورق إرلنماير ٢٥٠ مل.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Add 3–5 ml buffer solution.</div><div class=\"bi-ar\"><b>٢)</b> أضف ٣–٥ مل محلول منظم.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Add a few drops of eriochrome black indicator.</div><div class=\"bi-ar\"><b>٣)</b> أضف كام نقطة من دليل إيريوكروم أسود.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Titrate with 0.01 N EDTA until the colour changes from purple to blue.</div><div class=\"bi-ar\"><b>٤)</b> عاير بـ٠.٠١ عياري إيديتا لحد ما اللون يتغير من بنفسجي إلى أزرق.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Calculation:</b> Ca (meq/L) = (V₁ × N × 1000) ÷ V, where V₁ is the volume of EDTA titrated for the sample (ml), N is the normality of the EDTA solution, and V is the volume of soil solution used (ml).</div><div class=\"bi-ar\"><b>الحساب:</b> الكالسيوم (مللي مكافئ/لتر) = (V₁ × العيارية × ١٠٠٠) ÷ V، حيث V₁ حجم الإيديتا المستهلك في المعايرة (مل)، والعيارية هي عيارية محلول الإيديتا، وV حجم محلول التربة المستخدم (مل).</div></div><div class=\"def\"><div class=\"bi-en\">Magnesium is then obtained by subtracting the calcium result from the Ca + Mg result.</div><div class=\"bi-ar\">وبعدها الماغنسيوم بيتحسب بطرح نتيجة الكالسيوم من نتيجة الكالسيوم + الماغنسيوم.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 5</bdi> — ص ٨ و٩.</p>"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "س٦: الكلوريد",
+   "topic": "الكلوريد — Determination of Chloride",
+   "badge": "Practical 6",
+   "badgeType": "read",
+   "quizLabel": "س٦",
+   "note": "الكلوريد في مستخلص التشبع، معايرة نترات الفضة وكرومات البوتاسيوم، البلانك، ومعايرة المحلول والحساب.",
+   "sections": [
+    {
+     "title": "🎯 المبدأ والاستخلاص",
+     "html": "<p class=\"sec-en\">Principle and extraction</p><div class=\"def\"><div class=\"bi-en\">Soluble chloride (Cl) is obtained in the saturation extract, and its concentration in the extract is determined by silver nitrate titration.</div><div class=\"bi-ar\">الكلوريد الذائب (Cl) بيتحصل عليه في مستخلص التشبع، وتركيزه في المستخلص بيتحدد بمعايرة نترات الفضة.</div></div><div class=\"def\"><div class=\"bi-en\">This method quantifies the concentration of Cl (meq/L) in the saturation paste extract.</div><div class=\"bi-ar\">الطريقة دي بتقدّر تركيز الكلوريد (مللي مكافئ/لتر) في مستخلص العجينة المشبعة.</div></div><div class=\"def\"><div class=\"bi-en\">Chloride may also be determined using an anion selective electrode (potentiometric).</div><div class=\"bi-ar\">الكلوريد ممكن كمان يتحدد باستخدام قطب انتقائي للأنيونات (طريقة جهدية).</div></div><div class=\"def\"><div class=\"bi-en\">Soluble Cl is obtained in a water extract from a saturated paste, as for the pH and EC determinations.</div><div class=\"bi-ar\">الكلوريد الذائب بيتحصل عليه في مستخلص مائي من العجينة المشبعة، زي ما بنعمل في قياس pH و EC.</div></div><div class=\"def\"><div class=\"bi-en\">The suspension is filtered using Whatman No.1 filter paper to exclude any soil particles.</div><div class=\"bi-ar\">المعلّق بيترشّح بورق ترشيح واتمان رقم ١ عشان نستبعد أي حبيبات تربة.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 6</bdi> — ص ٣–٦.</p>"
+    },
+    {
+     "title": "⚗️ المحاليل",
+     "html": "<p class=\"sec-en\">Reagents</p><div class=\"def\"><div class=\"bi-en\"><b>A. Potassium chromate (K₂CrO₄), 5% in water:</b> dissolve 5 g K₂CrO₄ in 50 mL DI water; add dropwise 1 N silver nitrate (AgNO₃) until a slight permanent red precipitate is formed; filter and bring to 100-mL volume with DI water.</div><div class=\"bi-ar\"><b>أ. كرومات البوتاسيوم ٥٪ في الماء:</b> ذوّب ٥ جم K₂CrO₄ في ٥٠ مل ماء منزوع الأيونات، أضف نقطة بنقطة نترات فضة ١ عياري لحد ما يتكوّن راسب أحمر خفيف ثابت، رشّح وكمّل الحجم لـ١٠٠ مل بماء منزوع الأيونات.</div></div><div class=\"def\"><div class=\"bi-en\"><b>B. Silver nitrate (AgNO₃), 0.01 N:</b> dry 3–4 g AgNO₃ in an oven at 105 °C for 2 hours, cool in a desiccator and store in a tightly stoppered bottle; dissolve 1.696 g of the dried AgNO₃ in DI water and bring to 1-L volume.</div><div class=\"bi-ar\"><b>ب. نترات الفضة ٠.٠١ عياري:</b> جفّف ٣–٤ جم AgNO₃ في فرن على ١٠٥ °م لمدة ساعتين، برّدها في مجفف واحفظها في زجاجة مقفولة بإحكام؛ ذوّب ١.٦٩٦ جم من AgNO₃ المجفف في ماء منزوع الأيونات وكمّل لـ١ لتر.</div></div><div class=\"def\"><div class=\"bi-en\"><b>C. Sodium chloride (NaCl), 0.01 N:</b> dry 2–3 g NaCl in an oven at 110 °C for 3 hours, cool in a desiccator and store in a tightly stoppered bottle; dissolve 0.585 g of the dried NaCl in DI water and bring to 1-L volume.</div><div class=\"bi-ar\"><b>ج. كلوريد الصوديوم ٠.٠١ عياري:</b> جفّف ٢–٣ جم NaCl في فرن على ١١٠ °م لمدة ٣ ساعات، برّدها في مجفف واحفظها في زجاجة مقفولة؛ ذوّب ٠.٥٨٥ جم من NaCl المجفف في ماء منزوع الأيونات وكمّل لـ١ لتر.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 6</bdi> — ص ٤ و٥.</p>"
+    },
+    {
+     "title": "📋 القياس والمعايرة والحساب",
+     "html": "<p class=\"sec-en\">Measurement, standardization and calculation</p><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Pipette 5–10 mL of the soil saturation extract into a wide-mouth Erlenmeyer flask (150 mL).</div><div class=\"bi-ar\"><b>١)</b> اسحب ٥–١٠ مل من مستخلص تشبع التربة في دورق إرلنماير واسع الفوهة (١٥٠ مل).</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Add 4 drops of 5% K₂CrO₄ solution.</div><div class=\"bi-ar\"><b>٢)</b> أضف ٤ نقط من محلول كرومات البوتاسيوم ٥٪.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Titrate against 0.01 N AgNO₃ until a permanent reddish-brown colour appears.</div><div class=\"bi-ar\"><b>٣)</b> عاير بـ٠.٠١ عياري نترات فضة لحد ما يظهر لون بني محمر ثابت.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Always run two blanks containing all reagents but no soil, and treat them in exactly the same way as the samples.</div><div class=\"bi-ar\"><b>٤)</b> شغّل دايماً بلانكين فيه كل المحاليل من غير تربة، وعاملهم بنفس طريقة العينات بالظبط.</div></div><div class=\"def\"><div class=\"bi-en\"><b>5.</b> Subtract the blank titration reading from the readings for all samples.</div><div class=\"bi-ar\"><b>٥)</b> اطرح قراءة معايرة البلانك من قراءات كل العينات.</div></div><div class=\"def\"><div class=\"bi-en\"><b>6.</b> To standardize the AgNO₃: pipette 10 mL of 0.01 N NaCl, add 4 drops of 5% K₂CrO₄, titrate against 0.01 N AgNO₃ to the permanent reddish-brown colour, take the reading and calculate the AgNO₃ normality.</div><div class=\"bi-ar\"><b>٦)</b> لمعايرة تركيز نترات الفضة: اسحب ١٠ مل من NaCl ٠.٠١ عياري، أضف ٤ نقط كرومات ٥٪، عاير بـ AgNO₃ ٠.٠١ عياري لحد اللون البني المحمر الثابت، وخد القراءة واحسب عيارية نترات الفضة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Calculation:</b> Cl (meq/L) = ((V − B) × N × 1000) ÷ V₁, where V is the volume of 0.01 N AgNO₃ titrated for the sample (mL), B is the blank titration volume (mL), V₁ is the volume of extract used for titration (mL), and N is the normality of the AgNO₃ solution.</div><div class=\"bi-ar\"><b>الحساب:</b> الكلوريد (مللي مكافئ/لتر) = ((V − B) × العيارية × ١٠٠٠) ÷ V₁، حيث V حجم نترات الفضة ٠.٠١ عياري المستهلك للعينة (مل)، وB حجم معايرة البلانك (مل)، وV₁ حجم المستخلص المستخدم في المعايرة (مل)، والعيارية هي عيارية محلول نترات الفضة.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 6</bdi> — ص ٧–١٠.</p>"
     }
    ]
   }
@@ -710,6 +749,61 @@
    "l": 5,
    "f": "Ca calculation\nحساب الكالسيوم",
    "b": "<b>Ca (meq/L) = (V₁ × N × 1000) ÷ V, with V₁ the EDTA volume, N its normality and V the soil solution volume.</b><br>الكالسيوم (مللي مكافئ/لتر) = (V₁ × العيارية × ١٠٠٠) ÷ V، وV₁ حجم الإيديتا والعيارية عياريتها وV حجم محلول التربة."
+  },
+  {
+   "l": 6,
+   "f": "Soluble chloride — where?\nالكلوريد الذائب — فين؟",
+   "b": "<b>Obtained in the saturation extract, as for pH and EC.</b><br>بيتحصل عليه في مستخلص التشبع، زي ما بنعمل في pH و EC."
+  },
+  {
+   "l": 6,
+   "f": "Chloride determination method\nطريقة تقدير الكلوريد",
+   "b": "<b>Silver nitrate titration, which quantifies Cl in meq/L in the saturation paste extract.</b><br>معايرة نترات الفضة، وبتقدّر الكلوريد بالمللي مكافئ/لتر في مستخلص العجينة المشبعة."
+  },
+  {
+   "l": 6,
+   "f": "Alternative to titration\nبديل المعايرة",
+   "b": "<b>An anion selective electrode (potentiometric method).</b><br>قطب انتقائي للأنيونات (طريقة جهدية)."
+  },
+  {
+   "l": 6,
+   "f": "Filtering the extract\nترشيح المستخلص",
+   "b": "<b>Through Whatman No.1 filter paper to exclude any soil particles.</b><br>بورق ترشيح واتمان رقم ١ عشان نستبعد حبيبات التربة."
+  },
+  {
+   "l": 6,
+   "f": "Potassium chromate reagent\nمحلول كرومات البوتاسيوم",
+   "b": "<b>5 g K₂CrO₄ in 50 mL DI water, cleared with 1 N AgNO₃ until a slight permanent red precipitate, filtered and made to 100 mL.</b><br>٥ جم K₂CrO₄ في ٥٠ مل ماء منزوع الأيونات، بيتصفّى بنترات فضة ١ عياري لحد راسب أحمر خفيف ثابت، يترشّح ويكمّل لـ١٠٠ مل."
+  },
+  {
+   "l": 6,
+   "f": "Silver nitrate 0.01 N\nنترات الفضة ٠.٠١ عياري",
+   "b": "<b>Dry 3–4 g AgNO₃ at 105 °C for 2 hours, then dissolve 1.696 g of the dried salt and bring to 1 L.</b><br>جفّف ٣–٤ جم AgNO₃ على ١٠٥ °م لمدة ساعتين، وبعدها ذوّب ١.٦٩٦ جم من الملح المجفف وكمّل لـ١ لتر."
+  },
+  {
+   "l": 6,
+   "f": "Sodium chloride 0.01 N\nكلوريد الصوديوم ٠.٠١ عياري",
+   "b": "<b>Dry 2–3 g NaCl at 110 °C for 3 hours, then dissolve 0.585 g of the dried salt and bring to 1 L.</b><br>جفّف ٢–٣ جم NaCl على ١١٠ °م لمدة ٣ ساعات، وبعدها ذوّب ٠.٥٨٥ جم من الملح المجفف وكمّل لـ١ لتر."
+  },
+  {
+   "l": 6,
+   "f": "Titration steps\nخطوات المعايرة",
+   "b": "<b>5–10 mL extract + 4 drops 5% K₂CrO₄, titrated with 0.01 N AgNO₃ to a permanent reddish-brown colour.</b><br>٥–١٠ مل مستخلص + ٤ نقط كرومات ٥٪، ومعايرة بـ٠.٠١ عياري نترات فضة لحد لون بني محمر ثابت."
+  },
+  {
+   "l": 6,
+   "f": "The blank\nالبلانك",
+   "b": "<b>Two blanks with all reagents but no soil are run exactly like the samples, and their reading is subtracted from every sample.</b><br>بلانكين فيهم كل المحاليل من غير تربة بيتشغلوا زي العينات بالظبط، وقراءتهم بتتطرح من كل عينة."
+  },
+  {
+   "l": 6,
+   "f": "Standardizing AgNO₃\nمعايرة تركيز نترات الفضة",
+   "b": "<b>10 mL of 0.01 N NaCl with 4 drops K₂CrO₄, titrated with AgNO₃ to the reddish-brown end point, then the AgNO₃ normality is calculated.</b><br>١٠ مل NaCl ٠.٠١ عياري مع ٤ نقط كرومات، معايرة بنترات الفضة لحد اللون البني المحمر، وبعدها تتحسب عيارية نترات الفضة."
+  },
+  {
+   "l": 6,
+   "f": "Chloride calculation\nحساب الكلوريد",
+   "b": "<b>Cl (meq/L) = ((V − B) × N × 1000) ÷ V₁, with V the sample titre, B the blank, V₁ the extract volume and N the AgNO₃ normality.</b><br>الكلوريد (مللي مكافئ/لتر) = ((V − B) × العيارية × ١٠٠٠) ÷ V₁، وV معايرة العينة وB البلانك وV₁ حجم المستخلص والعيارية عيارية نترات الفضة."
   }
  ],
  "questions": [
@@ -1440,6 +1534,123 @@
    "a": 0,
    "e": "<b>Both cations can also be estimated by atomic absorption spectrophotometer.</b><br>الاتنين كمان ممكن يتقدّروا بجهاز الامتصاص الذري.",
    "src": "ASS 418 — Practical 5: Calcium & Magnesium"
+  },
+  {
+   "l": 6,
+   "q": "Chloride concentration in the saturation extract is determined by…\nتركيز الكلوريد في مستخلص التشبع بيتحدد بـ…",
+   "o": [
+    "Silver nitrate titration\nمعايرة نترات الفضة",
+    "EDTA titration\nمعايرة الإيديتا",
+    "Flame photometer\nالفوتومتر اللهبي",
+    "Spectrophotometer at 660 nm\nسبكتروفوتوميتر على ٦٦٠ نانومتر"
+   ],
+   "a": 0,
+   "e": "<b>Soluble chloride is determined by silver nitrate titration, which quantifies Cl in meq/L in the saturation paste extract.</b><br>الكلوريد الذائب بيتحدد بمعايرة نترات الفضة، وبتقدّره بالمللي مكافئ/لتر في مستخلص العجينة المشبعة.",
+   "src": "ASS 418 — Practical 6: Chloride"
+  },
+  {
+   "l": 6,
+   "q": "Which indicator is used in the chloride titration?\nأنهي دليل بيُستخدم في معايرة الكلوريد؟",
+   "o": [
+    "Potassium chromate (K₂CrO₄) 5%\nكرومات البوتاسيوم ٥٪",
+    "Murexide\nموريكسيد",
+    "Eriochrome black\nإيريوكروم أسود",
+    "Starch\nنشا"
+   ],
+   "a": 0,
+   "e": "<b>Four drops of 5% K₂CrO₄ are added before titrating with 0.01 N AgNO₃.</b><br>بيتضاف ٤ نقط من كرومات البوتاسيوم ٥٪ قبل المعايرة بـ٠.٠١ عياري نترات فضة.",
+   "src": "ASS 418 — Practical 6: Chloride"
+  },
+  {
+   "l": 6,
+   "q": "What colour marks the end point of the chloride titration?\nأنهي لون بيميّز نهاية معايرة الكلوريد؟",
+   "o": [
+    "A permanent reddish-brown colour\nلون بني محمر ثابت",
+    "Blue\nأزرق",
+    "Lavender or purple\nبنفسجي فاتح أو بنفسجي",
+    "Colourless\nعديم اللون"
+   ],
+   "a": 0,
+   "e": "<b>The titration goes on until a permanent reddish-brown colour appears.</b><br>المعايرة بتكمل لحد ما يظهر لون بني محمر ثابت.",
+   "src": "ASS 418 — Practical 6: Chloride"
+  },
+  {
+   "l": 6,
+   "q": "How much extract is titrated, and how many drops of K₂CrO₄ are added?\nقد إيه مستخلص بيتعاير، وكام نقطة كرومات بتتضاف؟",
+   "o": [
+    "5–10 mL extract + 4 drops\n٥–١٠ مل مستخلص + ٤ نقط",
+    "20 mL extract + 10 drops\n٢٠ مل مستخلص + ١٠ نقط",
+    "1 mL extract + 1 drop\n١ مل مستخلص + نقطة",
+    "50 mL extract + 5 drops\n٥٠ مل مستخلص + ٥ نقط"
+   ],
+   "a": 0,
+   "e": "<b>5–10 mL of the saturation extract is pipetted into a 150-mL wide-mouth Erlenmeyer flask and 4 drops of 5% K₂CrO₄ are added.</b><br>بيتسحب ٥–١٠ مل مستخلص في دورق ١٥٠ مل واسع الفوهة وبيتضاف ٤ نقط كرومات ٥٪.",
+   "src": "ASS 418 — Practical 6: Chloride"
+  },
+  {
+   "l": 6,
+   "q": "Why are blanks run with every set of samples?\nليه بنشغّل بلانك مع كل مجموعة عينات؟",
+   "o": [
+    "To subtract their reading from the samples\nعشان تتطرح قراءتهم من العينات",
+    "To calibrate the balance\nعشان نعاير الميزان",
+    "To measure soil pH\nعشان نقيس pH التربة",
+    "To prepare the standards\nعشان نحضّر المحاليل القياسية"
+   ],
+   "a": 0,
+   "e": "<b>Two blanks with all reagents but no soil are treated exactly like the samples, and the blank reading is subtracted from all samples.</b><br>بلانكين فيهم كل المحاليل من غير تربة بيتعاملوا زي العينات، وقراءتهم بتتطرح من كل العينات.",
+   "src": "ASS 418 — Practical 6: Chloride"
+  },
+  {
+   "l": 6,
+   "q": "The AgNO₃ solution is standardized against…\nمحلول نترات الفضة بيتعاير ضد…",
+   "o": [
+    "0.01 N NaCl\nكلوريد صوديوم ٠.٠١ عياري",
+    "0.01 N KCl\nكلوريد بوتاسيوم ٠.٠١ عياري",
+    "0.5 M NaHCO₃\nبيكربونات ٠.٥ مولاري",
+    "0.01 N EDTA\nإيديتا ٠.٠١ عياري"
+   ],
+   "a": 0,
+   "e": "<b>10 mL of 0.01 N NaCl with 4 drops K₂CrO₄ is titrated with AgNO₃ to the end point, then the AgNO₃ normality is calculated.</b><br>١٠ مل NaCl ٠.٠١ عياري مع ٤ نقط كرومات بتتعاير بنترات الفضة لحد النهاية، وبعدها تتحسب عيارية نترات الفضة.",
+   "src": "ASS 418 — Practical 6: Chloride"
+  },
+  {
+   "l": 6,
+   "q": "To prepare 0.01 N AgNO₃, how much dried AgNO₃ is dissolved to 1 L?\nلتحضير نترات فضة ٠.٠١ عياري، قد إيه AgNO₃ مجفف بيتذوّب لـ١ لتر؟",
+   "o": [
+    "1.696 g\n١.٦٩٦ جم",
+    "0.585 g\n٠.٥٨٥ جم",
+    "0.3728 g\n٠.٣٧٢٨ جم",
+    "42 g\n٤٢ جم"
+   ],
+   "a": 0,
+   "e": "<b>1.696 g of dried AgNO₃ dissolved and brought to 1 L gives 0.01 N; 0.585 g of dried NaCl gives 0.01 N NaCl.</b><br>١.٦٩٦ جم AgNO₃ مجفف مكمّلة لـ١ لتر بتدّي ٠.٠١ عياري، و٠.٥٨٥ جم NaCl مجفف بتدّي ٠.٠١ عياري كلوريد صوديوم.",
+   "src": "ASS 418 — Practical 6: Chloride"
+  },
+  {
+   "l": 6,
+   "q": "In the calculation, what does B stand for?\nفي الحساب، B بتعبّر عن إيه؟",
+   "o": [
+    "The blank titration volume in mL\nحجم معايرة البلانك بالمل",
+    "The normality of AgNO₃\nعيارية نترات الفضة",
+    "The volume of extract titrated\nحجم المستخلص المعاير",
+    "The mass of soil\nوزن التربة"
+   ],
+   "a": 0,
+   "e": "<b>B is the blank titration volume in mL, subtracted from the sample titre V.</b><br>B هو حجم معايرة البلانك بالمل، وبيتطرح من معايرة العينة V.",
+   "src": "ASS 418 — Practical 6: Chloride"
+  },
+  {
+   "l": 6,
+   "q": "If V = 3.0 mL, B = 0.2 mL, N = 0.01 and V₁ = 10 mL, Cl (meq/L) equals…\nلو V = ٣.٠ مل وB = ٠.٢ مل والعيارية ٠.٠١ وV₁ = ١٠ مل، الكلوريد (مللي مكافئ/لتر) يساوي…",
+   "o": [
+    "2.8\n٢.٨",
+    "3.0\n٣.٠",
+    "0.28\n٠.٢٨",
+    "28\n٢٨"
+   ],
+   "a": 0,
+   "e": "<b>Cl = ((3.0 − 0.2) × 0.01 × 1000) ÷ 10 = 2.8 meq/L.</b><br>الكلوريد = ((٣.٠ − ٠.٢) × ٠.٠١ × ١٠٠٠) ÷ ١٠ = ٢.٨ مللي مكافئ/لتر.",
+   "src": "ASS 418 — Practical 6: Chloride"
   }
  ],
  "pastExams": [],
