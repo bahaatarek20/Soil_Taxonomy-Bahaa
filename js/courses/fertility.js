@@ -91,6 +91,10 @@
   {
    "id": "2",
    "label": "⚗️ س٢: استخلاص التربة و pH و EC"
+  },
+  {
+   "id": "3",
+   "label": "🧫 س٣: الفسفور المتاح"
   }
  ],
  "quizCats": [
@@ -110,6 +114,11 @@
      "id": "s2",
      "label": "س٢",
      "filter": (q) => q.l === 2
+    },
+    {
+     "id": "s3",
+     "label": "س٣",
+     "filter": (q) => q.l === 3
     }
    ]
   }
@@ -128,6 +137,13 @@
    "title": "استخلاص التربة و pH و EC — Soil Extractions",
    "desc": "جاهزية العناصر، العجينة المشبعة، نسب الاستخلاص وخطوات ١:٢.٥، pH التربة، والملوحة والتوصيل الكهربي.",
    "go": "summary/s2"
+  },
+  {
+   "id": "s3",
+   "hz": "س٣",
+   "title": "الفسفور المتاح — Available Phosphorus",
+   "desc": "الهدف من الاختبار، أولسن وبراي وباقي الطرق، المحاليل، خطوات العمل، والمحاليل القياسية ومنحنى المعايرة.",
+   "go": "summary/s3"
   }
  ],
  "lectures": [
@@ -190,6 +206,37 @@
     {
      "title": "⚡ الملوحة والتوصيل الكهربي EC",
      "html": "<p class=\"sec-en\">Soil salinity and electrical conductivity</p><div class=\"def\"><div class=\"bi-en\">Salinity is an important laboratory measurement since it reflects the extent to which the soil is suitable for growing crops.</div><div class=\"bi-ar\">الملوحة قياس معملي مهم لأنها بتوضح مدى صلاحية التربة لزراعة المحاصيل.</div></div><div class=\"def\"><div class=\"bi-en\">Salinity affects plants at all stages of development, and the sensitivity of some crops varies from one growth stage to another.</div><div class=\"bi-ar\">الملوحة بتأثر على النبات في كل مراحل نموه، وحساسية بعض المحاصيل بتختلف من مرحلة نمو للتانية.</div></div><div class=\"def\"><div class=\"bi-en\">Soil salinity refers to the concentration of soluble inorganic salts in the soil.</div><div class=\"bi-ar\">ملوحة التربة هي تركيز الأملاح غير العضوية الذائبة في التربة.</div></div><div class=\"def\"><div class=\"bi-en\">Soil salinity is normally measured by extracting the soil sample with water (1:1 or 1:5 soil : water ratio, w/v) or in a saturated paste extract.</div><div class=\"bi-ar\">الملوحة عادةً بتتقاس باستخلاص العينة بالماء (نسبة ١:١ أو ١:٥ تربة : ماء بالوزن/الحجم) أو في مستخلص العجينة المشبعة.</div></div><div class=\"def\"><div class=\"bi-en\">Soil : solution ratios of 1:1 or wider are more convenient where the quantity of soil is limited. Such extracts are rapid, and salinity is measured by electrical conductivity (EC) using a conductivity bridge.</div><div class=\"bi-ar\">نسب ١:١ أو أوسع بتكون أنسب لما كمية التربة محدودة. الاستخلاصات دي سريعة، والملوحة بتتقاس بالتوصيل الكهربي (EC) بجهاز قنطرة التوصيلية.</div></div><div class=\"def\"><div class=\"bi-en\"><b>On the basis of a saturation extract:</b></div><div class=\"bi-ar\"><b>على أساس مستخلص التشبع:</b></div></div><div class=\"tbl-scroll\"><table class=\"tbl\"><thead><tr><th>EC (dS/m)</th><th>Effect on crops / التأثير على المحاصيل</th></tr></thead><tbody><tr><td>0 – 2</td><td><div class=\"bi-en\">Safe for all crops.</div><div class=\"bi-ar\">آمنة لكل المحاصيل.</div></td></tr><tr><td>2 – 4</td><td><div class=\"bi-en\">Yields of very sensitive crops are affected.</div><div class=\"bi-ar\">محصول المحاصيل شديدة الحساسية بيتأثر.</div></td></tr><tr><td>4 – 8</td><td><div class=\"bi-en\">Many crops are affected.</div><div class=\"bi-ar\">محاصيل كتير بتتأثر.</div></td></tr><tr><td>&gt; 8</td><td><div class=\"bi-en\">Only tolerant crops grow reasonably well.</div><div class=\"bi-ar\">المحاصيل المتحملة بس هي اللي بتنمو بشكل معقول.</div></td></tr></tbody></table></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 2</bdi> — ص ١٢–١٤.</p>"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "س٣: الفسفور المتاح",
+   "topic": "الفسفور المتاح — Available Phosphorus Determination",
+   "badge": "Practical 3",
+   "badgeType": "read",
+   "quizLabel": "س٣",
+   "note": "الهدف من اختبار الفسفور، الطرق وأولسن وبراي، المحاليل، خطوات العمل الكاملة، والمحاليل القياسية والأجهزة.",
+   "sections": [
+    {
+     "title": "🎯 الهدف من اختبار الفسفور",
+     "html": "<p class=\"sec-en\">The aim of the phosphorus test</p><div class=\"def\"><div class=\"bi-en\">Soil phosphorus (P) testing is the process of determining the P requirements for optimum plant growth.</div><div class=\"bi-ar\">اختبار الفسفور في التربة هو عملية تحديد احتياجات الفسفور اللازمة لنمو النبات الأمثل.</div></div><div class=\"def\"><div class=\"bi-en\">It estimates how much P needs to be applied to the soil (as fertilizer or manure) to meet the plant growth requirement and ensure profitability.</div><div class=\"bi-ar\">بيقدّر كمية الفسفور اللي لازم تتضاف للتربة (سماد معدني أو عضوي) عشان تغطي احتياج النبات وتضمن الربحية.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 3</bdi> — ص ٣.</p>"
+    },
+    {
+     "title": "🧪 طرق اختبار الفسفور في التربة",
+     "html": "<p class=\"sec-en\">Methods of soil phosphorus test</p><div class=\"def\"><div class=\"bi-en\">There are several methods to test soil phosphorus levels.</div><div class=\"bi-ar\">في كذا طريقة لاختبار مستوى الفسفور في التربة.</div></div><div class=\"tbl-scroll\"><table class=\"tbl\"><thead><tr><th>Method / الطريقة</th><th>Where it is used / بتستخدم فين</th></tr></thead><tbody><tr><td>Olsen — sodium bicarbonate<br>أولسن — بيكربونات الصوديوم</td><td><div class=\"bi-en\">The best test where soil pH is 7.4 or greater.</div><div class=\"bi-ar\">أفضل اختبار لما pH التربة ٧.٤ أو أعلى.</div></td></tr><tr><td>Bray-P1<br>براي-١</td><td><div class=\"bi-en\">Works well for most soils that are slightly alkaline to highly acidic (pH 7.4 or less).</div><div class=\"bi-ar\">مناسب لمعظم الأراضي من القلوية الخفيفة للحامضية الشديدة (pH ٧.٤ أو أقل).</div></td></tr><tr><td>Bray-2, Ammonium bicarbonate, Mehlich-2, Mehlich-3</td><td><div class=\"bi-en\">Other methods listed for testing soil phosphorus.</div><div class=\"bi-ar\">طرق تانية مذكورة لاختبار الفسفور في التربة.</div></td></tr></tbody></table></div><div class=\"def\"><div class=\"bi-en\">Olsen introduced a 0.5 M sodium bicarbonate (NaHCO₃) solution at pH 8.5 to extract P from calcareous, alkaline and neutral soils.</div><div class=\"bi-ar\">أولسن قدّم محلول بيكربونات صوديوم (NaHCO₃) بتركيز ٠.٥ مولاري و pH ٨.٥ لاستخلاص الفسفور من الأراضي الجيرية والقلوية والمتعادلة.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 3</bdi> — ص ٤ و٥.</p>"
+    },
+    {
+     "title": "⚗️ المحاليل المستخدمة",
+     "html": "<p class=\"sec-en\">Reagents</p><div class=\"def\"><div class=\"bi-en\"><b>A. Sodium hydroxide (NaOH), 5 N:</b> dissolve 200 g NaOH in DI water, transfer to a 1-L flask, let it cool and bring to volume.</div><div class=\"bi-ar\"><b>أ. هيدروكسيد الصوديوم ٥ عياري:</b> ذوّب ٢٠٠ جم NaOH في ماء منزوع الأيونات، انقل المحلول لدورق ١ لتر، سيبه يبرد وكمّل الحجم.</div></div><div class=\"def\"><div class=\"bi-en\"><b>B. Sodium bicarbonate (NaHCO₃), 0.5 M:</b> dissolve 42 g NaHCO₃ in about 900 mL DI water, adjust to pH 8.5 with 5 N NaOH, and bring to 1-L volume. Keep the bottle closed; do not store over one month in a glass container, or use a polyethylene container for periods more than one month.</div><div class=\"bi-ar\"><b>ب. بيكربونات الصوديوم ٠.٥ مولاري:</b> ذوّب ٤٢ جم NaHCO₃ في حوالي ٩٠٠ مل ماء منزوع الأيونات، اضبط الـ pH على ٨.٥ بـ NaOH ٥ عياري، وكمّل لـ١ لتر. سيب الزجاجة مقفولة، وما تخزّنهاش أكتر من شهر في وعاء زجاجي، ولو المدة أطول استخدم وعاء بولي إيثيلين.</div></div><div class=\"def\"><div class=\"bi-en\"><b>C. Sulfuric acid (H₂SO₄), 5 N:</b> dilute 140 mL concentrated H₂SO₄ (in a fume hood) with DI water, mix well, let it cool and bring to 1-L volume.</div><div class=\"bi-ar\"><b>ج. حمض الكبريتيك ٥ عياري:</b> خفّف ١٤٠ مل حمض كبريتيك مركّز (تحت الشفاطة) بماء منزوع الأيونات، اخلط كويس، سيبه يبرد وكمّل لـ١ لتر.</div></div><div class=\"def\"><div class=\"bi-en\"><b>D. Ammonium molybdate solution:</b> dissolve 12 g ammonium heptamolybdate (NH₄)₆Mo₇O₂₄·4H₂O in 250 mL DI water.</div><div class=\"bi-ar\"><b>د. محلول موليبدات الأمونيوم:</b> ذوّب ١٢ جم هبتاموليبدات أمونيوم في ٢٥٠ مل ماء منزوع الأيونات.</div></div><div class=\"def\"><div class=\"bi-en\"><b>E. SnCl₂·2H₂O:</b> dissolve 0.625 g stannous chloride in 5 mL hot concentrated HCl and make up to 100 mL once cool; store at 4 °C.</div><div class=\"bi-ar\"><b>هـ. كلوريد القصديروز:</b> ذوّب ٠.٦٢٥ جم في ٥ مل حمض هيدروكلوريك مركّز ساخن وكمّل لـ١٠٠ مل بعد ما يبرد، ويتخزن على ٤ °م.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 3</bdi> — ص ٦ و٧.</p>"
+    },
+    {
+     "title": "📋 خطوات العمل",
+     "html": "<p class=\"sec-en\">Procedure</p><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Weigh 5 g soil sample in a shaking bottle.</div><div class=\"bi-ar\"><b>١)</b> زِن ٥ جم تربة في زجاجة الرج.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Add 100 ml of the NaHCO₃ extracting solution.</div><div class=\"bi-ar\"><b>٢)</b> أضف ١٠٠ مل محلول الاستخلاص NaHCO₃.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Shake on a mechanical shaker for 30 minutes.</div><div class=\"bi-ar\"><b>٣)</b> رج على هزاز ميكانيكي لمدة ٣٠ دقيقة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Filter the suspension through Whatman filter paper into a clean, dry Erlenmeyer flask.</div><div class=\"bi-ar\"><b>٤)</b> رشّح المعلّق بورق ترشيح واتمان في دورق إرلنماير نضيف وجاف.</div></div><div class=\"def\"><div class=\"bi-en\"><b>5.</b> Pipette 10 mL clear filtrate into a 50-mL flask, and acidify to pH 5 by adding 1 ml of 5 N H₂SO₄.</div><div class=\"bi-ar\"><b>٥)</b> اسحب ١٠ مل من الراشح الصافي في دورق ٥٠ مل، وخلّيه حامضي لـ pH ٥ بإضافة ١ مل حمض كبريتيك ٥ عياري.</div></div><div class=\"def\"><div class=\"bi-en\"><b>6.</b> Add 5 ml of the ammonium molybdate.</div><div class=\"bi-ar\"><b>٦)</b> أضف ٥ مل موليبدات الأمونيوم.</div></div><div class=\"def\"><div class=\"bi-en\"><b>7.</b> Make the volume to 45 ml with distilled water.</div><div class=\"bi-ar\"><b>٧)</b> كمّل الحجم لـ٤٥ مل بماء مقطر.</div></div><div class=\"def\"><div class=\"bi-en\"><b>8.</b> Add 2 ml stannous chloride, bring the volume to 50 ml, mix well and let stand for 10 minutes.</div><div class=\"bi-ar\"><b>٨)</b> أضف ٢ مل كلوريد القصديروز، كمّل لـ٥٠ مل، اخلط كويس وسيبه ١٠ دقايق.</div></div><div class=\"def\"><div class=\"bi-en\"><b>9.</b> Read the absorbance of blank, standards and samples after 10 minutes on the spectrophotometer at 660-nm wavelength.</div><div class=\"bi-ar\"><b>٩)</b> اقرأ الامتصاصية للبلانك والمحاليل القياسية والعينات بعد ١٠ دقايق على السبكتروفوتوميتر على طول موجي ٦٦٠ نانومتر.</div></div><div class=\"def\"><div class=\"bi-en\"><b>10.</b> Prepare a calibration curve for the standards, plotting absorbance against the respective P concentrations.</div><div class=\"bi-ar\"><b>١٠)</b> ارسم منحنى معايرة للمحاليل القياسية، الامتصاصية مقابل تركيز الفسفور.</div></div><div class=\"def\"><div class=\"bi-en\"><b>11.</b> Read the P concentration in the unknown samples from the calibration curve.</div><div class=\"bi-ar\"><b>١١)</b> اقرأ تركيز الفسفور في العينات المجهولة من منحنى المعايرة.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 3</bdi> — ص ٨–١٠.</p>"
+    },
+    {
+     "title": "📏 المحاليل القياسية والأجهزة",
+     "html": "<p class=\"sec-en\">Standard solutions and apparatus</p><div class=\"def\"><div class=\"bi-en\">Dry about 2.5 g potassium dihydrogen phosphate (KH₂PO₄) in an oven at 105 °C for 1 hour, cool in a desiccator and store in a tightly stoppered bottle.</div><div class=\"bi-ar\">جفّف حوالي ٢.٥ جم فوسفات بوتاسيوم أحادي الهيدروجين (KH₂PO₄) في فرن على ١٠٥ °م لمدة ساعة، برّده في مجفف واحفظه في زجاجة مقفولة بإحكام.</div></div><div class=\"def\"><div class=\"bi-en\">Dissolve 2.197 g dried KH₂PO₄ in DI water and bring to 1-L volume; this is the stock solution and contains 500 ppm P.</div><div class=\"bi-ar\">ذوّب ٢.١٩٧ جم من KH₂PO₄ المجفف في ماء منزوع الأيونات وكمّل لـ١ لتر؛ ده المحلول الأصلي ويحتوي ٥٠٠ جزء في المليون فسفور.</div></div><div class=\"def\"><div class=\"bi-en\">Dilute 50 mL of the stock solution to 250-mL volume with DI water; this diluted stock contains 100 ppm P.</div><div class=\"bi-ar\">خفّف ٥٠ مل من المحلول الأصلي لـ٢٥٠ مل بماء منزوع الأيونات؛ المحلول المخفف ده يحتوي ١٠٠ جزء في المليون فسفور.</div></div><div class=\"def\"><div class=\"bi-en\">Dilute 5, 10, 15, 20 and 25 mL of the diluted stock to 500-mL numbered flasks and bring to volume; these contain 1, 2, 3, 4 and 5 ppm P respectively.</div><div class=\"bi-ar\">خفّف ٥ و١٠ و١٥ و٢٠ و٢٥ مل من المحلول المخفف في دوارق ٥٠٠ مل مرقّمة وكمّل الحجم؛ فبتدّي ١ و٢ و٣ و٤ و٥ جزء في المليون فسفور على الترتيب.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Apparatus:</b> mechanical shaker and spectrophotometer. The sample is placed in a cuvette inside the instrument, light passes through the cell at the selected wavelength (660 nm), and the absorbance is read.</div><div class=\"bi-ar\"><b>الأجهزة:</b> هزاز ميكانيكي وسبكتروفوتوميتر. العينة بتتحط في كيوفيت جوه الجهاز، والضوء بيعدي خلال الخلية على الطول الموجي المختار (٦٦٠ نانومتر)، وبتتقرأ الامتصاصية.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 3</bdi> — ص ١١–١٣.</p>"
     }
    ]
   }
@@ -367,6 +414,86 @@
    "l": 2,
    "f": "EC classes\nفئات الـ EC",
    "b": "<b>0–2 dS/m safe for all crops; 2–4 very sensitive crops affected; 4–8 many crops affected; above 8 only tolerant crops grow reasonably.</b><br>٠–٢ آمنة لكل المحاصيل، ٢–٤ بتأثر على المحاصيل شديدة الحساسية، ٤–٨ بتأثر على محاصيل كتير، وفوق ٨ المحاصيل المتحملة بس بتنمو معقول."
+  },
+  {
+   "l": 3,
+   "f": "Aim of the phosphorus test\nالهدف من اختبار الفسفور",
+   "b": "<b>Determining the P requirements for optimum plant growth, and estimating how much P must be applied to meet that requirement.</b><br>تحديد احتياجات الفسفور لنمو النبات الأمثل، وتقدير كمية الفسفور اللي لازم تتضاف لتغطية الاحتياج."
+  },
+  {
+   "l": 3,
+   "f": "Olsen method — when?\nطريقة أولسن — إمتى؟",
+   "b": "<b>The best test where soil pH is 7.4 or greater.</b><br>أفضل اختبار لما pH التربة ٧.٤ أو أعلى."
+  },
+  {
+   "l": 3,
+   "f": "Bray-P1 — when?\nبراي-١ — إمتى؟",
+   "b": "<b>Works well for most soils from slightly alkaline to highly acidic (pH 7.4 or less).</b><br>مناسب لمعظم الأراضي من القلوية الخفيفة للحامضية الشديدة (pH ٧.٤ أو أقل)."
+  },
+  {
+   "l": 3,
+   "f": "Other P test methods\nطرق تانية لاختبار الفسفور",
+   "b": "<b>Bray-2, ammonium bicarbonate, Mehlich-2 and Mehlich-3.</b><br>براي-٢، وبيكربونات الأمونيوم، وميليك-٢، وميليك-٣."
+  },
+  {
+   "l": 3,
+   "f": "Olsen extracting solution\nمحلول الاستخلاص أولسن",
+   "b": "<b>0.5 M sodium bicarbonate (NaHCO₃) at pH 8.5, used for calcareous, alkaline and neutral soils.</b><br>بيكربونات صوديوم ٠.٥ مولاري على pH ٨.٥، بتستخدم للأراضي الجيرية والقلوية والمتعادلة."
+  },
+  {
+   "l": 3,
+   "f": "NaHCO₃ reagent preparation\nتحضير محلول البيكربونات",
+   "b": "<b>Dissolve 42 g NaHCO₃ in about 900 mL DI water, adjust to pH 8.5 with 5 N NaOH and bring to 1 L.</b><br>ذوّب ٤٢ جم NaHCO₃ في حوالي ٩٠٠ مل ماء منزوع الأيونات، اضبط pH ٨.٥ بـ NaOH ٥ عياري وكمّل لـ١ لتر."
+  },
+  {
+   "l": 3,
+   "f": "Storing the NaHCO₃ solution\nتخزين محلول البيكربونات",
+   "b": "<b>Keep the bottle closed; no more than one month in glass, or use a polyethylene container for longer periods.</b><br>الزجاجة تفضل مقفولة، ومش أكتر من شهر في الزجاج، ولو المدة أطول استخدم وعاء بولي إيثيلين."
+  },
+  {
+   "l": 3,
+   "f": "Soil : solution in the Olsen procedure\nنسبة التربة للمحلول في أولسن",
+   "b": "<b>5 g soil with 100 mL of NaHCO₃ extracting solution, shaken 30 minutes.</b><br>٥ جم تربة مع ١٠٠ مل محلول بيكربونات، ورج لمدة ٣٠ دقيقة."
+  },
+  {
+   "l": 3,
+   "f": "Acidification before colour development\nالتحميض قبل ظهور اللون",
+   "b": "<b>10 mL of clear filtrate is acidified to pH 5 with 1 mL of 5 N H₂SO₄.</b><br>١٠ مل من الراشح الصافي بتتحمّض لـ pH ٥ بإضافة ١ مل حمض كبريتيك ٥ عياري."
+  },
+  {
+   "l": 3,
+   "f": "Colour reagents\nمحاليل اللون",
+   "b": "<b>5 mL ammonium molybdate, then 2 mL stannous chloride, and the volume is completed to 50 mL.</b><br>٥ مل موليبدات أمونيوم، وبعدها ٢ مل كلوريد القصديروز، وكمّل الحجم لـ٥٠ مل."
+  },
+  {
+   "l": 3,
+   "f": "Reading the sample\nقراءة العينة",
+   "b": "<b>Absorbance is read after 10 minutes on the spectrophotometer at 660 nm.</b><br>الامتصاصية بتتقرأ بعد ١٠ دقايق على السبكتروفوتوميتر على ٦٦٠ نانومتر."
+  },
+  {
+   "l": 3,
+   "f": "Calibration curve\nمنحنى المعايرة",
+   "b": "<b>Absorbance of standards is plotted against P concentration, and the unknown concentration is read from the curve.</b><br>امتصاصية المحاليل القياسية بترسم مقابل تركيز الفسفور، وتركيز العينة المجهولة بيتقرأ من المنحنى."
+  },
+  {
+   "l": 3,
+   "f": "Stock P solution\nالمحلول الأصلي للفسفور",
+   "b": "<b>2.197 g dried KH₂PO₄ brought to 1 L gives 500 ppm P.</b><br>٢.١٩٧ جم من KH₂PO₄ المجفف مكمّلة لـ١ لتر بتدّي ٥٠٠ جزء في المليون فسفور."
+  },
+  {
+   "l": 3,
+   "f": "Diluted stock solution\nالمحلول المخفف",
+   "b": "<b>50 mL of the stock brought to 250 mL gives 100 ppm P.</b><br>٥٠ مل من المحلول الأصلي مكمّلة لـ٢٥٠ مل بتدّي ١٠٠ جزء في المليون فسفور."
+  },
+  {
+   "l": 3,
+   "f": "Standard series\nسلسلة المحاليل القياسية",
+   "b": "<b>5, 10, 15, 20 and 25 mL of the diluted stock brought to 500 mL give 1, 2, 3, 4 and 5 ppm P.</b><br>٥ و١٠ و١٥ و٢٠ و٢٥ مل من المحلول المخفف مكمّلة لـ٥٠٠ مل بتدّي ١ و٢ و٣ و٤ و٥ جزء في المليون فسفور."
+  },
+  {
+   "l": 3,
+   "f": "Apparatus for the P test\nأجهزة اختبار الفسفور",
+   "b": "<b>A mechanical shaker and a spectrophotometer, reading at 660 nm in a cuvette.</b><br>هزاز ميكانيكي وسبكتروفوتوميتر، والقراءة على ٦٦٠ نانومتر في كيوفيت."
   }
  ],
  "questions": [
@@ -681,6 +808,162 @@
    "a": 0,
    "e": "<b>Wider ratios are more convenient when the quantity of soil is limited, and such extracts are rapid; salinity is then read by EC with a conductivity bridge.</b><br>النسب الأوسع أنسب لما التربة قليلة، والاستخلاصات سريعة، وبعدها الملوحة بتتقاس بالـ EC بجهاز قنطرة التوصيلية.",
    "src": "ASS 418 — Practical 2: Soil Extractions & pH, EC"
+  },
+  {
+   "l": 3,
+   "q": "Which test is best when soil pH is 7.4 or greater?\nأنهي اختبار أفضل لما pH التربة ٧.٤ أو أعلى؟",
+   "o": [
+    "Olsen (sodium bicarbonate)\nأولسن (بيكربونات الصوديوم)",
+    "Bray-P1\nبراي-١",
+    "Mehlich-2\nميليك-٢",
+    "Ammonium bicarbonate\nبيكربونات الأمونيوم"
+   ],
+   "a": 0,
+   "e": "<b>Olsen is the best test where soil pH is 7.4 or greater; Bray-P1 suits pH 7.4 or less.</b><br>أولسن أفضل اختبار لما pH ٧.٤ أو أعلى، وبراي-١ مناسب لـ pH ٧.٤ أو أقل.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "Bray-P1 works well for soils with pH…\nبراي-١ مناسب لتربة pH…",
+   "o": [
+    "7.4 or less\n٧.٤ أو أقل",
+    "8.5 exactly\n٨.٥ بالظبط",
+    "Above 9\nفوق ٩",
+    "Any pH without limit\nأي pH من غير حد"
+   ],
+   "a": 0,
+   "e": "<b>Bray-P1 works well for most soils from slightly alkaline to highly acidic, i.e. pH 7.4 or less.</b><br>براي-١ مناسب لمعظم الأراضي من القلوية الخفيفة للحامضية الشديدة، يعني pH ٧.٤ أو أقل.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "The Olsen extracting solution is…\nمحلول الاستخلاص أولسن هو…",
+   "o": [
+    "0.5 M NaHCO₃ at pH 8.5\nبيكربونات صوديوم ٠.٥ مولاري على pH ٨.٥",
+    "5 N H₂SO₄ at pH 1\nحمض كبريتيك ٥ عياري على pH ١",
+    "0.5 M NaOH at pH 12\nهيدروكسيد صوديوم ٠.٥ مولاري على pH ١٢",
+    "Distilled water only\nماء مقطر بس"
+   ],
+   "a": 0,
+   "e": "<b>Olsen introduced a 0.5 M sodium bicarbonate solution at pH 8.5 to extract P from calcareous, alkaline and neutral soils.</b><br>أولسن قدّم محلول بيكربونات صوديوم ٠.٥ مولاري على pH ٨.٥ لاستخلاص الفسفور من الأراضي الجيرية والقلوية والمتعادلة.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "How much soil and extracting solution are used in the Olsen procedure?\nقد إيه تربة ومحلول استخلاص في طريقة أولسن؟",
+   "o": [
+    "5 g soil + 100 mL NaHCO₃\n٥ جم تربة + ١٠٠ مل بيكربونات",
+    "20 g soil + 50 mL water\n٢٠ جم تربة + ٥٠ مل ماء",
+    "10 g soil + 10 mL acid\n١٠ جم تربة + ١٠ مل حمض",
+    "1 g soil + 500 mL water\n١ جم تربة + ٥٠٠ مل ماء"
+   ],
+   "a": 0,
+   "e": "<b>The procedure weighs 5 g soil and adds 100 mL of the NaHCO₃ extracting solution, then shakes 30 minutes.</b><br>الخطوات: ٥ جم تربة + ١٠٠ مل محلول بيكربونات، ورج ٣٠ دقيقة.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "How long is the Olsen suspension shaken?\nقد إيه بيترج معلّق أولسن؟",
+   "o": [
+    "30 minutes\n٣٠ دقيقة",
+    "15 minutes\n١٥ دقيقة",
+    "2 hours\nساعتين",
+    "24 hours\n٢٤ ساعة"
+   ],
+   "a": 0,
+   "e": "<b>Shaking is 30 minutes on a mechanical shaker, then filtration through Whatman paper.</b><br>الرج ٣٠ دقيقة على هزاز ميكانيكي، وبعدها ترشيح بورق واتمان.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "Before colour development, the filtrate is acidified to pH 5 with…\nقبل ظهور اللون، الراشح بيحمّض لـ pH ٥ بـ…",
+   "o": [
+    "1 mL of 5 N H₂SO₄\n١ مل حمض كبريتيك ٥ عياري",
+    "1 mL of 5 N NaOH\n١ مل هيدروكسيد صوديوم ٥ عياري",
+    "5 mL of NaHCO₃\n٥ مل بيكربونات",
+    "2 mL of stannous chloride\n٢ مل كلوريد القصديروز"
+   ],
+   "a": 0,
+   "e": "<b>10 mL of clear filtrate is pipetted into a 50-mL flask and acidified to pH 5 by adding 1 mL of 5 N H₂SO₄.</b><br>بيتسحب ١٠ مل راشح صافي في دورق ٥٠ مل ويتحمّض لـ pH ٥ بإضافة ١ مل حمض كبريتيك ٥ عياري.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "Which reagents develop the colour in the Olsen P test?\nأنهي محاليل بتطوّر اللون في اختبار الفسفور؟",
+   "o": [
+    "Ammonium molybdate, then stannous chloride\nموليبدات الأمونيوم وبعده كلوريد القصديروز",
+    "Sodium hydroxide and sulfuric acid\nهيدروكسيد صوديوم وحمض كبريتيك",
+    "EDTA and murexide\nإيديتا وموريكسيد",
+    "Silver nitrate and potassium chromate\nنترات فضة وكرومات بوتاسيوم"
+   ],
+   "a": 0,
+   "e": "<b>5 mL ammonium molybdate is added, the volume is made to 45 mL, then 2 mL stannous chloride brings it to 50 mL.</b><br>بيتضاف ٥ مل موليبدات أمونيوم، الحجم لـ٤٥ مل، وبعدها ٢ مل كلوريد القصديروز لـ٥٠ مل.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "At what wavelength and after how long is the absorbance read?\nالامتصاصية بتتقرأ على أي طول موجي وبعد قد إيه؟",
+   "o": [
+    "660 nm after 10 minutes\n٦٦٠ نانومتر بعد ١٠ دقايق",
+    "440 nm after 30 minutes\n٤٤٠ نانومتر بعد ٣٠ دقيقة",
+    "540 nm immediately\n٥٤٠ نانومتر فوراً",
+    "700 nm after 1 hour\n٧٠٠ نانومتر بعد ساعة"
+   ],
+   "a": 0,
+   "e": "<b>Absorbance of blank, standards and samples is read after 10 minutes at 660 nm.</b><br>الامتصاصية للبلانك والقياسية والعينات بتتقرأ بعد ١٠ دقايق على ٦٦٠ نانومتر.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "2.197 g of dried KH₂PO₄ brought to 1 L gives a stock solution of…\n٢.١٩٧ جم من KH₂PO₄ المجفف مكمّلة لـ١ لتر بتدّي محلول أصلي بـ…",
+   "o": [
+    "500 ppm P\n٥٠٠ جزء في المليون فسفور",
+    "100 ppm P\n١٠٠ جزء في المليون",
+    "50 ppm P\n٥٠ جزء في المليون",
+    "1000 ppm P\n١٠٠٠ جزء في المليون"
+   ],
+   "a": 0,
+   "e": "<b>Dissolving 2.197 g dried KH₂PO₄ and bringing to 1 L gives 500 ppm P as the stock solution.</b><br>٢.١٩٧ جم KH₂PO₄ مجفف مع ١ لتر = ٥٠٠ جزء في المليون فسفور كمحلول أصلي.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "Diluting 50 mL of the 500 ppm stock to 250 mL gives…\nتخفيف ٥٠ مل من المحلول الأصلي ٥٠٠ لـ٢٥٠ مل بيدّي…",
+   "o": [
+    "100 ppm P\n١٠٠ جزء في المليون",
+    "250 ppm P\n٢٥٠ جزء في المليون",
+    "50 ppm P\n٥٠ جزء في المليون",
+    "10 ppm P\n١٠ جزء في المليون"
+   ],
+   "a": 0,
+   "e": "<b>The dilution factor is 250/50 = 5, so 500 ÷ 5 = 100 ppm P.</b><br>معامل التخفيف ٢٥٠÷٥٠ = ٥، إذن ٥٠٠ ÷ ٥ = ١٠٠ جزء في المليون.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "The standard series 5, 10, 15, 20 and 25 mL of the diluted stock made to 500 mL gives…\nسلسلة ٥ و١٠ و١٥ و٢٠ و٢٥ مل مكمّلة لـ٥٠٠ مل بتدّي…",
+   "o": [
+    "1, 2, 3, 4 and 5 ppm P\n١ و٢ و٣ و٤ و٥ جزء في المليون",
+    "5, 10, 15, 20 and 25 ppm P\n٥ و١٠ و١٥ و٢٠ و٢٥ جزء في المليون",
+    "10, 20, 30, 40 and 50 ppm P\n١٠ و٢٠ و٣٠ و٤٠ و٥٠ جزء في المليون",
+    "0.5, 1, 1.5, 2 and 2.5 ppm P\n٠.٥ و١ و١.٥ و٢ و٢.٥ جزء في المليون"
+   ],
+   "a": 0,
+   "e": "<b>Each 5 mL of the 100 ppm diluted stock made to 500 mL gives 1 ppm, so 5–25 mL give 1, 2, 3, 4 and 5 ppm P.</b><br>كل ٥ مل من المحلول المخفف ١٠٠ جزء في المليون مكمّلة لـ٥٠٠ مل بتدّي ١ جزء في المليون، فـ٥–٢٥ مل بتدّي ١ و٢ و٣ و٤ و٥.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 3,
+   "q": "Why is the P concentration read from a calibration curve?\nليه تركيز الفسفور بيتقرأ من منحنى معايرة؟",
+   "o": [
+    "Because the spectrophotometer gives absorbance, which is converted to concentration using the standards\nلأن الجهاز بيدّي امتصاصية، وبتتحول لتركيز باستخدام المحاليل القياسية",
+    "Because the sample is weighed again\nلأن العينة بتتوزن تاني",
+    "Because pH must be measured first\nلأن الـ pH لازم يتقاس الأول",
+    "Because absorbance equals concentration directly at any wavelength\nلأن الامتصاصية بتساوي التركيز مباشرة على أي طول موجي"
+   ],
+   "a": 0,
+   "e": "<b>A calibration curve of absorbance against the P concentration of the standards lets you read the unknown samples' concentration from the curve.</b><br>منحنى المعايرة بين الامتصاصية وتركيز الفسفور في القياسية بيخليك تقرأ تركيز العينات المجهولة منه.",
+   "src": "ASS 418 — Practical 3: Available Phosphorus"
   }
  ],
  "pastExams": [],
