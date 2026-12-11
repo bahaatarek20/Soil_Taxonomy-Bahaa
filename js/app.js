@@ -141,7 +141,7 @@
       best: store.get(`c:${cid}:best`, {}),
       lecStats: store.get(`c:${cid}:lecStats`, {}),
       lecture: store.get(`c:${cid}:lecture`, defaultLec),
-      sumGroup: store.get(`c:${cid}:sumGroup`, "lec")
+      sumGroup: store.get(`c:${cid}:sumGroup`, (window.SW && SW.courses && SW.courses[cid] && SW.courses[cid].sectionsOnly) ? "sec" : "lec")
     };
     p.save = {
       plan: () => store.set(`c:${cid}:plan`, [...p.plan]),

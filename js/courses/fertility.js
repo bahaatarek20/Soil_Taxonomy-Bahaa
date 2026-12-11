@@ -8,6 +8,7 @@
   "use strict";
   const COURSE = {
  "id": "fertility",
+ "sectionsOnly": true,
  "defaultLecture": "s1",
  "hero": {
   "eyebrow": "قسم الأراضي والمياه • خصوبة",
