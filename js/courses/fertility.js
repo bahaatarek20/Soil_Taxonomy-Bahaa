@@ -116,6 +116,14 @@
   {
    "id": "8",
    "label": "💧 س٨: تحضير العينة"
+  },
+  {
+   "id": "9",
+   "label": "🔥 س٩: الحرق الجاف"
+  },
+  {
+   "id": "10",
+   "label": "⚗️ س١٠: الهضم الرطب"
   }
  ],
  "quizCats": [
@@ -165,6 +173,16 @@
      "id": "s8",
      "label": "س٨",
      "filter": (q) => q.l === 8
+    },
+    {
+     "id": "s9",
+     "label": "س٩",
+     "filter": (q) => q.l === 9
+    },
+    {
+     "id": "s10",
+     "label": "س١٠",
+     "filter": (q) => q.l === 10
     }
    ]
   }
@@ -225,6 +243,20 @@
    "title": "تحضير العينة والتجفيف — Sample Preparation",
    "desc": "الغسل، صور الماء، طرق التجفيف، حسابات الرطوبة، والطحن.",
    "go": "summary/s8"
+  },
+  {
+   "id": "s9",
+   "hz": "س٩",
+   "title": "الحرق الجاف — Dry Ashing",
+   "desc": "المبدأ والبواتق، المزايا والعيوب، وخطوات العمل.",
+   "go": "summary/s9"
+  },
+  {
+   "id": "s10",
+   "hz": "س١٠",
+   "title": "الهضم الرطب — Wet Ashing",
+   "desc": "خلطات الأحماض، العيوب والاحتياطات، والمقارنة مع الحرق الجاف.",
+   "go": "summary/s10"
   }
  ],
  "lectures": [
@@ -461,6 +493,60 @@
     {
      "title": "⚙️ الطحن وتجهيز العينة للتحليل",
      "html": "<p class=\"sec-en\">Milling and preparing the sample for analysis</p><div class=\"def\"><div class=\"bi-en\">If the milling device is made of steel, Fe will be added to the sample; and if the particle size reduction device has brass fittings, copper (Cu) and zinc (Zn) will be added to the sample.</div><div class=\"bi-ar\">لو جهاز الطحن من الصلب، بيتضاف حديد (Fe) للعينة؛ ولو جهاز تصغير الحبيبات فيه وصلات نحاس أصفر، بيتضاف نحاس (Cu) وزنك (Zn) للعينة.</div></div><div class=\"def\"><div class=\"bi-en\">Oven drying at 70 °C and sample size reduction (milling) prepares the sample for laboratory analysis.</div><div class=\"bi-ar\">التجفيف في الفرن على ٧٠ °م وتصغير حجم العينة (الطحن) بيجهّز العينة للتحليل المعملي.</div></div><div class=\"def\"><div class=\"bi-en\">Then the organic matter in the tissue must be destroyed by either wet acid oxidation or high temperature dry ashing, in order to bring the elements into a suitable form for analysis.</div><div class=\"bi-ar\">بعدها المادة العضوية في النسيج لازم تتكسّر إما بالأكسدة الحمضية الرطبة أو بالحرق الجاف على حرارة عالية، عشان العناصر تتحول لصورة مناسبة للتحليل.</div></div><p class=\"src-line\">المصدر: .</p>"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "س٩: الحرق الجاف",
+   "topic": "الحرق الجاف — Dry Ashing",
+   "badge": "Plant 3",
+   "badgeType": "read",
+   "quizLabel": "س٩",
+   "note": "مبدأ الحرق الجاف والبواتق، مزاياه وعيوبه، وخطوات العمل من الوزن للترشيح.",
+   "sections": [
+    {
+     "title": "🔥 مبدأ الحرق الجاف",
+     "html": "<p class=\"sec-en\">Principle of dry ashing</p><div class=\"def\"><div class=\"bi-en\">Dry ashing procedures use a high temperature muffle furnace capable of maintaining temperatures between 500 and 600 °C.</div><div class=\"bi-ar\">الحرق الجاف بيستخدم فرن حرق (Muffle furnace) على حرارة عالية يقدر يحافظ على ٥٠٠–٦٠٠ °م.</div></div><div class=\"def\"><div class=\"bi-en\">Water and other volatile materials are vaporized, and organic substances are burned in the presence of the oxygen in air to CO₂, H₂O and N₂.</div><div class=\"bi-ar\">الماء والمواد المتطايرة بتتبخر، والمواد العضوية بتحترق في وجود أكسجين الهواء لـ CO₂ و H₂O و N₂.</div></div><div class=\"def\"><div class=\"bi-en\">Most minerals are converted to oxides, sulfates, phosphates, chlorides or silicates.</div><div class=\"bi-ar\">معظم المعادن بتتحول لأكاسيد أو كبريتات أو فوسفات أو كلوريدات أو سيليكات.</div></div><div class=\"def\"><div class=\"bi-en\">The sample is weighed before and after ashing to determine the concentration of ash present, and the ash content can be expressed on a dry basis.</div><div class=\"bi-ar\">العينة بتتوزن قبل الحرق وبعده لتحديد تركيز الرماد الناتج، ومحتوى الرماد ممكن يتعبّر على أساس جاف.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "🥣 البواتق وأنواعها",
+     "html": "<p class=\"sec-en\">Crucibles and their types</p><div class=\"def\"><div class=\"bi-en\">There are a number of different types of crucible available for ashing samples, including quartz, Pyrex, porcelain, steel and platinum.</div><div class=\"bi-ar\">في أنواع كتير من البواتق المستخدمة في حرق العينات: كوارتز، وبايركس، وبورسلين، وصلب، وبلاتين.</div></div><div class=\"def\"><div class=\"bi-en\">Selection of an appropriate crucible depends on the sample being analyzed and the furnace temperature used.</div><div class=\"bi-ar\">اختيار البوتقة المناسبة بيعتمد على العينة اللي بتتحلل وحرارة الفرن المستخدمة.</div></div><div class=\"def\"><div class=\"bi-en\">The most widely used crucibles are made from porcelain.</div><div class=\"bi-ar\">أكثر البواتق استخداماً هي المصنوعة من البورسلين.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Advantages of porcelain crucibles:</b> relatively inexpensive, can be used up to high temperatures (&lt; 1200 °C), easy to clean, and resistant to acids.</div><div class=\"bi-ar\"><b>مزايا بواتق البورسلين:</b> سعرها معقول، وتتحمل حرارات عالية (أقل من ١٢٠٠ °م)، وسهلة التنظيف، ومقاومة للأحماض.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Disadvantages of porcelain crucibles:</b> corroded by alkaline samples, and prone to cracking if they experience rapid temperature changes.</div><div class=\"bi-ar\"><b>عيوب بواتق البورسلين:</b> بتتآكل بالعينات القلوية، ومعرّضة للتشقق لو حصل تغيّر سريع في الحرارة.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "⚖️ مزايا وعيوب الحرق الجاف",
+     "html": "<p class=\"sec-en\">Advantages and disadvantages of dry ashing</p><div class=\"def\"><div class=\"bi-en\"><b>Advantages:</b></div><div class=\"bi-ar\"><b>المزايا:</b></div></div><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Safe.</div><div class=\"bi-ar\"><b>١)</b> آمن.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Many samples can be analyzed simultaneously and it is not labour intensive.</div><div class=\"bi-ar\"><b>٢)</b> ممكن تتحلل عينات كتير في نفس الوقت، ومش محتاج مجهود بشري كبير.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> The ash can be analyzed for specific mineral content.</div><div class=\"bi-ar\"><b>٣)</b> الرماد ممكن يتحلل لتحديد محتوى معدني معيّن.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Disadvantages:</b></div><div class=\"bi-ar\"><b>العيوب:</b></div></div><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Long time required (12–24 hours).</div><div class=\"bi-ar\"><b>١)</b> وقت طويل (١٢–٢٤ ساعة).</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Muffle furnaces are quite costly to run due to electrical costs.</div><div class=\"bi-ar\"><b>٢)</b> تشغيل فرن الحرق مكلف بسبب الكهرباء.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Loss of volatile minerals at high temperatures, e.g. Cu, Fe, Pb, Hg, Ni and Zn.</div><div class=\"bi-ar\"><b>٣)</b> فقد المعادن المتطايرة على الحرارة العالية، زي النحاس والحديد والرصاص والزئبق والنيكل والزنك.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "📋 خطوات العمل",
+     "html": "<p class=\"sec-en\">Procedure</p><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Weigh 1 g of dry, ground plant material in a porcelain crucible.</div><div class=\"bi-ar\"><b>١)</b> زِن ١ جم من نبات جاف ومطحون في بوتقة بورسلين.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Ignite in a muffle furnace by slowly raising the temperature to 550 °C.</div><div class=\"bi-ar\"><b>٢)</b> احرق في فرن الحرق برفع الحرارة بالتدريج لحد ٥٥٠ °م.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Continue ashing for 6 hours after attaining 550 °C.</div><div class=\"bi-ar\"><b>٣)</b> كمّل الحرق ٦ ساعات بعد الوصول لـ٥٥٠ °م.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Wet the ash with five drops of DI water, then add 10 mL of 0.36 N sulfuric acid solution into the porcelain crucible.</div><div class=\"bi-ar\"><b>٤)</b> بلّل الرماد بخمس نقط ماء منزوع الأيونات، وبعدها أضف ١٠ مل محلول حمض كبريتيك ٠.٣٦ عياري في بوتقة البورسلين.</div></div><div class=\"def\"><div class=\"bi-en\"><b>5.</b> Filter through Whatman No.1 filter paper into a 50-mL volumetric flask and bring to volume.</div><div class=\"bi-ar\"><b>٥)</b> رشّح بورق واتمان رقم ١ في دورق حجمي ٥٠ مل وكمّل الحجم.</div></div><div class=\"def\"><div class=\"bi-en\"><b>6.</b> The filtrate is ready for determination.</div><div class=\"bi-ar\"><b>٦)</b> الراشح جاهز للتقدير.</div></div><p class=\"src-line\">المصدر: .</p>"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "س١٠: الهضم الرطب",
+   "topic": "الهضم الرطب — Wet Ashing",
+   "badge": "Plant 4",
+   "badgeType": "read",
+   "quizLabel": "س١٠",
+   "note": "خلطات الأحماض، عيوب الهضم الرطب والاحتياطات، والمقارنة مع الحرق الجاف، وطريقة كبريتيك + بيركلوريك.",
+   "sections": [
+    {
+     "title": "🧪 مبدأ الهضم الرطب",
+     "html": "<p class=\"sec-en\">Principle of wet ashing (wet digestion)</p><div class=\"def\"><div class=\"bi-en\">The purpose of wet ashing is to oxidize the organic material using strong oxidizing acids at a temperature lower than that used in dry ashing.</div><div class=\"bi-ar\">الغرض من الهضم الرطب هو أكسدة المادة العضوية باستخدام أحماض مؤكسدة قوية على حرارة أقل من اللي بتُستخدم في الحرق الجاف.</div></div><div class=\"def\"><div class=\"bi-en\">The method of wet ashing is used in many different ways, with different acid mixtures:</div><div class=\"bi-ar\">طريقة الهضم الرطب بتُستخدم بصور مختلفة، بخلطات أحماض مختلفة:</div></div><div class=\"def\"><div class=\"bi-en\"><b>1.</b> H₂SO₄ + HNO₃</div><div class=\"bi-ar\"><b>١)</b> حمض كبريتيك + حمض نيتريك</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> H₂SO₄ + HNO₃ + HClO₄</div><div class=\"bi-ar\"><b>٢)</b> كبريتيك + نيتريك + بيركلوريك</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> H₂SO₄ + HNO₃ + H₂O₂</div><div class=\"bi-ar\"><b>٣)</b> كبريتيك + نيتريك + ماء أكسجين</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> H₂SO₄ + H₂O₂</div><div class=\"bi-ar\"><b>٤)</b> كبريتيك + ماء أكسجين</div></div><div class=\"def\"><div class=\"bi-en\"><b>5.</b> H₂SO₄ + HClO₄</div><div class=\"bi-ar\"><b>٥)</b> كبريتيك + بيركلوريك</div></div><div class=\"def\"><div class=\"bi-en\"><b>6.</b> HClO₄ + H₂O₂</div><div class=\"bi-ar\"><b>٦)</b> بيركلوريك + ماء أكسجين</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "⚠️ العيوب والاحتياطات",
+     "html": "<p class=\"sec-en\">Disadvantages and precautions</p><div class=\"def\"><div class=\"bi-en\"><b>Disadvantages:</b></div><div class=\"bi-ar\"><b>العيوب:</b></div></div><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Adsorption of some elements on the glass pots.</div><div class=\"bi-ar\"><b>١)</b> امتزاز بعض العناصر على أواني الزجاج.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Adsorption of some elements on the surface of silica in the sample.</div><div class=\"bi-ar\"><b>٢)</b> امتزاز بعض العناصر على سطح السيليكا في العينة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> The presence of nitric acid (HNO₃) is not suitable for the determination of nitrogen.</div><div class=\"bi-ar\"><b>٣)</b> وجود حمض النيتريك مش مناسب لتقدير النيتروجين.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Points to follow when using H₂SO₄ + HClO₄ acids:</b></div><div class=\"bi-ar\"><b>نقاط لازم تتبعها عند استخدام كبريتيك + بيركلوريك:</b></div></div><div class=\"def\"><div class=\"bi-en\"><b>1.</b> HClO₄ acid boils at 203 °C.</div><div class=\"bi-ar\"><b>١)</b> حمض البيركلوريك بيغلي على ٢٠٣ °م.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> H₂SO₄ acid boils at 338 °C.</div><div class=\"bi-ar\"><b>٢)</b> حمض الكبريتيك بيغلي على ٣٣٨ °م.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Take into account wearing glasses or a mask to prevent fumes from the digestion.</div><div class=\"bi-ar\"><b>٣)</b> لازم لبس نظارة أو ماسك لمنع أبخرة الهضم.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Use fan ventilation to expel the gases, and let it run for half an hour after digestion.</div><div class=\"bi-ar\"><b>٤)</b> استخدام شفاط/مروحة لطرد الغازات، وتشغيلها لنصف ساعة بعد الهضم.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "⚖️ المقارنة بين الهضم الرطب والحرق الجاف",
+     "html": "<p class=\"sec-en\">Comparison of wet digestion and dry ashing</p><div class=\"def\"><div class=\"bi-en\">The wet digestion methods were generally faster than the dry ashing methods, but required the use of large amounts of reagents.</div><div class=\"bi-ar\">طرق الهضم الرطب عموماً أسرع من الحرق الجاف، لكنها بتحتاج كميات كبيرة من المحاليل.</div></div><div class=\"def\"><div class=\"bi-en\">There is a loss of components with the volatility of the boiling acid mixture in the wet digestion methods.</div><div class=\"bi-ar\">بيحصل فقد لمكونات متطايرة مع غليان خليط الأحماض في طرق الهضم الرطب.</div></div><div class=\"def\"><div class=\"bi-en\">The temperature used in dry ashing is higher than the temperature used in wet ashing.</div><div class=\"bi-ar\">الحرارة المستخدمة في الحرق الجاف أعلى من الحرارة المستخدمة في الهضم الرطب.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "📋 طريقة كبريتيك + بيركلوريك",
+     "html": "<p class=\"sec-en\">The H₂SO₄ + HClO₄ method</p><div class=\"def\"><div class=\"bi-en\">Take the weight of a plant sample, which varies depending on the element and on the digestion flask.</div><div class=\"bi-ar\"><b>١)</b> خد وزن عينة النبات، وهو بيختلف حسب العنصر وحسب دورق الهضم.</div></div><div class=\"def\"><div class=\"bi-en\">Add the quantity of sulfuric acid, which varies according to the weight of the sample, and keep it throughout the night.</div><div class=\"bi-ar\"><b>٢)</b> أضف كمية حمض الكبريتيك، وهي بتختلف حسب وزن العينة، وسيبها طول الليل.</div></div><div class=\"def\"><div class=\"bi-en\">Heat on a hot plate until the colour turns brown.</div><div class=\"bi-ar\"><b>٣)</b> سخّن على سخّان (Hot plate) لحد ما اللون يبقى بني.</div></div><div class=\"def\"><div class=\"bi-en\">Leave the flask to cool.</div><div class=\"bi-ar\"><b>٤)</b> سيب الدورق يبرد.</div></div><div class=\"def\"><div class=\"bi-en\">Add 5 mL of the mixture of (H₂SO₄ + HClO₄) in a 1:1 ratio.</div><div class=\"bi-ar\"><b>٥)</b> أضف ٥ مل من خليط (كبريتيك + بيركلوريك) بنسبة ١:١.</div></div><div class=\"def\"><div class=\"bi-en\">Heating converts the colour to red, then orange, then yellow, and then white crystals.</div><div class=\"bi-ar\"><b>٦)</b> التسخين بيحوّل اللون لأحمر، ثم برتقالي، ثم أصفر، وبعدها بلورات بيضاء.</div></div><div class=\"def\"><div class=\"bi-en\">Leave the flask to cool.</div><div class=\"bi-ar\"><b>٧)</b> سيب الدورق يبرد.</div></div><p class=\"src-line\">المصدر: .</p>"
     }
    ]
   }
@@ -1058,6 +1144,131 @@
    "l": 8,
    "f": "Preparing the sample for analysis\nتجهيز العينة للتحليل",
    "b": "<b>Oven drying at 70 °C and milling, then destroying organic matter by wet acid oxidation or dry ashing to bring elements into a suitable form.</b><br>تجفيف على ٧٠ °م وطحن، وبعدها تكسير المادة العضوية بالأكسدة الحمضية الرطبة أو الحرق الجاف عشان العناصر تبقى في صورة مناسبة."
+  },
+  {
+   "l": 9,
+   "f": "Dry ashing — temperature\nالحرق الجاف — الحرارة",
+   "b": "<b>A high temperature muffle furnace between 500 and 600 °C.</b><br>فرن حرق على حرارة عالية بين ٥٠٠ و٦٠٠ °م."
+  },
+  {
+   "l": 9,
+   "f": "What happens in dry ashing\nبيحصل إيه في الحرق الجاف",
+   "b": "<b>Water and volatile materials vaporize, organic substances burn to CO₂, H₂O and N₂, and most minerals become oxides, sulfates, phosphates, chlorides or silicates.</b><br>الماء والمواد المتطايرة بتتبخر، والعضوية بتحترق لـ CO₂ و H₂O و N₂، ومعظم المعادن بتبقى أكاسيد أو كبريتات أو فوسفات أو كلوريدات أو سيليكات."
+  },
+  {
+   "l": 9,
+   "f": "Ash content\nمحتوى الرماد",
+   "b": "<b>The sample is weighed before and after ashing, and the ash content is expressed on a dry basis.</b><br>العينة بتتوزن قبل وبعد الحرق، ومحتوى الرماد بيتعبّر على أساس جاف."
+  },
+  {
+   "l": 9,
+   "f": "Crucible types\nأنواع البواتق",
+   "b": "<b>Quartz, Pyrex, porcelain, steel and platinum; the choice depends on the sample and the furnace temperature.</b><br>كوارتز وبايركس وبورسلين وصلب وبلاتين، والاختيار بيعتمد على العينة وحرارة الفرن."
+  },
+  {
+   "l": 9,
+   "f": "Porcelain crucibles — advantages\nبواتق البورسلين — المزايا",
+   "b": "<b>Relatively inexpensive, usable up to high temperatures (< 1200 °C), easy to clean, and acid resistant.</b><br>سعرها معقول، وتتحمل حرارات عالية (أقل من ١٢٠٠ °م)، وسهلة التنظيف، ومقاومة للأحماض."
+  },
+  {
+   "l": 9,
+   "f": "Porcelain crucibles — disadvantages\nبواتق البورسلين — العيوب",
+   "b": "<b>Corroded by alkaline samples, and prone to cracking with rapid temperature changes.</b><br>بتتآكل بالعينات القلوية، ومعرّضة للتشقق مع التغيّر السريع في الحرارة."
+  },
+  {
+   "l": 9,
+   "f": "Advantages of dry ashing\nمزايا الحرق الجاف",
+   "b": "<b>Safe, many samples at once, not labour intensive, and the ash can be analyzed for specific minerals.</b><br>آمن، وعينات كتير في نفس الوقت، ومش محتاج مجهود كبير، والرماد بيتحلل لمعادن محددة."
+  },
+  {
+   "l": 9,
+   "f": "Disadvantages of dry ashing\nعيوب الحرق الجاف",
+   "b": "<b>Long time (12–24 h), costly furnace operation, and loss of volatile minerals such as Cu, Fe, Pb, Hg, Ni and Zn.</b><br>وقت طويل (١٢–٢٤ ساعة)، وتشغيل الفرن مكلف، وفقد معادن متطايرة زي النحاس والحديد والرصاص والزئبق والنيكل والزنك."
+  },
+  {
+   "l": 9,
+   "f": "Sample weight and ignition\nوزن العينة والحرق",
+   "b": "<b>1 g of dry, ground plant material, with the temperature raised slowly to 550 °C.</b><br>١ جم نبات جاف ومطحون، والحرارة تترفع بالتدريج لحد ٥٥٠ °م."
+  },
+  {
+   "l": 9,
+   "f": "Ashing time\nمدة الحرق",
+   "b": "<b>6 hours after attaining 550 °C.</b><br>٦ ساعات بعد الوصول لـ٥٥٠ °م."
+  },
+  {
+   "l": 9,
+   "f": "Dissolving the ash\nإذابة الرماد",
+   "b": "<b>Five drops of DI water, then 10 mL of 0.36 N sulfuric acid.</b><br>خمس نقط ماء منزوع الأيونات، وبعدها ١٠ مل حمض كبريتيك ٠.٣٦ عياري."
+  },
+  {
+   "l": 9,
+   "f": "Final step\nالخطوة الأخيرة",
+   "b": "<b>Filter through Whatman No.1 into a 50-mL volumetric flask, bring to volume, and the filtrate is ready.</b><br>ترشيح بورق واتمان رقم ١ في دورق حجمي ٥٠ مل، وكمّل الحجم، والراشح يبقى جاهز."
+  },
+  {
+   "l": 10,
+   "f": "Purpose of wet ashing\nالغرض من الهضم الرطب",
+   "b": "<b>Oxidizing the organic material with strong oxidizing acids at a temperature lower than dry ashing.</b><br>أكسدة المادة العضوية بأحماض مؤكسدة قوية على حرارة أقل من الحرق الجاف."
+  },
+  {
+   "l": 10,
+   "f": "Acid mixtures used\nخلطات الأحماض المستخدمة",
+   "b": "<b>H₂SO₄+HNO₃, H₂SO₄+HNO₃+HClO₄, H₂SO₄+HNO₃+H₂O₂, H₂SO₄+H₂O₂, H₂SO₄+HClO₄ and HClO₄+H₂O₂.</b><br>كبريتيك+نيتريك، وكبريتيك+نيتريك+بيركلوريك، وكبريتيك+نيتريك+ماء أكسجين، وكبريتيك+ماء أكسجين، وكبريتيك+بيركلوريك، وبيركلوريك+ماء أكسجين."
+  },
+  {
+   "l": 10,
+   "f": "Disadvantage — adsorption\nعيب — الامتزاز",
+   "b": "<b>Some elements adsorb on the glass pots and on the surface of silica in the sample.</b><br>بعض العناصر بتمتز على أواني الزجاج وعلى سطح السيليكا في العينة."
+  },
+  {
+   "l": 10,
+   "f": "Why HNO₃ is a problem\nليه حمض النيتريك مشكلة",
+   "b": "<b>Its presence is not suitable for the determination of nitrogen.</b><br>وجوده مش مناسب لتقدير النيتروجين."
+  },
+  {
+   "l": 10,
+   "f": "Boiling point of HClO₄\nدرجة غليان البيركلوريك",
+   "b": "<b>203 °C.</b><br>٢٠٣ °م."
+  },
+  {
+   "l": 10,
+   "f": "Boiling point of H₂SO₄\nدرجة غليان الكبريتيك",
+   "b": "<b>338 °C.</b><br>٣٣٨ °م."
+  },
+  {
+   "l": 10,
+   "f": "Safety with H₂SO₄ + HClO₄\nالسلامة مع الكبريتيك والبيركلوريك",
+   "b": "<b>Wear glasses or a mask against the fumes, and run fan ventilation for half an hour after digestion.</b><br>لبس نظارة أو ماسك ضد الأبخرة، وتشغيل الشفاط نصف ساعة بعد الهضم."
+  },
+  {
+   "l": 10,
+   "f": "Speed — wet vs dry\nالسرعة — رطب مقابل جاف",
+   "b": "<b>Wet digestion is generally faster than dry ashing.</b><br>الهضم الرطب عموماً أسرع من الحرق الجاف."
+  },
+  {
+   "l": 10,
+   "f": "Reagents — wet vs dry\nالمحاليل — رطب مقابل جاف",
+   "b": "<b>Wet digestion requires large amounts of reagents.</b><br>الهضم الرطب بيحتاج كميات كبيرة من المحاليل."
+  },
+  {
+   "l": 10,
+   "f": "Losses in wet digestion\nالفقد في الهضم الرطب",
+   "b": "<b>Components are lost with the volatility of the boiling acid mixture.</b><br>مكونات بتفقد مع تطاير خليط الأحماض المغلي."
+  },
+  {
+   "l": 10,
+   "f": "Temperature — wet vs dry\nالحرارة — رطب مقابل جاف",
+   "b": "<b>Dry ashing uses a higher temperature than wet ashing.</b><br>الحرق الجاف بيستخدم حرارة أعلى من الهضم الرطب."
+  },
+  {
+   "l": 10,
+   "f": "H₂SO₄ + HClO₄ steps — start\nخطوات الكبريتيك والبيركلوريك — البداية",
+   "b": "<b>Weigh the sample, add sulfuric acid according to sample weight, leave overnight, then heat on a hot plate until the colour turns brown.</b><br>وزن العينة، وإضافة كبريتيك حسب الوزن، وسيبها ليل، وبعدها سخّن على سخّان لحد ما اللون يبقى بني."
+  },
+  {
+   "l": 10,
+   "f": "H₂SO₄ + HClO₄ steps — colour change\nخطوات الكبريتيك والبيركلوريك — تغيّر اللون",
+   "b": "<b>Cool, add 5 mL of H₂SO₄ + HClO₄ (1:1), heat: red, then orange, then yellow, then white crystals.</b><br>برّد، أضف ٥ مل كبريتيك + بيركلوريك (١:١)، سخّن: أحمر ثم برتقالي ثم أصفر ثم بلورات بيضاء."
   }
  ],
  "questions": [
@@ -2191,6 +2402,292 @@
    "a": 0,
    "e": "<b>Organic matter must be destroyed by wet acid oxidation or dry ashing to bring the elements into a suitable form for analysis.</b><br>المادة العضوية لازم تتكسر بالأكسدة الحمضية الرطبة أو الحرق الجاف عشان العناصر تبقى في صورة مناسبة للتحليل.",
    "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 9,
+   "q": "The muffle furnace in dry ashing maintains a temperature of…\nفرن الحرق في التجفيف الجاف بيحافظ على حرارة…",
+   "o": [
+    "500–600 °C\n٥٠٠–٦٠٠ °م",
+    "70–80 °C\n٧٠–٨٠ °م",
+    "100–105 °C\n١٠٠–١٠٥ °م",
+    "1200–1300 °C\n١٢٠٠–١٣٠٠ °م"
+   ],
+   "a": 0,
+   "e": "<b>Dry ashing uses a muffle furnace capable of maintaining 500–600 °C.</b><br>الحرق الجاف بيستخدم فرن حرق بيحافظ على ٥٠٠–٦٠٠ °م.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 9,
+   "q": "In dry ashing, most minerals are converted to…\nفي الحرق الجاف، معظم المعادن بتتحول لـ…",
+   "o": [
+    "Oxides, sulfates, phosphates, chlorides or silicates\nأكاسيد أو كبريتات أو فوسفات أو كلوريدات أو سيليكات",
+    "Free metals only\nمعادن حرة بس",
+    "Organic complexes\nمركبات عضوية",
+    "Carbonates only\nكربونات بس"
+   ],
+   "a": 0,
+   "e": "<b>Most minerals become oxides, sulfates, phosphates, chlorides or silicates.</b><br>معظم المعادن بتبقى أكاسيد أو كبريتات أو فوسفات أو كلوريدات أو سيليكات.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 9,
+   "q": "How is the ash content expressed?\nمحتوى الرماد بيتعبّر إزاي؟",
+   "o": [
+    "On a dry basis, from the weight before and after ashing\nعلى أساس جاف من الوزن قبل وبعد الحرق",
+    "From the volume of the crucible\nمن حجم البوتقة",
+    "From the furnace temperature only\nمن حرارة الفرن بس",
+    "From the colour of the ash\nمن لون الرماد"
+   ],
+   "a": 0,
+   "e": "<b>The sample is weighed before and after ashing, and the ash content is expressed on a dry basis.</b><br>العينة بتتوزن قبل وبعد الحرق، ومحتوى الرماد بيتعبّر على أساس جاف.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 9,
+   "q": "Which crucible is the most widely used?\nأنهي بوتقة هي الأكثر استخداماً؟",
+   "o": [
+    "Porcelain\nالبورسلين",
+    "Platinum\nالبلاتين",
+    "Quartz\nالكوارتز",
+    "Steel\nالصلب"
+   ],
+   "a": 0,
+   "e": "<b>The most widely used crucibles are made from porcelain.</b><br>أكثر البواتق استخداماً هي البورسلين.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 9,
+   "q": "One disadvantage of porcelain crucibles is…\nمن عيوب بواتق البورسلين…",
+   "o": [
+    "They crack with rapid temperature changes\nبتتشقق مع التغيّر السريع في الحرارة",
+    "They cannot be cleaned\nمش بتتنضف",
+    "They are not resistant to acids\nمش مقاومة للأحماض",
+    "They melt at 100 °C\nبتسيح على ١٠٠ °م"
+   ],
+   "a": 0,
+   "e": "<b>Porcelain crucibles are corroded by alkaline samples and prone to cracking with rapid temperature changes.</b><br>بواتق البورسلين بتتآكل بالعينات القلوية وبتتشقق مع التغيّر السريع في الحرارة.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 9,
+   "q": "Which of these is a disadvantage of dry ashing?\nأنهي واحدة من عيوب الحرق الجاف؟",
+   "o": [
+    "Loss of volatile minerals such as Cu, Fe, Pb, Hg, Ni and Zn\nفقد معادن متطايرة زي النحاس والحديد والرصاص والزئبق والنيكل والزنك",
+    "It needs no equipment\nمحتاجش أجهزة",
+    "It is unsafe\nمش آمن",
+    "It takes only one hour\nبياخد ساعة بس"
+   ],
+   "a": 0,
+   "e": "<b>The disadvantages include the long time (12–24 h), the electrical cost, and the loss of volatile minerals at high temperature.</b><br>العيوب: وقت طويل (١٢–٢٤ ساعة)، وتكلفة كهرباء، وفقد المعادن المتطايرة على الحرارة العالية.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 9,
+   "q": "How long is the sample ashed after reaching 550 °C?\nقد إيه بيتحرق بعد الوصول لـ٥٥٠ °م؟",
+   "o": [
+    "6 hours\n٦ ساعات",
+    "30 minutes\n٣٠ دقيقة",
+    "12–24 hours after reaching 550 °C\n١٢–٢٤ ساعة بعد ٥٥٠ °م",
+    "Until the crucible cools\nلحد ما البوتقة تبرد"
+   ],
+   "a": 0,
+   "e": "<b>Ashing continues for 6 hours after attaining 550 °C; the 12–24 h figure is the total procedure time.</b><br>الحرق بيكمل ٦ ساعات بعد الوصول لـ٥٥٠ °م، أما ١٢–٢٤ ساعة فهي زمن العملية ككل.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 9,
+   "q": "After ashing, the ash is treated with…\nبعد الحرق، الرماد بيتعالج بـ…",
+   "o": [
+    "Five drops of DI water, then 10 mL of 0.36 N H₂SO₄\nخمس نقط ماء منزوع الأيونات ثم ١٠ مل حمض كبريتيك ٠.٣٦ عياري",
+    "10 mL of 1 N ammonium acetate\n١٠ مل خلات أمونيوم ١ عياري",
+    "4 drops of 5% K₂CrO₄\n٤ نقط كرومات ٥٪",
+    "5 mL of ammonium molybdate\n٥ مل موليبدات أمونيوم"
+   ],
+   "a": 0,
+   "e": "<b>The ash is wetted with five drops of DI water, then 10 mL of 0.36 N sulfuric acid is added.</b><br>الرماد بيتبلل بخمس نقط ماء منزوع الأيونات، وبعدها ١٠ مل حمض كبريتيك ٠.٣٦ عياري.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 9,
+   "q": "The filtrate is collected in…\nالراشح بيتجمع في…",
+   "o": [
+    "A 50-mL volumetric flask\nدورق حجمي ٥٠ مل",
+    "A 250-mL Erlenmeyer flask\nدورق إرلنماير ٢٥٠ مل",
+    "A 1-L flask\nدورق ١ لتر",
+    "A shaking bottle\nزجاجة رج"
+   ],
+   "a": 0,
+   "e": "<b>It is filtered through Whatman No.1 into a 50-mL volumetric flask and brought to volume.</b><br>بيترشّح بورق واتمان رقم ١ في دورق حجمي ٥٠ مل ويكمّل الحجم.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 9,
+   "q": "Why is dry ashing described as not labour intensive?\nليه الحرق الجاف بيتوصف بأنه مش محتاج مجهود بشري؟",
+   "o": [
+    "Because many samples can be analyzed simultaneously\nلأن عينات كتير بتتحلل في نفس الوقت",
+    "Because it takes one hour\nلأنه بياخد ساعة",
+    "Because it needs no weighing\nلأنه محتاجش وزن",
+    "Because it uses no acid\nلأنه مش بيستخدم حمض"
+   ],
+   "a": 0,
+   "e": "<b>Many samples can be analyzed simultaneously, which is one of its advantages.</b><br>عينات كتير بتتحلل في نفس الوقت، وده من مزاياه.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 9,
+   "q": "1 g of dry ground material is used in the dry ashing procedure. What kind of crucible?\nبيتستخدم ١ جم مادة جافة مطحونة. في أي نوع بوتقة؟",
+   "o": [
+    "Porcelain\nبورسلين",
+    "Platinum only\nبلاتين بس",
+    "Glass beaker\nكأس زجاجي",
+    "Steel crucible\nبوتقة صلب"
+   ],
+   "a": 0,
+   "e": "<b>The procedure weighs 1 g of dry, ground plant material in a porcelain crucible.</b><br>الخطوات: ١ جم نبات جاف مطحون في بوتقة بورسلين.",
+   "src": "Practical Plant Nutrition 3 — Dry Ashing"
+  },
+  {
+   "l": 10,
+   "q": "The purpose of wet ashing is to oxidize organic material…\nالغرض من الهضم الرطب أكسدة المادة العضوية…",
+   "o": [
+    "With strong oxidizing acids at a temperature lower than dry ashing\nبأحماض مؤكسدة قوية على حرارة أقل من الحرق الجاف",
+    "With water at 100 °C\nبالماء على ١٠٠ °م",
+    "By burning in a muffle furnace at 550 °C\nبالحرق في فرن على ٥٥٠ °م",
+    "By drying at 70 °C\nبالتجفيف على ٧٠ °م"
+   ],
+   "a": 0,
+   "e": "<b>Wet ashing oxidizes organic material using strong oxidizing acids at a temperature lower than that used in dry ashing.</b><br>الهضم الرطب بيأكسد المادة العضوية بأحماض مؤكسدة قوية على حرارة أقل من الحرق الجاف.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 10,
+   "q": "Which acid mixture is listed for wet ashing?\nأنهي خلطة أحماض مذكورة للهضم الرطب؟",
+   "o": [
+    "H₂SO₄ + HClO₄\nكبريتيك + بيركلوريك",
+    "NaOH + EDTA\nهيدروكسيد صوديوم + إيديتا",
+    "NaHCO₃ + NaOH\nبيكربونات + هيدروكسيد صوديوم",
+    "AgNO₃ + K₂CrO₄\nنترات فضة + كرومات"
+   ],
+   "a": 0,
+   "e": "<b>The listed mixtures include H₂SO₄+HNO₃, H₂SO₄+HNO₃+HClO₄, H₂SO₄+HNO₃+H₂O₂, H₂SO₄+H₂O₂, H₂SO₄+HClO₄ and HClO₄+H₂O₂.</b><br>الخلطات المذكورة تشمل كبريتيك+نيتريك، وكبريتيك+نيتريك+بيركلوريك، وكبريتيك+نيتريك+ماء أكسجين، وكبريتيك+ماء أكسجين، وكبريتيك+بيركلوريك، وبيركلوريك+ماء أكسجين.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 10,
+   "q": "Why is nitric acid a disadvantage in wet ashing?\nليه حمض النيتريك عيب في الهضم الرطب؟",
+   "o": [
+    "It is not suitable for the determination of nitrogen\nلأنه مش مناسب لتقدير النيتروجين",
+    "It boils at 100 °C\nلأنه بيغلي على ١٠٠ °م",
+    "It cannot oxidize anything\nلأنه مايأكسدش حاجة",
+    "It destroys the glass pots\nلأنه بيكسر أواني الزجاج"
+   ],
+   "a": 0,
+   "e": "<b>The presence of HNO₃ is not suitable for the determination of nitrogen.</b><br>وجود حمض النيتريك مش مناسب لتقدير النيتروجين.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 10,
+   "q": "Which two adsorption problems are listed for wet ashing?\nأنهي مشكلتي امتزاز مذكورتين للهضم الرطب؟",
+   "o": [
+    "On the glass pots and on the surface of silica in the sample\nعلى أواني الزجاج وعلى سطح السيليكا في العينة",
+    "On the filter paper and on the funnel\nعلى ورق الترشيح وعلى القمع",
+    "On the balance pan and on the crucible\nعلى كفة الميزان وعلى البوتقة",
+    "On the hot plate and on the mask\nعلى السخّان وعلى الماسك"
+   ],
+   "a": 0,
+   "e": "<b>The disadvantages are adsorption of some elements on the glass pots and on the surface of silica in the sample.</b><br>العيوب هي امتزاز بعض العناصر على أواني الزجاج وعلى سطح السيليكا في العينة.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 10,
+   "q": "HClO₄ boils at…\nالبيركلوريك بيغلي على…",
+   "o": [
+    "203 °C\n٢٠٣ °م",
+    "338 °C\n٣٣٨ °م",
+    "100 °C\n١٠٠ °م",
+    "550 °C\n٥٥٠ °م"
+   ],
+   "a": 0,
+   "e": "<b>HClO₄ boils at 203 °C and H₂SO₄ at 338 °C.</b><br>البيركلوريك بيغلي على ٢٠٣ °م والكبريتيك على ٣٣٨ °م.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 10,
+   "q": "What safety measures are required with H₂SO₄ + HClO₄?\nإيه إجراءات السلامة المطلوبة مع الكبريتيك والبيركلوريك؟",
+   "o": [
+    "Glasses or a mask, and fan ventilation for half an hour after digestion\nنظارة أو ماسك، وتشغيل الشفاط نصف ساعة بعد الهضم",
+    "No precautions are needed\nمفيش احتياطات",
+    "Only gloves\nقفازات بس",
+    "Working in a closed room without ventilation\nالشغل في غرفة مقفولة بدون تهوية"
+   ],
+   "a": 0,
+   "e": "<b>You must wear glasses or a mask against the fumes and run fan ventilation, operating it for half an hour after digestion.</b><br>لازم نظارة أو ماسك ضد الأبخرة وتشغيل الشفاط، ويشتغل نصف ساعة بعد الهضم.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 10,
+   "q": "Compared with dry ashing, wet digestion is generally…\nمقارنة بالحرق الجاف، الهضم الرطب عموماً…",
+   "o": [
+    "Faster but needs large amounts of reagents\nأسرع لكنه محتاج كميات كبيرة من المحاليل",
+    "Slower and needs no reagents\nأبطأ ومش محتاج محاليل",
+    "At a higher temperature\nعلى حرارة أعلى",
+    "Free of any losses\nمن غير أي فقد"
+   ],
+   "a": 0,
+   "e": "<b>Wet digestion methods were generally faster but required large amounts of reagents; dry ashing uses the higher temperature.</b><br>الهضم الرطب أسرع عموماً لكنه بيحتاج محاليل كتير، والحرق الجاف بيستخدم حرارة أعلى.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 10,
+   "q": "In the H₂SO₄ + HClO₄ method, the sample with sulfuric acid is left…\nفي طريقة الكبريتيك والبيركلوريك، العينة مع الكبريتيك بتتساب…",
+   "o": [
+    "Throughout the night\nطول الليل",
+    "For 15 minutes\n١٥ دقيقة",
+    "For 6 hours in a muffle furnace\n٦ ساعات في فرن الحرق",
+    "For 24 hours in a fridge\n٢٤ ساعة في الثلاجة"
+   ],
+   "a": 0,
+   "e": "<b>Sulfuric acid is added according to the sample weight and kept throughout the night, then heated on a hot plate until the colour turns brown.</b><br>الكبريتيك بيتضاف حسب وزن العينة وتتساب طول الليل، وبعدها تتسخّن على سخّان لحد ما اللون يبقى بني.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 10,
+   "q": "After adding 5 mL of H₂SO₄ + HClO₄ (1:1), the colour changes in the order…\nبعد إضافة ٥ مل كبريتيك + بيركلوريك (١:١)، اللون بيتغير بالترتيب…",
+   "o": [
+    "Red, then orange, then yellow, then white crystals\nأحمر ثم برتقالي ثم أصفر ثم بلورات بيضاء",
+    "Blue, then green, then red\nأزرق ثم أخضر ثم أحمر",
+    "White, then brown, then black\nأبيض ثم بني ثم أسود",
+    "Yellow, then purple, then blue\nأصفر ثم بنفسجي ثم أزرق"
+   ],
+   "a": 0,
+   "e": "<b>Heating converts the colour to red, then orange, then yellow, and then white crystals.</b><br>التسخين بيحوّل اللون لأحمر ثم برتقالي ثم أصفر ثم بلورات بيضاء.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 10,
+   "q": "Which statement is correct about temperature?\nأنهي عبارة صحيحة عن الحرارة؟",
+   "o": [
+    "Dry ashing temperature is higher than wet ashing temperature\nحرارة الحرق الجاف أعلى من حرارة الهضم الرطب",
+    "Wet ashing temperature is higher\nحرارة الهضم الرطب أعلى",
+    "They are equal\nالاتنين متساويين",
+    "Neither uses heat\nمفيش تسخين في الاتنين"
+   ],
+   "a": 0,
+   "e": "<b>The temperature used in dry ashing is higher than the temperature used in wet ashing.</b><br>الحرارة في الحرق الجاف أعلى من الحرارة في الهضم الرطب.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
+  },
+  {
+   "l": 10,
+   "q": "Which acid mixture ratio is used in the H₂SO₄ + HClO₄ method?\nأنهي نسبة خلط بتُستخدم في طريقة الكبريتيك والبيركلوريك؟",
+   "o": [
+    "1:1\n١:١",
+    "1:2\n١:٢",
+    "1:10\n١:١٠",
+    "2:5\n٢:٥"
+   ],
+   "a": 0,
+   "e": "<b>5 mL of the (H₂SO₄ + HClO₄) mixture is added in a 1:1 ratio.</b><br>بيتضاف ٥ مل من خليط كبريتيك + بيركلوريك بنسبة ١:١.",
+   "src": "Practical Plant Nutrition 4 — Wet Ashing"
   }
  ],
  "pastExams": [],
