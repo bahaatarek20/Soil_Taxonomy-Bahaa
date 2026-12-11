@@ -22,8 +22,23 @@
 
   /* ---------- عنصر «تثبيت» في القائمة الجانبية ---------- */
   const entry = () => document.getElementById("sideInstall");
+  const dotEl = () => document.getElementById("menuInstallDot");
+  const menuEl = () => document.getElementById("menuBtn");
+  let menuLabel = null;
+
+  /* نقطة صغيرة على زر القائمة على الموبايل: نفس شرط زر السايدبار بالظبط */
+  function setDot(on) {
+    const d = dotEl(), m = menuEl();
+    if (d) d.hidden = !on;
+    if (!m) return;
+    if (menuLabel === null) menuLabel = m.getAttribute("aria-label") || "فتح القائمة";
+    m.setAttribute("aria-label", on ? menuLabel + "، التطبيق قابل للتثبيت" : menuLabel);
+    if (on) m.setAttribute("title", "التطبيق قابل للتثبيت");
+    else m.removeAttribute("title");
+  }
 
   function hideEntry() {
+    setDot(false);
     const el = entry();
     if (!el) return;
     el.hidden = true;
@@ -38,6 +53,7 @@
     el.hidden = false;
     el.classList.add("is-shown");
     el.setAttribute("aria-hidden", "false");
+    setDot(true);
   }
 
   function onEntryClick() {

@@ -293,6 +293,22 @@ html[data-theme="dark"] .install-pill { background: linear-gradient(135deg, rgba
   #sidebar:not(:hover):not(:focus-within) .install-tx { display: none; }
 }
 
+/* نقطة على زر القائمة: بتظهر بس لما المتصفح يقدر يثبّت المنصة، وبتختفي بعد التثبيت */
+#menuBtn { position: relative; }
+.inst-dot {
+  position: absolute;
+  top: 5px;
+  inset-inline-end: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #059669;
+  box-shadow: 0 0 0 2px var(--surface);
+  pointer-events: none;
+}
+.inst-dot[hidden] { display: none !important; }
+html[data-theme="dark"] .inst-dot { background: #34d399; box-shadow: 0 0 0 2px #0b1220; }
+
 /* مساحة العمل */
 .workspace {
   display: flex;
