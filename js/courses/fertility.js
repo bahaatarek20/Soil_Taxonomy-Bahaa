@@ -108,6 +108,10 @@
   {
    "id": "6",
    "label": "🧂 س٦: الكلوريد"
+  },
+  {
+   "id": "7",
+   "label": "🌿 س٧: تحليل النبات"
   }
  ],
  "quizCats": [
@@ -147,6 +151,11 @@
      "id": "s6",
      "label": "س٦",
      "filter": (q) => q.l === 6
+    },
+    {
+     "id": "s7",
+     "label": "س٧",
+     "filter": (q) => q.l === 7
     }
    ]
   }
@@ -193,6 +202,13 @@
    "title": "الكلوريد — Chloride",
    "desc": "الكلوريد في مستخلص التشبع، معايرة نترات الفضة، البلانك، ومعايرة المحلول والحساب.",
    "go": "summary/s6"
+  },
+  {
+   "id": "s7",
+   "hz": "س٧",
+   "title": "تحليل النبات وأخذ العينات — Plant Analysis",
+   "desc": "أهداف تحليل النبات وخطواته وشروط أخذ العينة والنباتات اللي تتجنبها.",
+   "go": "summary/s7"
   }
  ],
  "lectures": [
@@ -363,6 +379,37 @@
     {
      "title": "📋 القياس والمعايرة والحساب",
      "html": "<p class=\"sec-en\">Measurement, standardization and calculation</p><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Pipette 5–10 mL of the soil saturation extract into a wide-mouth Erlenmeyer flask (150 mL).</div><div class=\"bi-ar\"><b>١)</b> اسحب ٥–١٠ مل من مستخلص تشبع التربة في دورق إرلنماير واسع الفوهة (١٥٠ مل).</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Add 4 drops of 5% K₂CrO₄ solution.</div><div class=\"bi-ar\"><b>٢)</b> أضف ٤ نقط من محلول كرومات البوتاسيوم ٥٪.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Titrate against 0.01 N AgNO₃ until a permanent reddish-brown colour appears.</div><div class=\"bi-ar\"><b>٣)</b> عاير بـ٠.٠١ عياري نترات فضة لحد ما يظهر لون بني محمر ثابت.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Always run two blanks containing all reagents but no soil, and treat them in exactly the same way as the samples.</div><div class=\"bi-ar\"><b>٤)</b> شغّل دايماً بلانكين فيه كل المحاليل من غير تربة، وعاملهم بنفس طريقة العينات بالظبط.</div></div><div class=\"def\"><div class=\"bi-en\"><b>5.</b> Subtract the blank titration reading from the readings for all samples.</div><div class=\"bi-ar\"><b>٥)</b> اطرح قراءة معايرة البلانك من قراءات كل العينات.</div></div><div class=\"def\"><div class=\"bi-en\"><b>6.</b> To standardize the AgNO₃: pipette 10 mL of 0.01 N NaCl, add 4 drops of 5% K₂CrO₄, titrate against 0.01 N AgNO₃ to the permanent reddish-brown colour, take the reading and calculate the AgNO₃ normality.</div><div class=\"bi-ar\"><b>٦)</b> لمعايرة تركيز نترات الفضة: اسحب ١٠ مل من NaCl ٠.٠١ عياري، أضف ٤ نقط كرومات ٥٪، عاير بـ AgNO₃ ٠.٠١ عياري لحد اللون البني المحمر الثابت، وخد القراءة واحسب عيارية نترات الفضة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Calculation:</b> Cl (meq/L) = ((V − B) × N × 1000) ÷ V₁, where V is the volume of 0.01 N AgNO₃ titrated for the sample (mL), B is the blank titration volume (mL), V₁ is the volume of extract used for titration (mL), and N is the normality of the AgNO₃ solution.</div><div class=\"bi-ar\"><b>الحساب:</b> الكلوريد (مللي مكافئ/لتر) = ((V − B) × العيارية × ١٠٠٠) ÷ V₁، حيث V حجم نترات الفضة ٠.٠١ عياري المستهلك للعينة (مل)، وB حجم معايرة البلانك (مل)، وV₁ حجم المستخلص المستخدم في المعايرة (مل)، والعيارية هي عيارية محلول نترات الفضة.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 6</bdi> — ص ٧–١٠.</p>"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "س٧: تحليل النبات وأخذ العينات",
+   "topic": "تحليل النبات — Plant Analysis",
+   "badge": "Plant 1",
+   "badgeType": "read",
+   "quizLabel": "س٧",
+   "note": "يعني إيه تحليل نبات، أهدافه، خطواته، شروط أخذ العينة، النباتات اللي تتجنبها، وعدم تجانس العناصر.",
+   "sections": [
+    {
+     "title": "🌿 يعني إيه تحليل نبات؟",
+     "html": "<p class=\"sec-en\">What is plant analysis?</p><div class=\"def\"><div class=\"bi-en\">Plant analysis, sometimes referred to as leaf analysis, is a technique that determines the elemental content of a particular plant part.</div><div class=\"bi-ar\">تحليل النبات، وأحياناً بيتسمى تحليل الأوراق، هو طريقة لتحديد المحتوى العنصري لجزء معيّن من النبات.</div></div><div class=\"def\"><div class=\"bi-en\">Normally, plant analysis refers to a laboratory analysis of collected plant tissue.</div><div class=\"bi-ar\">وعادةً تحليل النبات معناه تحليل معملي لأنسجة نباتية تم جمعها.</div></div><div class=\"def\"><div class=\"bi-en\">Plant analysis, as a diagnostic technique, has a considerable history of application.</div><div class=\"bi-ar\">تحليل النبات كطريقة تشخيص له تاريخ طويل في التطبيق.</div></div><div class=\"def\"><div class=\"bi-en\">More recently, plant analysis results are being used to determine the combined soil and crop nutrient element status, from which a prescribed lime and fertilizer recommendation can be made.</div><div class=\"bi-ar\">وحالياً نتايج تحليل النبات بتُستخدم لتحديد الحالة الغذائية المشتركة للتربة والمحصول، ومنها تتحدد توصية الجير والسماد المطلوبة.</div></div><div class=\"def\"><div class=\"bi-en\">Using a sequence of plant analyses to track or log changes in nutrient element status during the growing season, growers can determine when supplemental fertilizer treatments are needed.</div><div class=\"bi-ar\">باستخدام سلسلة تحليلات نبات لمتابعة وتسجيل تغيّر الحالة الغذائية خلال موسم النمو، المزارع يقدر يحدد إمتى محتاج جرعات سماد إضافية.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "🎯 أهداف تحليل النبات",
+     "html": "<p class=\"sec-en\">Objectives of plant analysis</p><div class=\"def\"><div class=\"bi-en\">A number of objectives in utilizing plant analysis results have been proposed, most frequently:</div><div class=\"bi-ar\">في كذا هدف لاستخدام نتايج تحليل النبات، وأكثرها شيوعاً:</div></div><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Verification of deficiency symptoms.</div><div class=\"bi-ar\"><b>١)</b> التأكد من أعراض النقص.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Evaluation of the nutritional status of the soil/crop environment.</div><div class=\"bi-ar\"><b>٢)</b> تقييم الحالة الغذائية لبيئة التربة والمحصول.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Determination of nutrient element needs for the sampled and/or future crop.</div><div class=\"bi-ar\"><b>٣)</b> تحديد احتياج العناصر للمحصول اللي اتاخدت منه العينة و/أو المحصول الجاي.</div></div><div class=\"def\"><div class=\"bi-en\">A plant analysis is carried out as a series of steps: sampling, sample preparation, laboratory analysis, and interpretation.</div><div class=\"bi-ar\">تحليل النبات بيتنفذ كسلسلة خطوات: أخذ العينة، وتحضير العينة، والتحليل المعملي، وتفسير النتائج.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "🧺 أخذ عينة النبات: الشروط والمكوّنات",
+     "html": "<p class=\"sec-en\">Sampling techniques and components</p><div class=\"def\"><div class=\"bi-en\">Since plant species, age, plant part and time sampled are variables that affect the interpretation of a plant analysis result, careful sampling is important.</div><div class=\"bi-ar\">بما إن نوع النبات وعمره والجزء المأخوذ ووقت الأخذ كلها متغيرات بتأثر على تفسير نتيجة التحليل، فأخذ العينة بعناية مهم جداً.</div></div><div class=\"def\"><div class=\"bi-en\">In addition, most of the essential elements are not equally distributed in the plant or within its parts.</div><div class=\"bi-ar\">وكمان معظم العناصر الأساسية مش موزعة بالتساوي في النبات ولا جوه الجزء الواحد.</div></div><div class=\"def\"><div class=\"bi-en\"><b>The important components for proper plant tissue collection:</b></div><div class=\"bi-ar\"><b>المكوّنات المهمة لجمع عينة نسيج نباتي سليمة:</b></div></div><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Definite plant part taken at a specific location on the plant.</div><div class=\"bi-ar\"><b>١)</b> جزء نباتي محدد بيتاخد من مكان محدد على النبات.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Stage of plant growth or specific time of sampling.</div><div class=\"bi-ar\"><b>٢)</b> مرحلة نمو النبات أو وقت محدد لأخذ العينة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Number of parts taken per plant.</div><div class=\"bi-ar\"><b>٣)</b> عدد الأجزاء المأخوذة من كل نبات.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Number of plants selected for sampling.</div><div class=\"bi-ar\"><b>٤)</b> عدد النباتات اللي بتتاخد منها العينة.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "🚫 نباتات لازم نتجنبها",
+     "html": "<p class=\"sec-en\">Plants to be avoided</p><div class=\"def\"><div class=\"bi-en\">Plants to be avoided are ones that:</div><div class=\"bi-ar\">النباتات اللي لازم نتجنبها هي اللي:</div></div><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Have been under long climatic or nutritional stress.</div><div class=\"bi-ar\"><b>١)</b> كانت تحت إجهاد مناخي أو غذائي لفترة طويلة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Have been damaged mechanically or by insects.</div><div class=\"bi-ar\"><b>٢)</b> اتضررت ميكانيكياً أو بالحشرات.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Are infested with disease.</div><div class=\"bi-ar\"><b>٣)</b> مصابة بمرض.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Are covered with dust or soil, or foliar-applied spray materials, unless these extraneous substances can be removed effectively.</div><div class=\"bi-ar\"><b>٤)</b> مغطاة بتراب أو طين أو مواد رش ورقية، إلا لو المواد الغريبة دي اتشالت بكفاءة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>5.</b> Are border row plants or shaded leaves within the plant canopy.</div><div class=\"bi-ar\"><b>٥)</b> نباتات الصفوف الحدودية أو الأوراق المظللة داخل ظلة النبات.</div></div><div class=\"def\"><div class=\"bi-en\"><b>6.</b> Contain dead plant tissue.</div><div class=\"bi-ar\"><b>٦)</b> فيها أنسجة نباتية ميتة.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "⚖️ عدم تجانس العناصر داخل النبات",
+     "html": "<p class=\"sec-en\">Lack of homogeneity</p><div class=\"def\"><div class=\"bi-en\">How a plant tissue sample is selected is important because the distribution of the essential elements within the plant, and even within any part of the plant, is not homogeneous due to a number of factors.</div><div class=\"bi-ar\">طريقة اختيار عينة النسيج النباتي مهمة لأن توزيع العناصر الأساسية في النبات، وحتى جوه الجزء الواحد، مش متجانس لعدة أسباب.</div></div><div class=\"def\"><div class=\"bi-en\">For example, as plant tissues mature, there are changes due to the movement of mobile elements from the older tissue to newly developing tissues.</div><div class=\"bi-ar\">مثلاً، مع نضج أنسجة النبات بيحصل تغيّر بسبب انتقال العناصر المتحركة من الأنسجة القديمة للأنسجة الجديدة النامية.</div></div><div class=\"def\"><div class=\"bi-en\">There is also an accumulation of non-mobile elements.</div><div class=\"bi-ar\">وكمان فيه تراكم للعناصر غير المتحركة.</div></div><div class=\"def\"><div class=\"bi-en\">And a reduction in dry matter content.</div><div class=\"bi-ar\">وانخفاض في محتوى المادة الجافة.</div></div><div class=\"def\"><div class=\"bi-en\">Sampling must be random and fully representative of the quantity of the material to be analyzed, and the balanced part of the sample required for analysis must represent all the existing properties in the sample.</div><div class=\"bi-ar\">أخذ العينة لازم يكون عشوائي وممثّل تمثيل كامل لكمية المادة اللي هتتحلل، والجزء المتوازن من العينة المطلوب للتحليل لازم يمثّل كل الخصائص الموجودة في العينة.</div></div><div class=\"def\"><div class=\"bi-en\">Where the sample is taken for analysis may vary depending on the type, stage of maturity, age, soil type and agricultural operations.</div><div class=\"bi-ar\">مكان أخذ العينة للتحليل ممكن يختلف حسب النوع ومرحلة النضج والعمر ونوع التربة والعمليات الزراعية.</div></div><p class=\"src-line\">المصدر: .</p>"
     }
    ]
   }
@@ -805,6 +852,81 @@
    "l": 6,
    "f": "Chloride calculation\nحساب الكلوريد",
    "b": "<b>Cl (meq/L) = ((V − B) × N × 1000) ÷ V₁, with V the sample titre, B the blank, V₁ the extract volume and N the AgNO₃ normality.</b><br>الكلوريد (مللي مكافئ/لتر) = ((V − B) × العيارية × ١٠٠٠) ÷ V₁، وV معايرة العينة وB البلانك وV₁ حجم المستخلص والعيارية عيارية نترات الفضة."
+  },
+  {
+   "l": 7,
+   "f": "Plant analysis (leaf analysis)\nتحليل النبات (تحليل الأوراق)",
+   "b": "<b>A technique that determines the elemental content of a particular plant part, normally by laboratory analysis of collected plant tissue.</b><br>طريقة لتحديد المحتوى العنصري لجزء معيّن من النبات، وعادةً بتحليل معملي لأنسجة نباتية مجمّعة."
+  },
+  {
+   "l": 7,
+   "f": "Uses of plant analysis results\nاستخدامات نتايج تحليل النبات",
+   "b": "<b>Determining the combined soil and crop nutrient status, from which a lime and fertilizer recommendation is made.</b><br>تحديد الحالة الغذائية المشتركة للتربة والمحصول، ومنها تتحدد توصية الجير والسماد."
+  },
+  {
+   "l": 7,
+   "f": "Sequence of analyses during the season\nسلسلة التحليلات خلال الموسم",
+   "b": "<b>Tracking changes in nutrient status lets growers know when supplemental fertilizer is needed.</b><br>متابعة تغيّر الحالة الغذائية بتخلي المزارع يعرف إمتى محتاج سماد إضافي."
+  },
+  {
+   "l": 7,
+   "f": "Objective 1\nالهدف الأول",
+   "b": "<b>Verification of deficiency symptoms.</b><br>التأكد من أعراض النقص."
+  },
+  {
+   "l": 7,
+   "f": "Objective 2\nالهدف الثاني",
+   "b": "<b>Evaluation of the nutritional status of the soil/crop environment.</b><br>تقييم الحالة الغذائية لبيئة التربة والمحصول."
+  },
+  {
+   "l": 7,
+   "f": "Objective 3\nالهدف الثالث",
+   "b": "<b>Determination of nutrient element needs for the sampled and/or future crop.</b><br>تحديد احتياج العناصر للمحصول اللي اتاخدت منه العينة و/أو المحصول الجاي."
+  },
+  {
+   "l": 7,
+   "f": "Steps of a plant analysis\nخطوات تحليل النبات",
+   "b": "<b>Sampling, sample preparation, laboratory analysis, and interpretation.</b><br>أخذ العينة، وتحضير العينة، والتحليل المعملي، وتفسير النتائج."
+  },
+  {
+   "l": 7,
+   "f": "Variables affecting interpretation\nالمتغيرات اللي بتأثر على التفسير",
+   "b": "<b>Plant species, age, plant part, and the time of sampling.</b><br>نوع النبات، وعمره، والجزء المأخوذ، ووقت أخذ العينة."
+  },
+  {
+   "l": 7,
+   "f": "Components of proper collection\nمكوّنات الجمع السليم",
+   "b": "<b>A definite plant part at a specific location, a growth stage or time, the number of parts per plant, and the number of plants sampled.</b><br>جزء محدد من مكان محدد، ومرحلة نمو أو وقت محدد، وعدد الأجزاء من كل نبات، وعدد النباتات اللي بتتاخد منها العينة."
+  },
+  {
+   "l": 7,
+   "f": "Plants to avoid — stress and damage\nنباتات نتجنبها — الإجهاد والضرر",
+   "b": "<b>Plants under long climatic or nutritional stress, damaged mechanically or by insects, or infested with disease.</b><br>نباتات تحت إجهاد مناخي أو غذائي طويل، أو متضررة ميكانيكياً أو بالحشرات، أو مصابة بمرض."
+  },
+  {
+   "l": 7,
+   "f": "Plants to avoid — contamination\nنباتات نتجنبها — التلوث",
+   "b": "<b>Plants covered with dust or soil or foliar spray materials, unless these can be removed effectively.</b><br>نباتات مغطاة بتراب أو طين أو مواد رش ورقية، إلا لو أمكن إزالة دي بكفاءة."
+  },
+  {
+   "l": 7,
+   "f": "Plants to avoid — position and dead tissue\nنباتات نتجنبها — الموضع والأنسجة الميتة",
+   "b": "<b>Border row plants, shaded leaves within the canopy, and any tissue that is dead.</b><br>نباتات الصفوف الحدودية، والأوراق المظللة داخل الظلة، وأي نسيج ميت."
+  },
+  {
+   "l": 7,
+   "f": "Lack of homogeneity\nعدم التجانس",
+   "b": "<b>Essential elements are not equally distributed in the plant or within its parts.</b><br>العناصر الأساسية مش موزعة بالتساوي في النبات ولا جوه أجزائه."
+  },
+  {
+   "l": 7,
+   "f": "Changes as tissues mature\nالتغيّرات مع نضج الأنسجة",
+   "b": "<b>Mobile elements move from older to newly developing tissues, non-mobile elements accumulate, and dry matter content falls.</b><br>العناصر المتحركة بتنتقل من الأنسجة القديمة للجديدة، وغير المتحركة بتتراكم، ومحتوى المادة الجافة بيقل."
+  },
+  {
+   "l": 7,
+   "f": "Sampling conditions\nشروط أخذ العينة",
+   "b": "<b>Random, fully representative of the material, and the analysed part must represent all existing properties of the sample.</b><br>عشوائي، وممثّل تمثيل كامل للمادة، والجزء اللي بيتحلل لازم يمثّل كل خصائص العينة."
   }
  ],
  "questions": [
@@ -1652,6 +1774,136 @@
    "a": 0,
    "e": "<b>Cl = ((3.0 − 0.2) × 0.01 × 1000) ÷ 10 = 2.8 meq/L.</b><br>الكلوريد = ((٣.٠ − ٠.٢) × ٠.٠١ × ١٠٠٠) ÷ ١٠ = ٢.٨ مللي مكافئ/لتر.",
    "src": "ASS 418 — Practical 6: Chloride"
+  },
+  {
+   "l": 7,
+   "q": "Plant analysis is also called…\nتحليل النبات بيتسمى كمان…",
+   "o": [
+    "Leaf analysis\nتحليل الأوراق",
+    "Soil extraction\nاستخلاص التربة",
+    "Dry ashing\nالحرق الجاف",
+    "Saturated paste\nالعجينة المشبعة"
+   ],
+   "a": 0,
+   "e": "<b>Plant analysis is sometimes referred to as leaf analysis and normally means laboratory analysis of collected plant tissue.</b><br>تحليل النبات بيتسمى أحياناً تحليل الأوراق، ومعناه عادةً تحليل معملي لأنسجة نباتية مجمّعة.",
+   "src": "Practical Plant Nutrition 1 — Plant Analysis"
+  },
+  {
+   "l": 7,
+   "q": "Which of these is one of the objectives of plant analysis?\nأنهي واحدة من أهداف تحليل النبات؟",
+   "o": [
+    "Verification of deficiency symptoms\nالتأكد من أعراض النقص",
+    "Measuring soil EC\nقياس التوصيل الكهربي للتربة",
+    "Determining soil texture\nتحديد قوام التربة",
+    "Measuring soil pH only\nقياس pH التربة بس"
+   ],
+   "a": 0,
+   "e": "<b>The objectives are: verification of deficiency symptoms, evaluation of the nutritional status of the soil/crop environment, and determination of nutrient needs.</b><br>الأهداف: التأكد من أعراض النقص، وتقييم الحالة الغذائية، وتحديد احتياج العناصر.",
+   "src": "Practical Plant Nutrition 1 — Plant Analysis"
+  },
+  {
+   "l": 7,
+   "q": "The sequence of a plant analysis is…\nتسلسل تحليل النبات هو…",
+   "o": [
+    "Sampling, sample preparation, laboratory analysis, interpretation\nأخذ العينة، تحضير العينة، التحليل المعملي، التفسير",
+    "Interpretation, sampling, analysis, preparation\nالتفسير، أخذ العينة، التحليل، التحضير",
+    "Laboratory analysis, sampling, interpretation, preparation\nالتحليل، أخذ العينة، التفسير، التحضير",
+    "Sampling, interpretation, preparation, analysis\nأخذ العينة، التفسير، التحضير، التحليل"
+   ],
+   "a": 0,
+   "e": "<b>A plant analysis runs as: sampling, sample preparation, laboratory analysis and interpretation.</b><br>تحليل النبات بيمشي: أخذ العينة، تحضير العينة، التحليل المعملي، التفسير.",
+   "src": "Practical Plant Nutrition 1 — Plant Analysis"
+  },
+  {
+   "l": 7,
+   "q": "Which variables affect the interpretation of a plant analysis result?\nأنهي متغيرات بتأثر على تفسير نتيجة تحليل النبات؟",
+   "o": [
+    "Plant species, age, plant part and time of sampling\nنوع النبات وعمره والجزء المأخوذ ووقت الأخذ",
+    "Soil colour only\nلون التربة بس",
+    "The laboratory number\nالرقم المعملي",
+    "The type of filter paper\nنوع ورق الترشيح"
+   ],
+   "a": 0,
+   "e": "<b>Plant species, age, plant part and time sampled are variables that affect interpretation, which is why careful sampling matters.</b><br>نوع النبات والعمر والجزء والوقت متغيرات بتأثر على التفسير، وعشان كده أخذ العينة بعناية مهم.",
+   "src": "Practical Plant Nutrition 1 — Plant Analysis"
+  },
+  {
+   "l": 7,
+   "q": "Why are essential elements not equally distributed?\nليه العناصر الأساسية مش موزعة بالتساوي؟",
+   "o": [
+    "Because of movement of mobile elements, accumulation of non-mobile ones, and changes in dry matter\nبسبب انتقال العناصر المتحركة وتراكم غير المتحركة وتغيّر المادة الجافة",
+    "Because the plant is always diseased\nلأن النبات دايماً مريض",
+    "Because the soil is always sandy\nلأن التربة دايماً رملية",
+    "Because the lab dries the sample\nلأن المعمل بيجفف العينة"
+   ],
+   "a": 0,
+   "e": "<b>Distribution is not homogeneous: mobile elements move to new tissues, non-mobile elements accumulate, and dry matter content falls as tissues mature.</b><br>التوزيع مش متجانس: المتحرك بينتقل للأنسجة الجديدة، وغير المتحرك بيتراكم، والمادة الجافة بتقل مع النضج.",
+   "src": "Practical Plant Nutrition 1 — Plant Analysis"
+  },
+  {
+   "l": 7,
+   "q": "Which plant should be avoided when sampling?\nأنهي نبات لازم نتجنبه وقت أخذ العينة؟",
+   "o": [
+    "A border row plant\nنبات في الصف الحدودي",
+    "A healthy plant in the middle of the field\nنبات سليم في وسط الحقل",
+    "A plant at the recommended growth stage\nنبات في مرحلة النمو المطلوبة",
+    "A plant of the chosen part\nنبات من الجزء المختار"
+   ],
+   "a": 0,
+   "e": "<b>Border row plants and shaded leaves within the canopy are among the plants to be avoided.</b><br>نباتات الصفوف الحدودية والأوراق المظللة داخل الظلة من النباتات اللي لازم نتجنبها.",
+   "src": "Practical Plant Nutrition 1 — Plant Analysis"
+  },
+  {
+   "l": 7,
+   "q": "Leaves covered with dust or foliar spray materials are…\nالأوراق المغطاة بتراب أو مواد رش ورقية…",
+   "o": [
+    "Avoided unless the substances can be removed effectively\nبتتجنب إلا لو المواد دي اتشالت بكفاءة",
+    "Always acceptable\nمقبولة دايماً",
+    "Preferred for analysis\nمفضّلة للتحليل",
+    "Used only for dry ashing\nبتُستخدم للحرق الجاف بس"
+   ],
+   "a": 0,
+   "e": "<b>They are avoided unless these extraneous substances can be removed effectively.</b><br>بتتجنب إلا لو المواد الغريبة دي اتشالت بكفاءة.",
+   "src": "Practical Plant Nutrition 1 — Plant Analysis"
+  },
+  {
+   "l": 7,
+   "q": "A proper plant tissue sample must be…\nعينة النسيج النباتي السليمة لازم تكون…",
+   "o": [
+    "Random and fully representative of the material\nعشوائية وممثلة للمادة تمثيل كامل",
+    "Taken from one border plant\nمأخوذة من نبات حدودي واحد",
+    "Taken only from dead tissue\nمأخوذة من أنسجة ميتة بس",
+    "Collected without recording the stage\nمجمّعة من غير تسجيل المرحلة"
+   ],
+   "a": 0,
+   "e": "<b>Sampling must be random and fully representative, and the analysed part must represent all the properties present in the sample.</b><br>أخذ العينة لازم يكون عشوائي وممثّل، والجزء اللي بيتحلل لازم يمثّل كل خصائص العينة.",
+   "src": "Practical Plant Nutrition 1 — Plant Analysis"
+  },
+  {
+   "l": 7,
+   "q": "What are the components of proper plant tissue collection?\nإيه مكوّنات جمع عينة النبات السليمة؟",
+   "o": [
+    "Definite part, growth stage or time, number of parts per plant, number of plants\nجزء محدد، ومرحلة نمو أو وقت، وعدد الأجزاء لكل نبات، وعدد النباتات",
+    "Only the plant species\nنوع النبات بس",
+    "Only the laboratory number\nالرقم المعملي بس",
+    "Only the soil type\nنوع التربة بس"
+   ],
+   "a": 0,
+   "e": "<b>The four components are: a definite plant part at a specific location, the growth stage or time, the number of parts per plant, and the number of plants sampled.</b><br>المكوّنات الأربعة: جزء محدد من مكان محدد، ومرحلة النمو أو الوقت، وعدد الأجزاء لكل نبات، وعدد النباتات.",
+   "src": "Practical Plant Nutrition 1 — Plant Analysis"
+  },
+  {
+   "l": 7,
+   "q": "A sequence of plant analyses during the season helps the grower to know…\nسلسلة تحليلات النبات خلال الموسم بتساعد المزارع يعرف…",
+   "o": [
+    "When supplemental fertilizer is needed\nإمتى محتاج سماد إضافي",
+    "The soil texture class\nدرجة قوام التربة",
+    "The exact chloride content of the soil\nمحتوى الكلوريد بالظبط",
+    "The number of plants per hectare\nعدد النباتات في الهكتار"
+   ],
+   "a": 0,
+   "e": "<b>Tracking nutrient status with a sequence of analyses lets growers determine when supplemental fertilizer treatments are needed.</b><br>متابعة الحالة الغذائية بسلسلة تحليلات بتخلي المزارع يحدد إمتى يحتاج جرعات سماد إضافية.",
+   "src": "Practical Plant Nutrition 1 — Plant Analysis"
   }
  ],
  "pastExams": [],
