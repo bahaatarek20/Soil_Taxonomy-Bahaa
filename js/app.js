@@ -1224,6 +1224,8 @@
       if (typeof q.m === "number") return q.l === "oral" ? "من ملف موديل الشفوي " + arD(q.m) : "من ملف موديل السكشن " + arD(q.m);
     } else if (C.id === "statistics") {
       if (q.l === "sheet") return "📝 شيت السكاشن";
+    } else if (C.id === "fertility") {
+      if (typeof q.l === "number") return q.l <= 6 ? "🧪 سكاشن التربة • س" + arD(q.l) : "🌱 سكاشن النبات • س" + arD(q.l);
     } else if (C.id === "pollution") {
       if (typeof q.l === "number") return "من ملف المحاضرة " + arD(q.l);
       if (typeof q.l === "string") {
@@ -2146,7 +2148,7 @@
     $("#qCounter").textContent = `سؤال ${quiz.i + 1} من ${quiz.list.length}`;
     $("#qScore").textContent = `✓ ${quiz.score}`;
     $("#qBar").style.width = (quiz.i / quiz.list.length) * 100 + "%";
-    const lbl = typeof q.l === "number" ? lecLabel(q.l) : q.l === "prac" && q.m ? "🧪 عملي • موديل " + arD(q.m) : q.l === "oral" && q.m ? "🎙️ شفوي • موديل " + arD(q.m) : q.l === "sheet" ? "📝 شيت السكاشن" : q.l;
+    const lbl = typeof q.l === "number" ? (activeCourse && activeCourse.id === "fertility" ? "س" + arD(q.l) : lecLabel(q.l)) : q.l === "prac" && q.m ? "🧪 عملي • موديل " + arD(q.m) : q.l === "oral" && q.m ? "🎙️ شفوي • موديل " + arD(q.m) : q.l === "sheet" ? "📝 شيت السكاشن" : q.l;
     $("#qTag").textContent = `${lbl}${q.isTF ? " • صح ولا غلط" : ""}`;
 
     const fq = $("#qFreq");
@@ -2263,7 +2265,7 @@
       <h3 class="wl-title">📌 الأسئلة اللي غلطت فيها (${quiz.wrongNow.length})</h3>
       ${quiz.wrongNow.map(({ q, chosen }) => `
         <div class="wl">
-          <span class="tag">${typeof q.l === "number" ? lecLabel(q.l) : q.l === "prac" && q.m ? "🧪 عملي • موديل " + arD(q.m) : q.l === "oral" && q.m ? "🎙️ شفوي • موديل " + arD(q.m) : q.l === "sheet" ? "📝 شيت السكاشن" : escapeHTML(q.l)}</span>
+          <span class="tag">${typeof q.l === "number" ? (C.id === "fertility" ? "س" + arD(q.l) : lecLabel(q.l)) : q.l === "prac" && q.m ? "🧪 عملي • موديل " + arD(q.m) : q.l === "oral" && q.m ? "🎙️ شفوي • موديل " + arD(q.m) : q.l === "sheet" ? "📝 شيت السكاشن" : escapeHTML(q.l)}</span>
           <p class="wl-q">${escapeHTML(q.q)}</p>
           <p class="wl-a bad">✗ إجابتك: ${escapeHTML(q.o[chosen])}</p>
           <p class="wl-a good">✓ الصح: ${escapeHTML(q.o[q.a])}</p>

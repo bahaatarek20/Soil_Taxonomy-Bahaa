@@ -2779,3 +2779,10 @@ html:not(.app-ready) .foot { visibility: hidden; }
   main#app { padding-bottom: calc(11.6rem + env(safe-area-inset-bottom)) !important; }
   body.at-end main#app { padding-bottom: calc(1.4rem + env(safe-area-inset-bottom)) !important; }
 }
+
+/* ثنائي اللغة (خصوبة): الإنجليزي سطر والعربي تحته في نفس البلوك */
+.bi-en { display: block; direction: ltr; text-align: left; }
+.bi-ar { display: block; margin-top: 0.28rem; }
+#qText { white-space: pre-line; unicode-bidi: plaintext; }
+.opt > span:not(.ol) { white-space: pre-line; unicode-bidi: plaintext; }
+.sec-en { direction: ltr; text-align: left; font-weight: 800; opacity: 0.9; margin: 0 0 0.55rem; }

@@ -23,6 +23,43 @@
 
   const REGISTRY = [
     {
+      id: "fertility",
+      title: "خصوبة",
+      en: "Soil Fertility & Plant Nutrition (ASS 418)",
+      icon: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 21v-7'/><path d='M12 14c0-4 3-7 7-7 0 4-3 7-7 7z'/><path d='M12 14c0-4-3-7-7-7 0 4 3 7 7 7z'/><path d='M6 21h12'/></svg>",
+      category: "خصوبة",
+      accent: "#7c3aed",
+      accentDark: "#a78bfa",
+      status: "سكاشن التربة (س١–س٦) نازلة ✅ — سكاشن النبات بعدها",
+      statsRow: [
+        { i: "🧪", t: "١٢ سكشن: تربة + نبات" },
+        { i: "🇬🇧", t: "إنجليزي وعربي جنب بعض" },
+        { i: "📝", t: "امتحان الأربع ١٦ ديسمبر" }
+      ],
+      exams: [
+        {
+          title: "🎯 امتحان خصوبة: نظري + عملي",
+          kind: "نظري + عملي",
+          date: "الأربع ١٦ ديسمبر ٢٠٢٦ • ١:٤٥ ظهراً",
+          when: "2026-12-16T13:45:00+02:00",
+          note: "امتحان نظري وعملي. راجع سكاشن التربة الستة (أخذ العينات، الاستخلاص و pH و EC، الفسفور، البوتاسيوم، الكالسيوم والماغنسيوم، الكلوريد) وبعدها سكاشن النبات. كل سكشن وراه كويز عليه.",
+          links: [
+            { label: "س١", go: "summary/f1" }
+          ],
+          card: "🎯 خصوبة: الأربع ١٦ ديسمبر • ١:٤٥ ظهراً • نظري + عملي",
+          plan: ["f1"],
+          planRest: "📚 باقي السكاشن بتنزل ورا بعضها بنفس الشكل.",
+          expires: "2026-12-16T23:59:00+02:00"
+        }
+      ],
+      description: "خصوبة (ASS 418 — Soil Fertility & Plant Nutrition): ١٢ سكشن عملي، ستة في تحليل التربة من ملفات د. هند أحمد سيد وستة في تحليل النبات من ملفات د. داليا علي. كل جملة إنجليزي وتحتها العربي، وكل مسألة محلولة في الاختبار التفاعلي.",
+      hasLab: false,
+      file: "js/courses/fertility.js",
+      stats: {},
+      tools: [],
+      ready: true
+    },
+    {
       id: "soil-survey",
       title: "حصر وتصنيف وتقييم الأراضي",
       en: "Soil Survey, Classification & Land Evaluation",
