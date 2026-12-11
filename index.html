@@ -104,6 +104,11 @@
       </div>
 
       <div class="side-foot">
+        <!-- زر التثبيت: مخفي افتراضياً، بيظهر بس لما المتصفح يقدر يثبّت المنصة فعلاً (js/install.js) -->
+        <button type="button" class="install-pill" id="sideInstall" hidden aria-hidden="true" aria-label="تثبيت المنصة على جهازك" title="تثبيت">
+          <span class="install-ic" aria-hidden="true"><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3.5v10.5'/><path d='m7.8 10.2 4.2 4.2 4.2-4.2'/><path d='M4.5 17.5v1a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1'/></svg></span>
+          <span class="install-tx"><b>تثبيت</b><small>ثبّت المنصة على جهازك</small></span>
+        </button>
         <a href="#progress" class="streak-pill" id="sideStreak" title="سلسلة المذاكرة وتفاصيل مستواك">
           <span class="st-ic" aria-hidden="true"><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 2.5s3.9 3.9 3.9 7.8a3.9 3.9 0 0 1-7.8 0c0-1.2.5-2.3 1.2-3.2.3 1.1.9 1.9 1.7 2.3C10.6 7.2 11 4.7 12 2.5z'/><path d='M8.6 13.6a3.9 3.9 0 0 0 6.8 0'/></svg></span>
           <div><b id="sideStreakVal">0 يوم</b><small id="sideStreakSub">سلسلة المذاكرة</small></div>

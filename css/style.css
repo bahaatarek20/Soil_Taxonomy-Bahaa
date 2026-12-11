@@ -260,6 +260,39 @@ mark {
 .streak-pill small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-top: 0.08rem; }
 .side-dua { font-size: 0.75rem; color: var(--muted); text-align: center; margin: 0; line-height: 1.5; }
 
+/* زر «تثبيت» في القائمة الجانبية: مخفي افتراضياً، وبيظهر بس لما المتصفح يقدر يثبّت المنصة (beforeinstallprompt) */
+.install-pill {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: start;
+  background: linear-gradient(135deg, var(--water-soft), var(--clay-soft));
+  border: 1px solid color-mix(in srgb, var(--clay) 42%, var(--border));
+  border-radius: 13px;
+  padding: 0.58rem 0.7rem;
+  cursor: pointer;
+  font-family: var(--font-head);
+  color: var(--text);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.install-pill.is-shown { display: flex; }
+.install-pill[hidden] { display: none !important; }
+.install-pill:hover { border-color: var(--clay); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(5, 150, 105, 0.16); }
+.install-pill:active { transform: translateY(0); }
+.install-pill:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+.install-ic { flex-shrink: 0; color: var(--clay); }
+.install-ic svg { display: block; }
+.install-tx b { display: block; font-size: 0.9rem; font-weight: 900; line-height: 1.2; }
+.install-tx small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-top: 0.06rem; }
+html[data-theme="dark"] .install-pill { background: linear-gradient(135deg, rgba(2, 132, 199, 0.16), rgba(5, 150, 105, 0.18)); }
+
+/* على الديسكتوب القائمة شريط أيقونات ٦٨px وبتتفتح بالهوفر: في الوضع المقفول بنعرض الأيقونة بس */
+@media (min-width: 981px) {
+  #sidebar:not(:hover):not(:focus-within) .install-pill { justify-content: center; padding: 0.6rem 0; gap: 0; }
+  #sidebar:not(:hover):not(:focus-within) .install-tx { display: none; }
+}
+
 /* مساحة العمل */
 .workspace {
   display: flex;
