@@ -2786,3 +2786,4 @@ html:not(.app-ready) .foot { visibility: hidden; }
 #qText { white-space: pre-line; unicode-bidi: plaintext; }
 .opt > span:not(.ol) { white-space: pre-line; unicode-bidi: plaintext; }
 .sec-en { direction: ltr; text-align: left; font-weight: 800; opacity: 0.9; margin: 0 0 0.55rem; }
+#cardBack, #qExplain { unicode-bidi: plaintext; }
