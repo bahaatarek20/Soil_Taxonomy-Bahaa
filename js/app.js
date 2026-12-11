@@ -1222,6 +1222,8 @@
     } else if (C.id === "irrigation") {
       if (q.l === "app") return "من ملف الأجهزة والعدد";
       if (typeof q.m === "number") return q.l === "oral" ? "من ملف موديل الشفوي " + arD(q.m) : "من ملف موديل السكشن " + arD(q.m);
+    } else if (C.id === "statistics") {
+      if (q.l === "sheet") return "📝 شيت السكاشن";
     } else if (C.id === "pollution") {
       if (typeof q.l === "number") return "من ملف المحاضرة " + arD(q.l);
       if (typeof q.l === "string") {
@@ -1708,6 +1710,7 @@
       [1, 2, 3, 4, 5, 6, 7, 8, 9, 11].forEach((n) => items.push({ id: "l" + n, label: "م" + arD(n), fn: (c) => c.l === n }));
       cats.push({ id: "theory", label: "المحاضرات", word: "المحاضرة", items });
       const pitems = [];
+      pitems.push({ id: "sheet", label: "📝 شيت السكاشن", fn: (c) => c.l === "sheet" });
       for (let n = 1; n <= 9; n++) pitems.push({ id: "s" + n, label: "س" + arD(n), fn: (c) => c.l === "prac" && c.s === n });
       cats.push({ id: "prac", label: "السكاشن / العملي", word: "السكشن", items: pitems.filter((it) => (C.cards || []).some((c) => it.fn(c))) });
     } else if (C.id === "irrigation") {
@@ -2143,7 +2146,7 @@
     $("#qCounter").textContent = `سؤال ${quiz.i + 1} من ${quiz.list.length}`;
     $("#qScore").textContent = `✓ ${quiz.score}`;
     $("#qBar").style.width = (quiz.i / quiz.list.length) * 100 + "%";
-    const lbl = typeof q.l === "number" ? lecLabel(q.l) : q.l === "prac" && q.m ? "🧪 عملي • موديل " + arD(q.m) : q.l === "oral" && q.m ? "🎙️ شفوي • موديل " + arD(q.m) : q.l;
+    const lbl = typeof q.l === "number" ? lecLabel(q.l) : q.l === "prac" && q.m ? "🧪 عملي • موديل " + arD(q.m) : q.l === "oral" && q.m ? "🎙️ شفوي • موديل " + arD(q.m) : q.l === "sheet" ? "📝 شيت السكاشن" : q.l;
     $("#qTag").textContent = `${lbl}${q.isTF ? " • صح ولا غلط" : ""}`;
 
     const fq = $("#qFreq");
@@ -2260,7 +2263,7 @@
       <h3 class="wl-title">📌 الأسئلة اللي غلطت فيها (${quiz.wrongNow.length})</h3>
       ${quiz.wrongNow.map(({ q, chosen }) => `
         <div class="wl">
-          <span class="tag">${typeof q.l === "number" ? lecLabel(q.l) : q.l === "prac" && q.m ? "🧪 عملي • موديل " + arD(q.m) : q.l === "oral" && q.m ? "🎙️ شفوي • موديل " + arD(q.m) : escapeHTML(q.l)}</span>
+          <span class="tag">${typeof q.l === "number" ? lecLabel(q.l) : q.l === "prac" && q.m ? "🧪 عملي • موديل " + arD(q.m) : q.l === "oral" && q.m ? "🎙️ شفوي • موديل " + arD(q.m) : q.l === "sheet" ? "📝 شيت السكاشن" : escapeHTML(q.l)}</span>
           <p class="wl-q">${escapeHTML(q.q)}</p>
           <p class="wl-a bad">✗ إجابتك: ${escapeHTML(q.o[chosen])}</p>
           <p class="wl-a good">✓ الصح: ${escapeHTML(q.o[q.a])}</p>
