@@ -112,6 +112,10 @@
   {
    "id": "7",
    "label": "🌿 س٧: تحليل النبات"
+  },
+  {
+   "id": "8",
+   "label": "💧 س٨: تحضير العينة"
   }
  ],
  "quizCats": [
@@ -156,6 +160,11 @@
      "id": "s7",
      "label": "س٧",
      "filter": (q) => q.l === 7
+    },
+    {
+     "id": "s8",
+     "label": "س٨",
+     "filter": (q) => q.l === 8
     }
    ]
   }
@@ -209,6 +218,13 @@
    "title": "تحليل النبات وأخذ العينات — Plant Analysis",
    "desc": "أهداف تحليل النبات وخطواته وشروط أخذ العينة والنباتات اللي تتجنبها.",
    "go": "summary/s7"
+  },
+  {
+   "id": "s8",
+   "hz": "س٨",
+   "title": "تحضير العينة والتجفيف — Sample Preparation",
+   "desc": "الغسل، صور الماء، طرق التجفيف، حسابات الرطوبة، والطحن.",
+   "go": "summary/s8"
   }
  ],
  "lectures": [
@@ -410,6 +426,41 @@
     {
      "title": "⚖️ عدم تجانس العناصر داخل النبات",
      "html": "<p class=\"sec-en\">Lack of homogeneity</p><div class=\"def\"><div class=\"bi-en\">How a plant tissue sample is selected is important because the distribution of the essential elements within the plant, and even within any part of the plant, is not homogeneous due to a number of factors.</div><div class=\"bi-ar\">طريقة اختيار عينة النسيج النباتي مهمة لأن توزيع العناصر الأساسية في النبات، وحتى جوه الجزء الواحد، مش متجانس لعدة أسباب.</div></div><div class=\"def\"><div class=\"bi-en\">For example, as plant tissues mature, there are changes due to the movement of mobile elements from the older tissue to newly developing tissues.</div><div class=\"bi-ar\">مثلاً، مع نضج أنسجة النبات بيحصل تغيّر بسبب انتقال العناصر المتحركة من الأنسجة القديمة للأنسجة الجديدة النامية.</div></div><div class=\"def\"><div class=\"bi-en\">There is also an accumulation of non-mobile elements.</div><div class=\"bi-ar\">وكمان فيه تراكم للعناصر غير المتحركة.</div></div><div class=\"def\"><div class=\"bi-en\">And a reduction in dry matter content.</div><div class=\"bi-ar\">وانخفاض في محتوى المادة الجافة.</div></div><div class=\"def\"><div class=\"bi-en\">Sampling must be random and fully representative of the quantity of the material to be analyzed, and the balanced part of the sample required for analysis must represent all the existing properties in the sample.</div><div class=\"bi-ar\">أخذ العينة لازم يكون عشوائي وممثّل تمثيل كامل لكمية المادة اللي هتتحلل، والجزء المتوازن من العينة المطلوب للتحليل لازم يمثّل كل الخصائص الموجودة في العينة.</div></div><div class=\"def\"><div class=\"bi-en\">Where the sample is taken for analysis may vary depending on the type, stage of maturity, age, soil type and agricultural operations.</div><div class=\"bi-ar\">مكان أخذ العينة للتحليل ممكن يختلف حسب النوع ومرحلة النضج والعمر ونوع التربة والعمليات الزراعية.</div></div><p class=\"src-line\">المصدر: .</p>"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "س٨: تحضير العينة والتجفيف",
+   "topic": "تحضير العينة — Sample Preparation",
+   "badge": "Plant 2",
+   "badgeType": "read",
+   "quizLabel": "س٨",
+   "note": "الغسل وإزالة التلوث، صور الماء الثلاث، طرق التجفيف ومدته، وحسابات الرطوبة الأولية والثانوية، والطحن.",
+   "sections": [
+    {
+     "title": "📦 تحضير العينة قبل ما تروح المعمل",
+     "html": "<p class=\"sec-en\">Preparing the sample before it reaches the laboratory</p><div class=\"def\"><div class=\"bi-en\">Fresh plant tissue should not be placed in plastic bags unless the temperature is kept below 40 °F (5 °C).</div><div class=\"bi-ar\">النسيج النباتي الطازج ما يتحطش في أكياس بلاستيك إلا لو الحرارة أقل من ٤٠ فهرنهايت (٥ °م).</div></div><div class=\"def\"><div class=\"bi-en\">Air drying the tissue prior to shipment to the plant analysis laboratory will minimize the loss in dry weight.</div><div class=\"bi-ar\">تجفيف النسيج في الهواء قبل شحنه لمعمل تحليل النبات بيقلل فقد الوزن الجاف لأقل حد.</div></div><div class=\"def\"><div class=\"bi-en\">If at all possible, plant tissue should be delivered to the laboratory within 24 hours of collection.</div><div class=\"bi-ar\">ولو ممكن، النسيج النباتي لازم يوصل المعمل في خلال ٢٤ ساعة من جمعه.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "🚿 الغسل وإزالة التلوث",
+     "html": "<p class=\"sec-en\">Decontamination procedure</p><div class=\"def\"><div class=\"bi-en\">The most effective decontamination procedure is to wash quickly (20 to 30 seconds) fresh, rubbing the tissue surface gently with the fingers.</div><div class=\"bi-ar\">أكفأ طريقة لإزالة التلوث هي الغسل السريع (٢٠–٣٠ ثانية) للنسيج الطازج مع دعك سطح النسيج برفق بالأصابع.</div></div><div class=\"def\"><div class=\"bi-en\">The detergent solution is then quickly washed from the tissue surface with flowing pure water.</div><div class=\"bi-ar\">بعدها محلول المنظف بيتغسل بسرعة من سطح النسيج بماء نقي جاري.</div></div><div class=\"def\"><div class=\"bi-en\">It should be remembered that elemental concentration is based on the dry weight of tissue; therefore, any condition that affects the dry weight of collected plant tissue will affect its elemental composition.</div><div class=\"bi-ar\">لازم نفتكر إن التركيز العنصري بيتحسب على الوزن الجاف للنسيج، فأي ظرف بيأثر على الوزن الجاف للنسيج المجمّع هيأثر على تركيبه العنصري.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "💧 صور الماء في النبات وطرق التجفيف",
+     "html": "<p class=\"sec-en\">Forms of water in the plant and drying methods</p><div class=\"def\"><div class=\"bi-en\">There is water in the plant in three different forms:</div><div class=\"bi-ar\">الماء في النبات موجود في ثلاث صور مختلفة:</div></div><div class=\"def\"><div class=\"bi-en\"><b>1. Free water:</b> it represents the majority of the water found in the tissues and is easy to remove.</div><div class=\"bi-ar\"><b>١) الماء الحر:</b> بيمثّل معظم الماء الموجود في الأنسجة وسهل الإزالة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2. Hygroscopic water:</b> water associated with absorption on the cell wall components; it is difficult to remove and needs a temperature higher than 101–103 °C.</div><div class=\"bi-ar\"><b>٢) الماء الاسترطابي:</b> ماء مرتبط بالامتزاز على مكونات الجدار الخلوي، وصعب إزالته ويحتاج حرارة أعلى من ١٠١–١٠٣ °م.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3. Chemically bound water:</b> water chemically linked with carbohydrates and protein; it cannot be removed without breaking the bonds, and needs heating to about 105–120 °C.</div><div class=\"bi-ar\"><b>٣) الماء المرتبط كيميائياً:</b> ماء مرتبط كيميائياً بالكربوهيدرات والبروتين، وما ينفعش يتشال من غير كسر الروابط، ويحتاج تسخين لحوالي ١٠٥–١٢٠ °م.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Separating moisture using temperature:</b></div><div class=\"bi-ar\"><b>فصل الرطوبة باستخدام الحرارة:</b></div></div><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Electric oven under normal atmospheric pressure (100–105 °C).</div><div class=\"bi-ar\"><b>١)</b> فرن كهربائي تحت الضغط الجوي العادي (١٠٠–١٠٥ °م).</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Electric oven under normal atmospheric pressure with a fan.</div><div class=\"bi-ar\"><b>٢)</b> فرن كهربائي تحت الضغط الجوي العادي مع مروحة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Oven under vacuum (70 °C and 50 cm mercury).</div><div class=\"bi-ar\"><b>٣)</b> فرن تحت تفريغ (٧٠ °م و٥٠ سم زئبق).</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "⏱️ مدة التجفيف",
+     "html": "<p class=\"sec-en\">Period of drying</p><div class=\"def\"><div class=\"bi-en\">The period of drying depends on many factors:</div><div class=\"bi-ar\">مدة التجفيف بتعتمد على عوامل كتير:</div></div><div class=\"def\"><div class=\"bi-en\"><b>1.</b> The degree of temperature of drying.</div><div class=\"bi-ar\"><b>١)</b> درجة حرارة التجفيف.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> The type of sample.</div><div class=\"bi-ar\"><b>٢)</b> نوع العينة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> The degree of moisture.</div><div class=\"bi-ar\"><b>٣)</b> درجة الرطوبة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> The type of humidity.</div><div class=\"bi-ar\"><b>٤)</b> نوع الرطوبة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>5.</b> Method of distribution in the sample.</div><div class=\"bi-ar\"><b>٥)</b> طريقة التوزيع في العينة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>6.</b> The size of the sample molecules.</div><div class=\"bi-ar\"><b>٦)</b> حجم جزيئات العينة.</div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "🧮 الرطوبة الأولية والثانوية والحسابات",
+     "html": "<p class=\"sec-en\">Primary and secondary moisture and the calculations</p><div class=\"def\"><div class=\"bi-en\">The primary moisture is obtained by drying at 70–80 °C under normal atmospheric pressure, which is the elimination of free water: 50–90% in green parts and 7–15% in seeds and hard parts.</div><div class=\"bi-ar\">الرطوبة الأولية بتتحصل عليها بالتجفيف على ٧٠–٨٠ °م تحت الضغط الجوي العادي، وهي إزالة الماء الحر: ٥٠–٩٠٪ في الأجزاء الخضراء و٧–١٥٪ في البذور والأجزاء الصلبة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Primary moisture % = ((fresh weight − dry weight at 70 °C) × 100) ÷ fresh weight</b></div><div class=\"bi-ar\"><b>الرطوبة الأولية ٪ = ((الوزن الطازج − الوزن الجاف على ٧٠ °م) × ١٠٠) ÷ الوزن الطازج</b></div></div><div class=\"def\"><div class=\"bi-en\">The secondary moisture is obtained by drying at 105 °C under normal atmospheric pressure, and represents 2–5%.</div><div class=\"bi-ar\">الرطوبة الثانوية بتتحصل عليها بالتجفيف على ١٠٥ °م تحت الضغط الجوي العادي، وبتمثّل ٢–٥٪.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Secondary moisture % = ((dry weight at 70 °C − dry weight at 105 °C) × 100) ÷ fresh weight</b></div><div class=\"bi-ar\"><b>الرطوبة الثانوية ٪ = ((الوزن الجاف على ٧٠ °م − الوزن الجاف على ١٠٥ °م) × ١٠٠) ÷ الوزن الطازج</b></div></div><div class=\"def\"><div class=\"bi-en\">Total moisture = primary moisture + secondary moisture.</div><div class=\"bi-ar\">الرطوبة الكلية = الرطوبة الأولية + الرطوبة الثانوية.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Total moisture % = ((fresh weight − dry weight at 105 °C) × 100) ÷ fresh weight</b></div><div class=\"bi-ar\"><b>الرطوبة الكلية ٪ = ((الوزن الطازج − الوزن الجاف على ١٠٥ °م) × ١٠٠) ÷ الوزن الطازج</b></div></div><p class=\"src-line\">المصدر: .</p>"
+    },
+    {
+     "title": "⚙️ الطحن وتجهيز العينة للتحليل",
+     "html": "<p class=\"sec-en\">Milling and preparing the sample for analysis</p><div class=\"def\"><div class=\"bi-en\">If the milling device is made of steel, Fe will be added to the sample; and if the particle size reduction device has brass fittings, copper (Cu) and zinc (Zn) will be added to the sample.</div><div class=\"bi-ar\">لو جهاز الطحن من الصلب، بيتضاف حديد (Fe) للعينة؛ ولو جهاز تصغير الحبيبات فيه وصلات نحاس أصفر، بيتضاف نحاس (Cu) وزنك (Zn) للعينة.</div></div><div class=\"def\"><div class=\"bi-en\">Oven drying at 70 °C and sample size reduction (milling) prepares the sample for laboratory analysis.</div><div class=\"bi-ar\">التجفيف في الفرن على ٧٠ °م وتصغير حجم العينة (الطحن) بيجهّز العينة للتحليل المعملي.</div></div><div class=\"def\"><div class=\"bi-en\">Then the organic matter in the tissue must be destroyed by either wet acid oxidation or high temperature dry ashing, in order to bring the elements into a suitable form for analysis.</div><div class=\"bi-ar\">بعدها المادة العضوية في النسيج لازم تتكسّر إما بالأكسدة الحمضية الرطبة أو بالحرق الجاف على حرارة عالية، عشان العناصر تتحول لصورة مناسبة للتحليل.</div></div><p class=\"src-line\">المصدر: .</p>"
     }
    ]
   }
@@ -927,6 +978,86 @@
    "l": 7,
    "f": "Sampling conditions\nشروط أخذ العينة",
    "b": "<b>Random, fully representative of the material, and the analysed part must represent all existing properties of the sample.</b><br>عشوائي، وممثّل تمثيل كامل للمادة، والجزء اللي بيتحلل لازم يمثّل كل خصائص العينة."
+  },
+  {
+   "l": 8,
+   "f": "Fresh tissue in plastic bags\nالنسيج الطازج في أكياس بلاستيك",
+   "b": "<b>Not allowed unless the temperature is kept below 40 °F (5 °C).</b><br>ممنوع إلا لو الحرارة أقل من ٤٠ فهرنهايت (٥ °م)."
+  },
+  {
+   "l": 8,
+   "f": "Air drying before shipment\nالتجفيف في الهواء قبل الشحن",
+   "b": "<b>It minimizes the loss in dry weight before the sample reaches the laboratory.</b><br>بيقلل فقد الوزن الجاف قبل ما العينة توصل المعمل."
+  },
+  {
+   "l": 8,
+   "f": "Delivery time\nوقت التوصيل",
+   "b": "<b>Plant tissue should reach the laboratory within 24 hours of collection whenever possible.</b><br>النسيج النباتي يوصل المعمل في خلال ٢٤ ساعة من جمعه لو ممكن."
+  },
+  {
+   "l": 8,
+   "f": "Decontamination\nإزالة التلوث",
+   "b": "<b>Wash quickly (20–30 seconds) with the tissue fresh, rubbing the surface gently with the fingers, then rinse the detergent with flowing pure water.</b><br>غسل سريع (٢٠–٣٠ ثانية) والنسيج طازج مع دعك السطح برفق بالأصابع، وبعدها شطف المنظف بماء نقي جاري."
+  },
+  {
+   "l": 8,
+   "f": "Why dry weight matters\nليه الوزن الجاف مهم",
+   "b": "<b>Elemental concentration is based on the dry weight of tissue, so anything that changes dry weight changes the elemental composition.</b><br>التركيز العنصري بيتحسب على الوزن الجاف، فأي حاجة تغيّر الوزن الجاف بتغيّر التركيب العنصري."
+  },
+  {
+   "l": 8,
+   "f": "Free water\nالماء الحر",
+   "b": "<b>The majority of the water in the tissues, and the easiest to remove.</b><br>معظم الماء الموجود في الأنسجة، وأسهل صورة في الإزالة."
+  },
+  {
+   "l": 8,
+   "f": "Hygroscopic water\nالماء الاسترطابي",
+   "b": "<b>Water absorbed on the cell wall components; difficult to remove and needs more than 101–103 °C.</b><br>ماء ممتز على مكونات الجدار الخلوي، وصعب الإزالة ويحتاج أعلى من ١٠١–١٠٣ °م."
+  },
+  {
+   "l": 8,
+   "f": "Chemically bound water\nالماء المرتبط كيميائياً",
+   "b": "<b>Water chemically linked with carbohydrates and protein; it needs about 105–120 °C and cannot be removed without breaking the bonds.</b><br>ماء مرتبط كيميائياً بالكربوهيدرات والبروتين، ويحتاج حوالي ١٠٥–١٢٠ °م وما يتشالش من غير كسر الروابط."
+  },
+  {
+   "l": 8,
+   "f": "Drying by temperature\nالتجفيف بالحرارة",
+   "b": "<b>Electric oven at 100–105 °C under normal pressure, an oven with a fan, or a vacuum oven at 70 °C and 50 cm mercury.</b><br>فرن كهربائي على ١٠٠–١٠٥ °م تحت الضغط العادي، أو فرن بمروحة، أو فرن تفريغ على ٧٠ °م و٥٠ سم زئبق."
+  },
+  {
+   "l": 8,
+   "f": "Period of drying — factors\nمدة التجفيف — العوامل",
+   "b": "<b>Temperature, sample type, degree of moisture, type of humidity, distribution method, and size of the sample molecules.</b><br>الحرارة، ونوع العينة، ودرجة الرطوبة، ونوع الرطوبة، وطريقة التوزيع، وحجم جزيئات العينة."
+  },
+  {
+   "l": 8,
+   "f": "Primary moisture\nالرطوبة الأولية",
+   "b": "<b>Drying at 70–80 °C at normal pressure, i.e. removing free water: 50–90% in green parts, 7–15% in seeds and hard parts.</b><br>تجفيف على ٧٠–٨٠ °م تحت الضغط العادي، يعني إزالة الماء الحر: ٥٠–٩٠٪ في الأجزاء الخضراء و٧–١٥٪ في البذور والأجزاء الصلبة."
+  },
+  {
+   "l": 8,
+   "f": "Primary moisture formula\nقانون الرطوبة الأولية",
+   "b": "<b>Primary moisture % = ((fresh weight − dry weight at 70 °C) × 100) ÷ fresh weight.</b><br>الرطوبة الأولية ٪ = ((الوزن الطازج − الوزن الجاف على ٧٠ °م) × ١٠٠) ÷ الوزن الطازج."
+  },
+  {
+   "l": 8,
+   "f": "Secondary moisture\nالرطوبة الثانوية",
+   "b": "<b>Drying at 105 °C at normal pressure; it represents 2–5%, and its formula is ((dry 70 °C − dry 105 °C) × 100) ÷ fresh weight.</b><br>تجفيف على ١٠٥ °م تحت الضغط العادي، وتمثّل ٢–٥٪، وقانونها ((جاف ٧٠ − جاف ١٠٥) × ١٠٠) ÷ الوزن الطازج."
+  },
+  {
+   "l": 8,
+   "f": "Total moisture\nالرطوبة الكلية",
+   "b": "<b>Primary + secondary moisture, equal to ((fresh weight − dry weight at 105 °C) × 100) ÷ fresh weight.</b><br>الأولية + الثانوية، وتساوي ((الوزن الطازج − الوزن الجاف على ١٠٥ °م) × ١٠٠) ÷ الوزن الطازج."
+  },
+  {
+   "l": 8,
+   "f": "Milling contamination\nتلوث الطحن",
+   "b": "<b>A steel mill adds Fe to the sample, and brass fittings add Cu and Zn.</b><br>الطاحونة الصلب بتضيف حديد للعينة، والوصلات النحاس الأصفر بتضيف نحاس وزنك."
+  },
+  {
+   "l": 8,
+   "f": "Preparing the sample for analysis\nتجهيز العينة للتحليل",
+   "b": "<b>Oven drying at 70 °C and milling, then destroying organic matter by wet acid oxidation or dry ashing to bring elements into a suitable form.</b><br>تجفيف على ٧٠ °م وطحن، وبعدها تكسير المادة العضوية بالأكسدة الحمضية الرطبة أو الحرق الجاف عشان العناصر تبقى في صورة مناسبة."
   }
  ],
  "questions": [
@@ -1904,6 +2035,162 @@
    "a": 0,
    "e": "<b>Tracking nutrient status with a sequence of analyses lets growers determine when supplemental fertilizer treatments are needed.</b><br>متابعة الحالة الغذائية بسلسلة تحليلات بتخلي المزارع يحدد إمتى يحتاج جرعات سماد إضافية.",
    "src": "Practical Plant Nutrition 1 — Plant Analysis"
+  },
+  {
+   "l": 8,
+   "q": "Fresh plant tissue may be placed in plastic bags only if…\nالنسيج النباتي الطازج ممكن يتحط في أكياس بلاستيك بس لو…",
+   "o": [
+    "The temperature is kept below 40 °F (5 °C)\nالحرارة أقل من ٤٠ فهرنهايت (٥ °م)",
+    "The sample is dry\nالعينة جافة",
+    "The bag is sealed tight\nالكيس مقفول بإحكام",
+    "The sample is frozen below 0 °F\nالعينة متجمدة تحت صفر فهرنهايت"
+   ],
+   "a": 0,
+   "e": "<b>Fresh tissue should not be placed in plastic bags unless the temperature is kept below 40 °F (5 °C).</b><br>النسيج الطازج ما يتحطش في أكياس بلاستيك إلا لو الحرارة أقل من ٤٠ فهرنهايت (٥ °م).",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "Plant tissue should reach the laboratory within…\nالنسيج النباتي لازم يوصل المعمل في خلال…",
+   "o": [
+    "24 hours of collection\n٢٤ ساعة من الجمع",
+    "One week\nأسبوع",
+    "3 days\n٣ أيام",
+    "12 hours of drying\n١٢ ساعة من التجفيف"
+   ],
+   "a": 0,
+   "e": "<b>If at all possible, plant tissue should be delivered within 24 hours of collection.</b><br>لو ممكن، النسيج يوصل في خلال ٢٤ ساعة من جمعه.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "The most effective decontamination procedure is…\nأكفأ طريقة لإزالة التلوث هي…",
+   "o": [
+    "Quick washing for 20–30 seconds with gentle rubbing, then rinsing with flowing pure water\nغسل سريع ٢٠–٣٠ ثانية مع دعك رفيع، ثم شطف بماء نقي جاري",
+    "Soaking overnight in detergent\nنقع ليلة كاملة في منظف",
+    "Boiling in distilled water\nغلي في ماء مقطر",
+    "Brushing with a hard brush\nفرك بفرشاة خشنة"
+   ],
+   "a": 0,
+   "e": "<b>Wash quickly (20–30 seconds) while the tissue is fresh, rubbing gently with the fingers, then wash the detergent with flowing pure water.</b><br>غسل سريع ٢٠–٣٠ ثانية والنسيج طازج مع دعك بالأصابع، وبعدها شطف المنظف بماء نقي جاري.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "Elemental concentration is expressed on…\nالتركيز العنصري بيتحسب على…",
+   "o": [
+    "The dry weight of tissue\nالوزن الجاف للنسيج",
+    "The fresh weight only\nالوزن الطازج بس",
+    "The volume of the sample\nحجم العينة",
+    "The number of leaves\nعدد الأوراق"
+   ],
+   "a": 0,
+   "e": "<b>Concentration is based on dry weight, so any condition affecting dry weight affects the elemental composition.</b><br>التركيز على الوزن الجاف، فأي ظرف بيأثر على الوزن الجاف بيأثر على التركيب العنصري.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "Which water form is the majority and easiest to remove?\nأنهي صورة ماء هي الأكثر والأسهل إزالة؟",
+   "o": [
+    "Free water\nالماء الحر",
+    "Hygroscopic water\nالماء الاسترطابي",
+    "Chemically bound water\nالماء المرتبط كيميائياً",
+    "Water of crystallization\nماء التبلور"
+   ],
+   "a": 0,
+   "e": "<b>Free water represents the majority of the water in the tissues and is easy to remove.</b><br>الماء الحر بيمثّل معظم الماء في الأنسجة وسهل الإزالة.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "Hygroscopic water needs a temperature higher than…\nالماء الاسترطابي بيحتاج حرارة أعلى من…",
+   "o": [
+    "101–103 °C\n١٠١–١٠٣ °م",
+    "60 °C\n٦٠ °م",
+    "70 °C\n٧٠ °م",
+    "150 °C\n١٥٠ °م"
+   ],
+   "a": 0,
+   "e": "<b>Hygroscopic water is absorbed on cell wall components and needs more than 101–103 °C.</b><br>الماء الاسترطابي ممتز على مكونات الجدار الخلوي ويحتاج أعلى من ١٠١–١٠٣ °م.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "Primary moisture is obtained by drying at…\nالرطوبة الأولية بتتحصل عليها بالتجفيف على…",
+   "o": [
+    "70–80 °C under normal pressure\n٧٠–٨٠ °م تحت الضغط العادي",
+    "105 °C under normal pressure\n١٠٥ °م تحت الضغط العادي",
+    "550 °C in a muffle furnace\n٥٥٠ °م في فرن الحرق",
+    "40 °C in a vacuum oven\n٤٠ °م في فرن تفريغ"
+   ],
+   "a": 0,
+   "e": "<b>Primary moisture is drying at 70–80 °C at normal atmospheric pressure, which removes free water.</b><br>الرطوبة الأولية تجفيف على ٧٠–٨٠ °م تحت الضغط الجوي العادي، وبتشيل الماء الحر.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "Secondary moisture represents about…\nالرطوبة الثانوية بتمثّل حوالي…",
+   "o": [
+    "2–5%\n٢–٥٪",
+    "50–90%\n٥٠–٩٠٪",
+    "20–30%\n٢٠–٣٠٪",
+    "7–15%\n٧–١٥٪"
+   ],
+   "a": 0,
+   "e": "<b>Secondary moisture is obtained at 105 °C and represents 2–5%; the 7–15% figure belongs to seeds and hard parts in primary moisture.</b><br>الرطوبة الثانوية على ١٠٥ °م وتمثّل ٢–٥٪، أما ٧–١٥٪ فخاصة بالبذور والأجزاء الصلبة في الرطوبة الأولية.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "Total moisture % equals…\nالرطوبة الكلية ٪ تساوي…",
+   "o": [
+    "((fresh − dry at 105 °C) × 100) ÷ fresh\n((الطازج − الجاف على ١٠٥) × ١٠٠) ÷ الطازج",
+    "((fresh − dry at 70 °C) × 100) ÷ fresh\n((الطازج − الجاف على ٧٠) × ١٠٠) ÷ الطازج",
+    "(dry 70 − dry 105) ÷ fresh\n(جاف ٧٠ − جاف ١٠٥) ÷ الطازج",
+    "fresh ÷ dry × 100\nالطازج ÷ الجاف × ١٠٠"
+   ],
+   "a": 0,
+   "e": "<b>Total moisture is primary + secondary, which simplifies to ((fresh − dry at 105 °C) × 100) ÷ fresh.</b><br>الرطوبة الكلية = الأولية + الثانوية، وبتتساوي ((الطازج − الجاف على ١٠٥) × ١٠٠) ÷ الطازج.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "If fresh weight = 10 g, dry at 70 °C = 3 g and dry at 105 °C = 2.7 g, the primary moisture % is…\nلو الطازج ١٠ جم والجاف على ٧٠ = ٣ جم والجاف على ١٠٥ = ٢.٧ جم، الرطوبة الأولية ٪ تساوي…",
+   "o": [
+    "70%\n٧٠٪",
+    "73%\n٧٣٪",
+    "30%\n٣٠٪",
+    "3%\n٣٪"
+   ],
+   "a": 0,
+   "e": "<b>Primary moisture % = ((10 − 3) × 100) ÷ 10 = 70%.</b><br>الرطوبة الأولية ٪ = ((١٠ − ٣) × ١٠٠) ÷ ١٠ = ٧٠٪.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "A steel milling device adds … to the sample.\nجهاز الطحن الصلب بيضيف … للعينة.",
+   "o": [
+    "Iron (Fe)\nحديد",
+    "Copper (Cu)\nنحاس",
+    "Zinc (Zn)\nزنك",
+    "Manganese (Mn)\nمنجنيز"
+   ],
+   "a": 0,
+   "e": "<b>A steel mill adds Fe; brass fittings add Cu and Zn.</b><br>الطاحونة الصلب بتضيف حديد، والوصلات النحاس الأصفر بتضيف نحاس وزنك.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
+  },
+  {
+   "l": 8,
+   "q": "After drying and milling, the organic matter is destroyed by…\nبعد التجفيف والطحن، المادة العضوية بتتكسر بـ…",
+   "o": [
+    "Wet acid oxidation or high temperature dry ashing\nالأكسدة الحمضية الرطبة أو الحرق الجاف على حرارة عالية",
+    "Washing with detergent\nالغسل بالمنظف",
+    "Air drying only\nالتجفيف في الهواء بس",
+    "Sieving through Whatman paper\nالنخل بورق واتمان"
+   ],
+   "a": 0,
+   "e": "<b>Organic matter must be destroyed by wet acid oxidation or dry ashing to bring the elements into a suitable form for analysis.</b><br>المادة العضوية لازم تتكسر بالأكسدة الحمضية الرطبة أو الحرق الجاف عشان العناصر تبقى في صورة مناسبة للتحليل.",
+   "src": "Practical Plant Nutrition 2 — Sample Preparation"
   }
  ],
  "pastExams": [],
