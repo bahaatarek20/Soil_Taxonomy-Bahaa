@@ -95,6 +95,10 @@
   {
    "id": "3",
    "label": "🧫 س٣: الفسفور المتاح"
+  },
+  {
+   "id": "4",
+   "label": "🌾 س٤: البوتاسيوم"
   }
  ],
  "quizCats": [
@@ -119,6 +123,11 @@
      "id": "s3",
      "label": "س٣",
      "filter": (q) => q.l === 3
+    },
+    {
+     "id": "s4",
+     "label": "س٤",
+     "filter": (q) => q.l === 4
     }
    ]
   }
@@ -144,6 +153,13 @@
    "title": "الفسفور المتاح — Available Phosphorus",
    "desc": "الهدف من الاختبار، أولسن وبراي وباقي الطرق، المحاليل، خطوات العمل، والمحاليل القياسية ومنحنى المعايرة.",
    "go": "summary/s3"
+  },
+  {
+   "id": "s4",
+   "hz": "س٤",
+   "title": "البوتاسيوم — Potassium",
+   "desc": "عوامل إتاحة البوتاسيوم، صوره في التربة ونسب إتاحتها، طريقة خلات الأمونيوم ١ عياري، والمحاليل القياسية.",
+   "go": "summary/s4"
   }
  ],
  "lectures": [
@@ -237,6 +253,33 @@
     {
      "title": "📏 المحاليل القياسية والأجهزة",
      "html": "<p class=\"sec-en\">Standard solutions and apparatus</p><div class=\"def\"><div class=\"bi-en\">Dry about 2.5 g potassium dihydrogen phosphate (KH₂PO₄) in an oven at 105 °C for 1 hour, cool in a desiccator and store in a tightly stoppered bottle.</div><div class=\"bi-ar\">جفّف حوالي ٢.٥ جم فوسفات بوتاسيوم أحادي الهيدروجين (KH₂PO₄) في فرن على ١٠٥ °م لمدة ساعة، برّده في مجفف واحفظه في زجاجة مقفولة بإحكام.</div></div><div class=\"def\"><div class=\"bi-en\">Dissolve 2.197 g dried KH₂PO₄ in DI water and bring to 1-L volume; this is the stock solution and contains 500 ppm P.</div><div class=\"bi-ar\">ذوّب ٢.١٩٧ جم من KH₂PO₄ المجفف في ماء منزوع الأيونات وكمّل لـ١ لتر؛ ده المحلول الأصلي ويحتوي ٥٠٠ جزء في المليون فسفور.</div></div><div class=\"def\"><div class=\"bi-en\">Dilute 50 mL of the stock solution to 250-mL volume with DI water; this diluted stock contains 100 ppm P.</div><div class=\"bi-ar\">خفّف ٥٠ مل من المحلول الأصلي لـ٢٥٠ مل بماء منزوع الأيونات؛ المحلول المخفف ده يحتوي ١٠٠ جزء في المليون فسفور.</div></div><div class=\"def\"><div class=\"bi-en\">Dilute 5, 10, 15, 20 and 25 mL of the diluted stock to 500-mL numbered flasks and bring to volume; these contain 1, 2, 3, 4 and 5 ppm P respectively.</div><div class=\"bi-ar\">خفّف ٥ و١٠ و١٥ و٢٠ و٢٥ مل من المحلول المخفف في دوارق ٥٠٠ مل مرقّمة وكمّل الحجم؛ فبتدّي ١ و٢ و٣ و٤ و٥ جزء في المليون فسفور على الترتيب.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Apparatus:</b> mechanical shaker and spectrophotometer. The sample is placed in a cuvette inside the instrument, light passes through the cell at the selected wavelength (660 nm), and the absorbance is read.</div><div class=\"bi-ar\"><b>الأجهزة:</b> هزاز ميكانيكي وسبكتروفوتوميتر. العينة بتتحط في كيوفيت جوه الجهاز، والضوء بيعدي خلال الخلية على الطول الموجي المختار (٦٦٠ نانومتر)، وبتتقرأ الامتصاصية.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 3</bdi> — ص ١١–١٣.</p>"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "س٤: البوتاسيوم",
+   "topic": "البوتاسيوم — Determination of Potassium in Soil",
+   "badge": "Practical 4",
+   "badgeType": "read",
+   "quizLabel": "س٤",
+   "note": "عوامل إتاحة البوتاسيوم، صوره في التربة ونسب إتاحتها، طريقة خلات الأمونيوم، والأجهزة والمحاليل القياسية.",
+   "sections": [
+    {
+     "title": "🧪 مقدمة وعوامل إتاحة البوتاسيوم",
+     "html": "<p class=\"sec-en\">Introduction and factors affecting K availability</p><div class=\"def\"><div class=\"bi-en\">Potassium (K⁺) is the third most likely element, after nitrogen and phosphorus, to limit plant productivity.</div><div class=\"bi-ar\">البوتاسيوم (K⁺) هو العنصر الثالث بعد النيتروجين والفسفور في احتمال تحديد إنتاجية النبات.</div></div><div class=\"def\"><div class=\"bi-en\">It is present in the soil solution as a positively charged cation (K⁺), and therefore it is commonly applied as fertilizer.</div><div class=\"bi-ar\">موجود في محلول التربة ككاتيون موجب الشحنة (K⁺)، وعشان كده بيتضاف كسماد بشكل شائع.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Factors affecting K availability:</b></div><div class=\"bi-ar\"><b>العوامل اللي بتأثر على إتاحة البوتاسيوم:</b></div></div><div class=\"def\"><div class=\"bi-en\"><b>1. Types of soil colloids:</b> the ability of various colloids to fix K varies (2:1 colloids).</div><div class=\"bi-ar\"><b>١) أنواع غرويات التربة:</b> قدرة الغرويات المختلفة على تثبيت البوتاسيوم بتختلف (غرويات ٢:١).</div></div><div class=\"def\"><div class=\"bi-en\"><b>2. Wetting and drying of soils:</b> this physically affects the structure of the colloids.</div><div class=\"bi-ar\"><b>٢) ترطيب التربة وتجفيفها:</b> بيأثر فيزيائياً على تركيب الغرويات.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3. Soil acidity (pH):</b> high pH increases the fixation of K because of less H⁺ and Al³⁺ at the exchange sites.</div><div class=\"bi-ar\"><b>٣) حموضة التربة (pH):</b> الـ pH العالي بيزيد تثبيت البوتاسيوم لقلة H⁺ و Al³⁺ على مواقع التبادل.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 4</bdi> — ص ٣ و٤.</p>"
+    },
+    {
+     "title": "🧱 صور البوتاسيوم في التربة وإتاحتها",
+     "html": "<p class=\"sec-en\">Forms of potassium in soil and their availability</p><div class=\"def\"><div class=\"bi-en\">The diagram of K forms in soil runs from water soluble K and exchangeable K, through non-exchangeable K and mineral K, down to the soil potassium reserves (K supply).</div><div class=\"bi-ar\">رسمة صور البوتاسيوم في التربة بتمشي من البوتاسيوم الذائب في الماء والمتبادل، مروراً بالبوتاسيوم غير المتبادل والبوتاسيوم المعدني، وصولاً لاحتياطي البوتاسيوم في التربة (مخزون K).</div></div><div class=\"def\"><div class=\"bi-en\">The diagram also shows the K cycle: crop residue K, leaf litter fall K, root recycling K to soil, and mining of sub-soil K.</div><div class=\"bi-ar\">الرسمة كمان بتوضح دورة البوتاسيوم: بوتاسيوم بقايا المحصول، وبوتاسيوم أوراق متساقطة، وإعادة تدوير البوتاسيوم للتربة عن طريق الجذور، واستخراج البوتاسيوم من تحت التربة.</div></div><div class=\"tbl-scroll\"><table class=\"tbl\"><thead><tr><th>Form in soil / الصورة في التربة</th><th>Availability / الإتاحة</th></tr></thead><tbody><tr><td>K in primary mineral structure<br>بوتاسيوم داخل تركيب المعادن الأولية</td><td><div class=\"bi-en\">Unavailable — 90–98% of all soil K.</div><div class=\"bi-ar\">غير متاح — ٩٠–٩٨٪ من بوتاسيوم التربة.</div></td></tr><tr><td>K in non-exchangeable positions of secondary minerals<br>بوتاسيوم في مواقع غير متبادلة بالمعادن الثانوية</td><td><div class=\"bi-en\">Slowly available: fixed K is not easily exchangeable and is in equilibrium with the more available forms.</div><div class=\"bi-ar\">متاح ببطء: البوتاسيوم المثبّت مش سهل التبادل وهو في اتزان مع الصور الأكثر إتاحة.</div></td></tr><tr><td>K in exchangeable form on soil colloid surfaces<br>بوتاسيوم متبادل على أسطح غرويات التربة</td><td><div class=\"bi-en\">Readily available — 1–2% of all soil K, and about 90% of the readily available K.</div><div class=\"bi-ar\">متاح بسهولة — ١–٢٪ من بوتاسيوم التربة، وحوالي ٩٠٪ من البوتاسيوم المتاح بسهولة.</div></td></tr><tr><td>K ions soluble in water<br>أيونات بوتاسيوم ذائبة في الماء</td><td><div class=\"bi-en\">Readily available, but subject to leaching and in equilibrium with the exchangeable form.</div><div class=\"bi-ar\">متاح بسهولة، لكنه معرّض للغسيل وهو في اتزان مع الصورة المتبادلة.</div></td></tr></tbody></table></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 4</bdi> — ص ٥ و٦.</p>"
+    },
+    {
+     "title": "⚗️ طريقة التقدير والمحاليل والأجهزة",
+     "html": "<p class=\"sec-en\">Method of determination, reagents and tools</p><div class=\"def\"><div class=\"bi-en\">The neutral 1 N ammonium acetate (NH₄OAc) method, which extracts both the soluble and the exchangeable K, is the most common soil test method used to develop K fertilizer recommendations.</div><div class=\"bi-ar\">طريقة خلات الأمونيوم المتعادلة ١ عياري (NH₄OAc)، اللي بتستخلص البوتاسيوم الذائب والمتبادل مع بعض، هي أكثر طريقة اختبار تربة شائعة تُستخدم لوضع توصيات التسميد البوتاسي.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Reagents:</b> ammonium acetate (NH₄OAc) solution (1 N, pH = 7) and potassium chloride (KCl).</div><div class=\"bi-ar\"><b>المحاليل:</b> محلول خلات الأمونيوم (١ عياري، pH = ٧) وكلوريد البوتاسيوم (KCl).</div></div><div class=\"def\"><div class=\"bi-en\"><b>Tools:</b> measuring flasks, shaking bottles, filter paper, and a flame photometer.</div><div class=\"bi-ar\"><b>الأدوات:</b> دوراق مدرجة، وزجاجات رج، وورق ترشيح، وجهاز الفوتومتر اللهبي (Flame photometer).</div></div><div class=\"def\"><div class=\"bi-en\">The flame photometer works on the principle that the element in the flame emits light, and the reading is related to its concentration in the extract.</div><div class=\"bi-ar\">الفوتومتر اللهبي شغله قائم على إن العنصر في اللهب بيصدر ضوء، والقراءة بتتناسب مع تركيزه في المستخلص.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 4</bdi> — ص ٧–١٠.</p>"
+    },
+    {
+     "title": "📋 خطوات العمل والمحاليل القياسية",
+     "html": "<p class=\"sec-en\">Procedure and standard solutions</p><div class=\"def\"><div class=\"bi-en\"><b>1.</b> Weigh accurately 20 g of soil and transfer into a shaking bottle.</div><div class=\"bi-ar\"><b>١)</b> زِن بدقة ٢٠ جم تربة وانقلها لزجاجة الرج.</div></div><div class=\"def\"><div class=\"bi-en\"><b>2.</b> Add 100 ml of 1 N ammonium acetate solution to the bottle and shake for 15 minutes.</div><div class=\"bi-ar\"><b>٢)</b> أضف ١٠٠ مل محلول خلات أمونيوم ١ عياري ورج لمدة ١٥ دقيقة.</div></div><div class=\"def\"><div class=\"bi-en\"><b>3.</b> Prepare a series of K standard solutions from the stock solution of 0.005 N KCl already prepared.</div><div class=\"bi-ar\"><b>٣)</b> حضّر سلسلة محاليل بوتاسيوم قياسية من المحلول الأصلي ٠.٠٠٥ عياري KCl المجهّز.</div></div><div class=\"def\"><div class=\"bi-en\"><b>4.</b> Determine the K concentration in the extract by flame photometer.</div><div class=\"bi-ar\"><b>٤)</b> حدّد تركيز البوتاسيوم في المستخلص بالفوتومتر اللهبي.</div></div><div class=\"def\"><div class=\"bi-en\"><b>Stock solution — KCl 0.005 N:</b> dissolve 0.3728 g of dried KCl in one litre of the extracting solution (ammonium acetate).</div><div class=\"bi-ar\"><b>المحلول الأصلي — KCl ٠.٠٠٥ عياري:</b> ذوّب ٠.٣٧٢٨ جم من KCl المجفف في لتر من محلول الاستخلاص (خلات الأمونيوم).</div></div><div class=\"def\"><div class=\"bi-en\">The standard solutions are then read and a calibration curve is drawn, plotting the instrument reading against the K concentration in ppm, and the concentration of the sample is read from that curve.</div><div class=\"bi-ar\">بعدها المحاليل القياسية بتتقرأ ويتعمل منحنى معايرة، قراءة الجهاز مقابل تركيز البوتاسيوم بالجزء في المليون، وتركيز العينة بيتقرأ من المنحنى ده.</div></div><p class=\"src-line\">المصدر: <bdi dir=\"ltr\">ASS 418 — Practical 4</bdi> — ص ١١–١٥.</p>"
     }
    ]
   }
@@ -494,6 +537,76 @@
    "l": 3,
    "f": "Apparatus for the P test\nأجهزة اختبار الفسفور",
    "b": "<b>A mechanical shaker and a spectrophotometer, reading at 660 nm in a cuvette.</b><br>هزاز ميكانيكي وسبكتروفوتوميتر، والقراءة على ٦٦٠ نانومتر في كيوفيت."
+  },
+  {
+   "l": 4,
+   "f": "Potassium in plant nutrition\nالبوتاسيوم في تغذية النبات",
+   "b": "<b>The third most likely element, after nitrogen and phosphorus, to limit plant productivity.</b><br>العنصر الثالث بعد النيتروجين والفسفور في احتمال تحديد إنتاجية النبات."
+  },
+  {
+   "l": 4,
+   "f": "K form in the soil solution\nصورة البوتاسيوم في محلول التربة",
+   "b": "<b>A positively charged cation (K⁺), which is why it is commonly applied as fertilizer.</b><br>كاتيون موجب الشحنة (K⁺)، وعشان كده بيتضاف كسماد بشكل شائع."
+  },
+  {
+   "l": 4,
+   "f": "Soil colloids and K fixation\nغرويات التربة وتثبيت البوتاسيوم",
+   "b": "<b>The ability of different colloids to fix K varies, and 2:1 colloids are the ones named.</b><br>قدرة الغرويات المختلفة على تثبيت البوتاسيوم بتختلف، والغرويات ٢:١ هي المذكورة."
+  },
+  {
+   "l": 4,
+   "f": "Wetting and drying\nالترطيب والتجفيف",
+   "b": "<b>It physically affects the structure of the soil colloids.</b><br>بيأثر فيزيائياً على تركيب غرويات التربة."
+  },
+  {
+   "l": 4,
+   "f": "pH and K fixation\nالـ pH وتثبيت البوتاسيوم",
+   "b": "<b>High pH increases the fixation of K because of less H⁺ and Al³⁺ at the exchange sites.</b><br>الـ pH العالي بيزيد تثبيت البوتاسيوم لقلة H⁺ و Al³⁺ على مواقع التبادل."
+  },
+  {
+   "l": 4,
+   "f": "Unavailable K\nالبوتاسيوم غير المتاح",
+   "b": "<b>K in the primary mineral structure, which is 90–98% of all soil K.</b><br>البوتاسيوم داخل تركيب المعادن الأولية، وده ٩٠–٩٨٪ من بوتاسيوم التربة."
+  },
+  {
+   "l": 4,
+   "f": "Slowly available K\nالبوتاسيوم المتاح ببطء",
+   "b": "<b>K in non-exchangeable positions of secondary minerals: fixed K is not easily exchangeable and is in equilibrium with the more available forms.</b><br>بوتاسيوم في مواقع غير متبادلة بالمعادن الثانوية: المثبّت مش سهل التبادل وهو في اتزان مع الصور الأكثر إتاحة."
+  },
+  {
+   "l": 4,
+   "f": "Readily available K (exchangeable)\nالبوتاسيوم المتاح بسهولة (المتبادل)",
+   "b": "<b>K on soil colloid surfaces: 1–2% of all soil K, and about 90% of the readily available K.</b><br>بوتاسيوم على أسطح غرويات التربة: ١–٢٪ من بوتاسيوم التربة، وحوالي ٩٠٪ من المتاح بسهولة."
+  },
+  {
+   "l": 4,
+   "f": "Water soluble K\nالبوتاسيوم الذائب في الماء",
+   "b": "<b>Readily available, but subject to leaching and in equilibrium with the exchangeable form.</b><br>متاح بسهولة، لكنه معرّض للغسيل وهو في اتزان مع الصورة المتبادلة."
+  },
+  {
+   "l": 4,
+   "f": "The standard K method\nطريقة تقدير البوتاسيوم القياسية",
+   "b": "<b>The neutral 1 N ammonium acetate (NH₄OAc) method, which extracts soluble and exchangeable K, the most common soil test for K fertilizer recommendations.</b><br>طريقة خلات الأمونيوم المتعادلة ١ عياري، اللي بتستخلص الذائب والمتبادل، وهي الأكثر شيوعاً لتوصيات التسميد البوتاسي."
+  },
+  {
+   "l": 4,
+   "f": "K reagents\nمحاليل البوتاسيوم",
+   "b": "<b>Ammonium acetate solution (1 N, pH 7) and potassium chloride (KCl).</b><br>محلول خلات الأمونيوم (١ عياري، pH ٧) وكلوريد البوتاسيوم."
+  },
+  {
+   "l": 4,
+   "f": "K tools\nأدوات تقدير البوتاسيوم",
+   "b": "<b>Measuring flasks, shaking bottles, filter paper and a flame photometer.</b><br>دوراق مدرجة وزجاجات رج وورق ترشيح وفوتومتر لهبي."
+  },
+  {
+   "l": 4,
+   "f": "K extraction procedure\nخطوات استخلاص البوتاسيوم",
+   "b": "<b>20 g soil + 100 mL of 1 N ammonium acetate, shaken 15 minutes.</b><br>٢٠ جم تربة + ١٠٠ مل خلات أمونيوم ١ عياري، ورج ١٥ دقيقة."
+  },
+  {
+   "l": 4,
+   "f": "K stock solution\nالمحلول الأصلي للبوتاسيوم",
+   "b": "<b>0.3728 g of dried KCl dissolved in one litre of the ammonium acetate extracting solution gives 0.005 N KCl.</b><br>٠.٣٧٢٨ جم KCl مجفف في لتر من محلول خلات الأمونيوم بيدّي KCl ٠.٠٠٥ عياري."
   }
  ],
  "questions": [
@@ -964,6 +1077,136 @@
    "a": 0,
    "e": "<b>A calibration curve of absorbance against the P concentration of the standards lets you read the unknown samples' concentration from the curve.</b><br>منحنى المعايرة بين الامتصاصية وتركيز الفسفور في القياسية بيخليك تقرأ تركيز العينات المجهولة منه.",
    "src": "ASS 418 — Practical 3: Available Phosphorus"
+  },
+  {
+   "l": 4,
+   "q": "Potassium is the … element, after N and P, to limit plant productivity.\nالبوتاسيوم هو العنصر … بعد النيتروجين والفسفور في تحديد إنتاجية النبات.",
+   "o": [
+    "Third\nالثالث",
+    "First\nالأول",
+    "Fifth\nالخامس",
+    "Seventh\nالسابع"
+   ],
+   "a": 0,
+   "e": "<b>K is the third most likely element, after nitrogen and phosphorus, to limit plant productivity.</b><br>البوتاسيوم الثالث بعد النيتروجين والفسفور في احتمال تحديد الإنتاجية.",
+   "src": "ASS 418 — Practical 4: Potassium"
+  },
+  {
+   "l": 4,
+   "q": "In the soil solution, potassium is present as…\nفي محلول التربة البوتاسيوم موجود كـ…",
+   "o": [
+    "A positively charged cation (K⁺)\nكاتيون موجب الشحنة (K⁺)",
+    "A negatively charged anion (K⁻)\nأنيون سالب الشحنة",
+    "A neutral molecule\nجزيء متعادل",
+    "An insoluble mineral only\nمعدن غير ذائب بس"
+   ],
+   "a": 0,
+   "e": "<b>K is present in the soil solution as a positively charged cation (K⁺).</b><br>البوتاسيوم موجود في محلول التربة ككاتيون موجب (K⁺).",
+   "src": "ASS 418 — Practical 4: Potassium"
+  },
+  {
+   "l": 4,
+   "q": "How does high soil pH affect potassium?\nالـ pH العالي بيأثر على البوتاسيوم إزاي؟",
+   "o": [
+    "It increases K fixation because of less H⁺ and Al³⁺ at exchange sites\nبيزيد تثبيت البوتاسيوم لقلة H⁺ و Al³⁺ على مواقع التبادل",
+    "It decreases K fixation\nبيقلل تثبيت البوتاسيوم",
+    "It has no effect\nمفيش تأثير",
+    "It converts K to nitrate\nبيحوّل البوتاسيوم لنترات"
+   ],
+   "a": 0,
+   "e": "<b>High pH increases the fixation of K because of less H⁺ and Al³⁺ at the exchange sites.</b><br>الـ pH العالي بيزيد تثبيت البوتاسيوم لقلة H⁺ و Al³⁺ على مواقع التبادل.",
+   "src": "ASS 418 — Practical 4: Potassium"
+  },
+  {
+   "l": 4,
+   "q": "What percentage of all soil K is in the primary mineral structure (unavailable)?\nكام في المية من بوتاسيوم التربة موجود في تركيب المعادن الأولية (غير متاح)؟",
+   "o": [
+    "90–98%\n٩٠–٩٨٪",
+    "1–2%\n١–٢٪",
+    "10–20%\n١٠–٢٠٪",
+    "50%\n٥٠٪"
+   ],
+   "a": 0,
+   "e": "<b>K in primary mineral structures is unavailable and makes up 90–98% of all soil K.</b><br>البوتاسيوم في تركيب المعادن الأولية غير متاح وبيشكّل ٩٠–٩٨٪ من بوتاسيوم التربة.",
+   "src": "ASS 418 — Practical 4: Potassium"
+  },
+  {
+   "l": 4,
+   "q": "The exchangeable K on soil colloid surfaces represents…\nالبوتاسيوم المتبادل على أسطح الغرويات بيمثّل…",
+   "o": [
+    "1–2% of all soil K, about 90% of the readily available K\n١–٢٪ من بوتاسيوم التربة، وحوالي ٩٠٪ من المتاح بسهولة",
+    "90–98% of all soil K\n٩٠–٩٨٪ من بوتاسيوم التربة",
+    "Half of all soil K\nنص بوتاسيوم التربة",
+    "None of the soil K\nلا شيء من بوتاسيوم التربة"
+   ],
+   "a": 0,
+   "e": "<b>Exchangeable K is 1–2% of all soil K and about 90% of the readily available K.</b><br>المتبادل ١–٢٪ من بوتاسيوم التربة وحوالي ٩٠٪ من المتاح بسهولة.",
+   "src": "ASS 418 — Practical 4: Potassium"
+  },
+  {
+   "l": 4,
+   "q": "Which K form is readily available but subject to leaching?\nأنهي صورة للبوتاسيوم متاحة بسهولة لكن معرّضة للغسيل؟",
+   "o": [
+    "K ions soluble in water\nأيونات البوتاسيوم الذائبة في الماء",
+    "K in primary minerals\nالبوتاسيوم في المعادن الأولية",
+    "K in non-exchangeable positions\nالبوتاسيوم في مواقع غير متبادلة",
+    "K in the mineral structure only\nالبوتاسيوم في التركيب المعدني بس"
+   ],
+   "a": 0,
+   "e": "<b>Water soluble K is readily available but subject to leaching, and it is in equilibrium with the exchangeable form.</b><br>الذائب في الماء متاح بسهولة لكنه معرّض للغسيل، وهو في اتزان مع الصورة المتبادلة.",
+   "src": "ASS 418 — Practical 4: Potassium"
+  },
+  {
+   "l": 4,
+   "q": "The most common method used for K fertilizer recommendations is…\nأكثر طريقة شائعة لتوصيات التسميد البوتاسي هي…",
+   "o": [
+    "Neutral 1 N ammonium acetate (NH₄OAc)\nخلات أمونيوم متعادلة ١ عياري",
+    "Olsen sodium bicarbonate\nبيكربونات الصوديوم أولسن",
+    "EDTA titration\nمعايرة الإيديتا",
+    "Silver nitrate titration\nمعايرة نترات الفضة"
+   ],
+   "a": 0,
+   "e": "<b>The neutral 1 N NH₄OAc method extracts both soluble and exchangeable K and is the most common soil test for K recommendations.</b><br>طريقة خلات الأمونيوم المتعادلة ١ عياري بتستخلص الذائب والمتبادل وهي الأكثر شيوعاً لتوصيات البوتاسيوم.",
+   "src": "ASS 418 — Practical 4: Potassium"
+  },
+  {
+   "l": 4,
+   "q": "In the K procedure, how much soil and extractant are used, and for how long is it shaken?\nفي طريقة البوتاسيوم، قد إيه تربة ومحلول، وقد إيه الرج؟",
+   "o": [
+    "20 g soil + 100 mL NH₄OAc, shaken 15 minutes\n٢٠ جم تربة + ١٠٠ مل خلات أمونيوم، رج ١٥ دقيقة",
+    "5 g soil + 100 mL NaHCO₃, shaken 30 minutes\n٥ جم تربة + ١٠٠ مل بيكربونات، رج ٣٠ دقيقة",
+    "20 g soil + 50 mL water, shaken 5 minutes\n٢٠ جم تربة + ٥٠ مل ماء، رج ٥ دقايق",
+    "10 g soil + 10 mL acid, shaken 1 hour\n١٠ جم تربة + ١٠ مل حمض، رج ساعة"
+   ],
+   "a": 0,
+   "e": "<b>The procedure weighs 20 g soil, adds 100 mL of 1 N ammonium acetate, and shakes 15 minutes.</b><br>الخطوات: ٢٠ جم تربة + ١٠٠ مل خلات أمونيوم ١ عياري، ورج ١٥ دقيقة.",
+   "src": "ASS 418 — Practical 4: Potassium"
+  },
+  {
+   "l": 4,
+   "q": "The K stock solution is prepared by dissolving…\nالمحلول الأصلي للبوتاسيوم بيتحضّر بإذابة…",
+   "o": [
+    "0.3728 g dried KCl in 1 L of ammonium acetate extracting solution\n٠.٣٧٢٨ جم KCl مجفف في ١ لتر محلول خلات الأمونيوم",
+    "2.197 g KH₂PO₄ in 1 L of water\n٢.١٩٧ جم KH₂PO₄ في ١ لتر ماء",
+    "42 g NaHCO₃ in 1 L of water\n٤٢ جم بيكربونات في ١ لتر ماء",
+    "200 g NaOH in 1 L of water\n٢٠٠ جم هيدروكسيد صوديوم في ١ لتر ماء"
+   ],
+   "a": 0,
+   "e": "<b>0.3728 g of dried KCl dissolved in one litre of the extracting solution gives 0.005 N KCl.</b><br>٠.٣٧٢٨ جم KCl مجفف في لتر من محلول الاستخلاص بيدّي ٠.٠٠٥ عياري.",
+   "src": "ASS 418 — Practical 4: Potassium"
+  },
+  {
+   "l": 4,
+   "q": "Potassium in the extract is measured with…\nالبوتاسيوم في المستخلص بيتقاس بـ…",
+   "o": [
+    "A flame photometer\nالفوتومتر اللهبي",
+    "A spectrophotometer at 660 nm\nسبكتروفوتوميتر على ٦٦٠ نانومتر",
+    "A conductivity bridge\nقنطرة توصيلية",
+    "A pH meter\nجهاز pH"
+   ],
+   "a": 0,
+   "e": "<b>K concentration in the extract is determined by flame photometer, and the calibration curve converts the reading to ppm.</b><br>تركيز البوتاسيوم بيتحدد بالفوتومتر اللهبي، ومنحنى المعايرة بيحوّل القراءة لجزء في المليون.",
+   "src": "ASS 418 — Practical 4: Potassium"
   }
  ],
  "pastExams": [],
