@@ -3186,22 +3186,6 @@
 
   const PRACT_EXP = [
     {
-      title: "تجربة مطلوبة ١ — تقدير الكلوريد بالمعايرة بنترات الفضة (طريقة موهر)",
-      aim: pracLec("p5").topic,
-      html: pracWalk("p5") + pracLinks([
-        ["summary/p5", "📖 التجربة كاملة — الخطوات والقانون والتعويض", 0],
-        ["quiz/p5", "✅ أسئلة الكلوريد", 1]
-      ])
-    },
-    {
-      title: "تجربة مطلوبة ٢ — تقدير الكربونات الفعالة (Active CaCO₃)",
-      aim: pracLec("p6").topic,
-      html: pracWalk("p6") + pracLinks([
-        ["summary/p6", "📖 التجربة كاملة — الخطوات والقانون والتعويض", 0],
-        ["quiz/p6", "✅ أسئلة الكربونات", 1]
-      ])
-    },
-    {
       title: "ملف السكاشن ١ — جمع العينات المائية",
       aim: pracLec("p1").topic,
       html: pracLinks([
@@ -3227,8 +3211,50 @@
         ["quiz/p3", "✅ أسئلة BOD", 1],
         ["quiz/p4", "✅ أسئلة COD", 1]
       ])
+    },
+    {
+      title: "تجربة مطلوبة ١ — تقدير الكلوريد بالمعايرة بنترات الفضة (طريقة موهر)",
+      aim: pracLec("p5").topic,
+      html: pracWalk("p5") + pracLinks([
+        ["summary/p5", "📖 التجربة كاملة — الخطوات والقانون والتعويض", 0],
+        ["quiz/p5", "✅ أسئلة الكلوريد", 1]
+      ])
+    },
+    {
+      title: "تجربة مطلوبة ٢ — تقدير الكربونات الفعالة (Active CaCO₃)",
+      aim: pracLec("p6").topic,
+      html: pracWalk("p6") + pracLinks([
+        ["summary/p6", "📖 التجربة كاملة — الخطوات والقانون والتعويض", 0],
+        ["quiz/p6", "✅ أسئلة الكربونات", 1]
+      ])
     }
   ];
+
+  /* تزيين تبويب العملي: مجموعتين بعنوان + تسمية «اعرض الملف/اعرض التجربة» + كل الكروت مقفولة */
+  (function decoratePractical() {
+    const box = document.getElementById("prac-experiments");
+    if (!box || !window.MutationObserver) return;
+    const FILE_COUNT = 3;
+    const paint = () => {
+      const wrap = box.querySelector(":scope > .sections");
+      if (!wrap) return;
+      const cards = [...wrap.querySelectorAll(":scope > details.sec")];
+      if (!cards.length) return;
+      const ok = cards.every((d) => d.dataset.kind) && wrap.querySelectorAll(".prac-group").length === 2;
+      if (ok) return;
+      cards.forEach((d, i) => {
+        d.dataset.kind = i < FILE_COUNT ? "file" : "exp";
+        d.removeAttribute("open");
+      });
+      [...wrap.querySelectorAll(".prac-group")].forEach((x) => x.remove());
+      const mk = (txt) => { const h = document.createElement("div"); h.className = "prac-group"; h.textContent = txt; return h; };
+      wrap.insertBefore(mk("ملفات السكاشن المطلوبة — دي مادة الامتحان"), cards[0]);
+      if (cards[FILE_COUNT]) wrap.insertBefore(mk("التجربتين المطلوبتين — مكمّلة للناقص"), cards[FILE_COUNT]);
+    };
+    new MutationObserver(paint).observe(box, { childList: true });
+    paint();
+
+  })();
 
   window.SW.registerCourse({
     id: "pollution",

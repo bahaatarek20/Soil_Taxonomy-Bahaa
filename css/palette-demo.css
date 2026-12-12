@@ -1622,3 +1622,16 @@ html[data-theme="dark"] .sum-n { background: rgba(52, 211, 153, 0.14); color: #6
 .lab-sw { display: inline-flex; align-items: center; gap: 4px; font-size: 0.62rem; color: var(--muted); }
 .lab-sw i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--border); display: inline-block; }
 .lab-note { font-size: 0.72rem; line-height: 1.6; color: var(--muted); margin: 0 0 0.5rem; }
+
+/* تبويب العملي في تلوث: عنوان لكل مجموعة + تسمية «اعرض الملف/اعرض التجربة» بدل «السكاشن» */
+#prac-experiments .prac-group { font-size: 0.82rem; font-weight: 800; color: var(--text); background: var(--surface); border: 1.5px solid var(--border); border-right: 4px solid var(--clay); border-radius: 0.7rem; padding: 0.5rem 0.7rem; margin: 0.7rem 0 0.45rem; }
+#prac-experiments .prac-group:first-child { margin-top: 0; }
+#prac-experiments details.sec[data-kind="file"] > summary::after { content: "اعرض الملف"; }
+#prac-experiments details.sec[data-kind="file"][open] > summary::after { content: "اقفل الملف"; color: var(--clay); }
+#prac-experiments details.sec[data-kind="exp"] > summary::after { content: "اعرض التجربة"; }
+#prac-experiments details.sec[data-kind="exp"][open] > summary::after { content: "اقفل التجربة"; color: var(--clay); }
+
+/* جولة المعمل: تباين أعلى للنصوص الصغيرة في الوضع الغامق */
+.lab-fig figcaption { font-size: 0.62rem; color: var(--text); opacity: 0.82; }
+.lab-sw { font-size: 0.68rem; color: var(--text); opacity: 0.85; }
+.lab-d { font-size: 0.76rem; }
