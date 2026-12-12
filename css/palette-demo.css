@@ -1593,3 +1593,12 @@ body.pal-demo.pal-5 .mob-dock a.active::before{
 }
 html[data-theme="dark"] .sum-back { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
 html[data-theme="dark"] .sum-n { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
+
+/* تلوث: كروت المحاضرات والسكاشن العملية في شبكة عمودين على الموبايل */
+@media (max-width: 620px) {
+  #lecture[data-course="pollution"] .sum-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  #lecture[data-course="pollution"] .sum-card { padding: 0.6rem 0.65rem; gap: 0.3rem; border-radius: 0.75rem; }
+  #lecture[data-course="pollution"] .sum-n { font-size: 0.62rem; padding: 0.1rem 0.5rem; }
+  #lecture[data-course="pollution"] .sum-t { font-size: 0.82rem; line-height: 1.45; overflow-wrap: anywhere; }
+  #lecture[data-course="pollution"] .sum-m { font-size: 0.66rem; }
+}

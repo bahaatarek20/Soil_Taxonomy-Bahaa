@@ -1460,6 +1460,7 @@
   /* فهرس المحاضرات/السكاشن: زرارين، وتحتهم قايمة — كل عنصر بيفتح لوحده */
   function renderSummaryIndex(C, st, list) {
     const isSec = st.sumGroup === "sec";
+    const lcEl = $("#lecture"); if (lcEl) lcEl.dataset.course = C.id;
     $("#lecTabs").innerHTML = "";
     const head = `<div class="sum-head">
       <p>${isSec ? "كل سيكشن لوحده — اضغط على السيكشن يفتح في صفحته." : "كل محاضرة لوحدها — اضغط على المحاضرة تفتح في صفحتها."}</p></div>`;
