@@ -99,7 +99,7 @@ function retrieve(query, course, message) {
 }
 
 // تنضيف حروف لاتينية شاردة لاصقة في الحروف العربية (عيب معروف في مخرجات الموديل)
-const KEEP_LATIN = new Set(["ph","ec","sar","esp","cec","om","gps","gis","ndvi","nir","rgb","mss","tm","etm","spot","cm","mm","km","ha","ds","dem","tin","lai","ir","uv","co","no","ca","mg","na","fe","zn","mn","cu"]);
+const KEEP_LATIN = new Set(["ph","ec","sar","esp","cec","om","gps","gis","ndvi","nir","rgb","mss","tm","etm","spot","cm","mm","km","ha","ds","dem","tin","lai","ir","uv","co","no","ca","mg","na","fe","zn","mn","cu","bod","cod","do"]);
 // تنضيف حروف لاتينية أو رموز غريبة شاردة جوه أو لاصقة في الكلمات العربية (عيب معروف في مخرجات الموديل)
 function cleanStray(t) {
   return String(t || "")
