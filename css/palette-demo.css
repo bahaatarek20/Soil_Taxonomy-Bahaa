@@ -1602,3 +1602,31 @@ html[data-theme="dark"] .sum-n { background: rgba(52, 211, 153, 0.14); color: #6
   #lecture .sum-t { font-size: 0.82rem; line-height: 1.45; overflow-wrap: anywhere; }
   #lecture .sum-m { font-size: 0.66rem; }
 }
+
+/* ===== كروت صغيرة في شبكة واحدة: الرئيسية، خطة المذاكرة، بنك الشفوي، أقسام الاختبار ===== */
+@media (max-width: 620px) {
+  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.5rem !important; }
+  .course-grid > .course-card { padding: 0.6rem 0.65rem; border-radius: 0.75rem; }
+  .course-grid > .course-card h3 { font-size: 0.85rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .course-grid > .course-card h3 small { font-size: 0.6rem; }
+  .course-grid > .course-card p { font-size: 0.7rem; line-height: 1.5; margin: 0.2rem 0 0; }
+  .course-grid > .course-card .cc-actions { gap: 0.3rem; margin-top: 0.4rem; }
+  .course-grid > .course-card .btn { font-size: 0.66rem; padding: 0.28rem 0.5rem; }
+
+  ol.plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  ol.plan > li.layer { padding: 0.6rem 0.65rem; border-radius: 0.75rem; }
+  ol.plan > li.layer h3 { font-size: 0.84rem; line-height: 1.4; }
+  ol.plan > li.layer p { font-size: 0.7rem; line-height: 1.5; }
+  ol.plan > li.layer .layer-body { padding: 0; }
+  ol.plan > li.layer .layer-actions { gap: 0.3rem; flex-wrap: wrap; }
+  ol.plan > li.layer .layer-actions .btn { font-size: 0.66rem; padding: 0.28rem 0.5rem; }
+
+  .oral-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; align-items: start; }
+  .oral-list .oral-card { padding: 0.6rem 0.65rem; border-radius: 0.75rem; }
+  .oral-list .oral-card summary { font-size: 0.78rem; line-height: 1.45; }
+
+  .choice { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.5rem; }
+  .choice .opt-card { padding: 0.6rem 0.65rem; border-radius: 0.75rem; }
+  .choice .opt-card b { font-size: 0.82rem; }
+  .choice .opt-card small { font-size: 0.66rem; line-height: 1.45; }
+}
