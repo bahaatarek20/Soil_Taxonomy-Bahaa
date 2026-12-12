@@ -1983,7 +1983,9 @@
     // صف الأقسام — يظهر فقط لو فيه أكتر من قسم
     $("#catRow").hidden = cats.length < 2;
     $("#catChoice").innerHTML = cats.map((c) => {
-      const n = C.questions.filter(c.base || (() => true)).length;
+      const basePool = C.questions.filter(c.base || (() => true));
+      const secs0 = (c.sections || []).filter((x) => !x.group || !c.groups || !c.groups.length || c.groups.some((g) => g.id === x.group));
+      const n = secs0.length ? basePool.filter((q) => secs0.some((s) => (s.filter || (() => true))(q))).length : basePool.length;
       const best = st.best[c.id] != null ? `<em>🏆 ${st.best[c.id]}%</em>` : "";
       return `<button class="opt-card ${quiz.cat === c.id ? "active" : ""}" data-cat="${c.id}" ${n ? "" : "disabled"}>
         <b>${c.label}</b><small>${c.sub} • ${n} سؤال</small>${best}</button>`;
