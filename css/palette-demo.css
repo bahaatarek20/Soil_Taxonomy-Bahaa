@@ -1663,3 +1663,9 @@ html[data-theme="dark"] .sum-n { background: rgba(52, 211, 153, 0.14); color: #6
   border: 1.5px solid var(--border); border-right: 4px solid var(--clay);
   border-radius: 0.7rem; padding: 0.5rem 0.7rem; margin: 0 0 0.55rem;
 }
+
+/* أسطر المعادلات والأرقام: اتجاه LTR عشان الرموز تترتب صح */
+.fx { display: block; direction: ltr; text-align: left; unicode-bidi: isolate;
+  margin: 0.2rem 0 0.4rem; font-variant-numeric: tabular-nums; line-height: 1.7; }
+.def .fx { margin-bottom: 0.15rem; }
+.fx sub { font-size: 0.75em; }
