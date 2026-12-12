@@ -3153,6 +3153,22 @@
     ]
   };
 
+  /* ===== تبويب العملي: بيقرأ من نفس السكاشن — مصدر واحد، بيتعرض في المكانين ===== */
+  const PRACT_EXP = ["p5", "p6"].map((pid, i) => {
+    const L = LECTURES.find((l) => String(l.id) === pid);
+    const walk = (L.sections || []).find((x) => /جولة في المعمل/.test(x.title));
+    const short = String(L.title).replace(/^المطلوبين علينا في الامتحان\s*—\s*/, "");
+    return {
+      title: short,
+      aim: L.topic,
+      html: (walk ? walk.html : "") + `
+        <div class="result-actions">
+          <a class="btn ghost sm" href="#c/pollution/summary/${pid}">📖 ${i === 0 ? "س١" : "س٢"} كاملة — الخطوات والقانون والتعويض</a>
+          <a class="btn primary sm" href="#c/pollution/quiz/${pid}">✅ ${L.quizLabel || "اختبر نفسك"}</a>
+        </div>`
+    };
+  });
+
   window.SW.registerCourse({
     id: "pollution",
     defaultLecture: 1,
@@ -3178,6 +3194,11 @@
     ],
     plan: [...PLAN, ...PRACT_PLAN],
     lectures: LECTURES,
+    practical: {
+      intro: "التجربتين المطلوبين في الامتحان: س١ الكلوريد (موهر) وس٢ الكربونات الفعالة — كل خطوة ومعاها الأداة وشكل المحلول. نفس محتوى السكاشن بالحرف، ومن هنا تفتح السكشن كامل أو أسئلته.",
+      experiments: PRACT_EXP,
+      equipment: []
+    },
     comparisons: [
   {
     "title": "🧪 طرق معالجة الأراضي الملوثة الأربع",
