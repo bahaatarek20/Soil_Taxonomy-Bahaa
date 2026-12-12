@@ -16,25 +16,37 @@ const norm = (s) => String(s || "")
   .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
   .toLowerCase();
 const stem = (t) => (t.length > 4 ? t.replace(/^(وال|بال|لل|ال|و(?=..))/, "") : t);
+// سوابق الفعل المضارع (ب/ي/ت/ن): «أحفظ / تتحفظ / بنحفظ» توصل لـ«حفظ»
+const deverb = (t) => { let w = t; for (let i = 0; i < 2; i++) if (w.length > 3) w = w.replace(/^[بتين]/, ""); return w; };
 const tok = (s) => norm(s).split(/[^ء-غف-ي٠-٩a-z0-9]+/i).filter((t) => t.length > 1).map(stem);
 const STOP = new Set(["في", "من", "الي", "علي", "عن", "ما", "هو", "هي", "ده", "دي", "ايه", "يعني", "اللي", "بين", "كل", "ازاي", "ليه", "امتي", "هل", "لو", "ولا", "ولا", "the", "is", "are", "of", "and", "or", "in", "on", "to"]);
 
 let SCORED = null; // [{c, toks:Set}]
 function index() {
   if (SCORED) return SCORED;
-  SCORED = loadKB().map((c) => ({ c, toks: tok(c.ref + " " + c.courseName + " " + c.text) }));
+  SCORED = loadKB().map((c) => ({ c, toks: tok(c.ref + " " + c.courseName + " " + c.text), title: norm(c.ref + " " + c.source) }));
   return SCORED;
 }
 function scoreOne(q, pool) {
   const out = [];
   for (const x of pool) {
+    const titleTxt = x.title;
     let s = 0;
     for (const t of q) {
-      let n = 0;
-      for (const w of x.toks) if (w === t || w.startsWith(t) || t.startsWith(w)) n++;
+      let n = 0, n2 = 0;
+      const t2 = deverb(t);
+      for (const w of x.toks) {
+        if (w === t || w.startsWith(t) || t.startsWith(w)) { n++; continue; }
+        if (t2 !== t) { const w2 = deverb(w); if (w === t2 || w2 === t2 || w.startsWith(t2) || t2.startsWith(w2)) n2++; }
+      }
       if (n) s += Math.min(n, 4) * (t.length > 3 ? 2 : 1);
+      if (n2) s += Math.min(n2, 3);
+      // عنوان الجزء بيقول الموضوع، فمطابقته إشارة أقوى من مجرد ورود الكلمة في النص
+      if (t.length > 2 && (titleTxt.includes(t) || (t2.length > 2 && titleTxt.includes(t2)))) s += 2;
     }
     if (x.c.kind === "oral" || x.c.kind === "question") s *= 1.15;
+    // أجزاء «الخطة» و«المحتويات» عامة وبتمطش أي سؤال؛ بتفضل موجودة لكن مش بتسبق المحتوى
+    if (x.c.kind === "plan" || x.c.kind === "outline") s *= 0.85;
     if (s > 0) out.push([s, x.c]);
   }
   out.sort((a, b) => b[0] - a[0]);
