@@ -3232,6 +3232,9 @@
 
   /* تزيين تبويب العملي: مجموعتين بعنوان + تسمية «اعرض الملف/اعرض التجربة» + كل الكروت مقفولة */
   (function decoratePractical() {
+    // الحماية دي مهمة: build-knowledge.mjs بيشغّل الملف في sandbox من غير DOM كامل،
+    // وأي throw هنا بيمنع تسجيل المقرر كله في قاعدة معرفة المساعد.
+    if (typeof document.getElementById !== "function" || !window.MutationObserver) return;
     const box = document.getElementById("prac-experiments");
     if (!box || !window.MutationObserver) return;
     const FILE_COUNT = 3;
