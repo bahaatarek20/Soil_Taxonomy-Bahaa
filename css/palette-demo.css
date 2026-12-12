@@ -1630,3 +1630,7 @@ html[data-theme="dark"] .sum-n { background: rgba(52, 211, 153, 0.14); color: #6
   .choice .opt-card b { font-size: 0.82rem; }
   .choice .opt-card small { font-size: 0.66rem; line-height: 1.45; }
 }
+
+/* معادلات لاتينية طويلة جوه صفحة السكشن: تتكسر بدل ما تخرج عن الكارت */
+#lecture .sec-body [dir="ltr"] { font-size: 0.85rem; line-height: 1.7; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; white-space: normal; padding: 0 0.1rem; }
+@media (max-width: 620px) { #lecture .sec-body [dir="ltr"] { font-size: 0.78rem; } }
