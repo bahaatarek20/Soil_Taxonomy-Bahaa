@@ -210,9 +210,9 @@
 ,
 {
   "id": "p5",
-  "title": "المطلوبين علينا في الامتحان — س١: تقدير الكلوريد (طريقة موهر)",
+  "title": "تجربة مطلوبة ١ — تقدير الكلوريد (طريقة موهر)",
   "topic": "نص ورقة السكشن: أفضل طريقة لتقدير الكلوريد، وليه بنضيف دليل الكرومات، وخطوات المعايرة، والحسابات الأربعة — وبعدها اللي من ملف ASS 418 اللي الورقة ما تعارضهوش.",
-  "badge": "المطلوبين علينا في الامتحان",
+  "badge": "تجربة مطلوبة في الامتحان",
   "badgeType": "lab",
   "note": "⭐ المطلوبين علينا في الامتحان. الورقة هي المرجع الأول هنا؛ وكل حاجة جاية من ملف ASS 418 مكتوب جنبها إنها من الملف.",
   "quiz": "p5",
@@ -250,9 +250,9 @@
 },
 {
   "id": "p6",
-  "title": "المطلوبين علينا في الامتحان — س٢: تقدير الكربونات الفعالة (Active CaCO₃)",
+  "title": "تجربة مطلوبة ٢ — تقدير الكربونات الفعالة (Active CaCO₃)",
   "topic": "نص ورقة السكشن زي ما هي بعد تصحيحاته: الخطوات، وقانون Active CaCO₃ بتعريفات رموزه، وملحوظة العيارية، وطريقة التعويض بأرقام الورقة نفسها.",
-  "badge": "المطلوبين علينا في الامتحان",
+  "badge": "تجربة مطلوبة في الامتحان",
   "badgeType": "lab",
   "note": "⭐ المطلوبين علينا في الامتحان. كل حاجة في الصفحة دي منقولة من ورقة السكشن بالحرف: أكسالات أمونيوم ٠٫٢ عياري، وتسخين من غير غليان، ومعايرة بالبرمنجانات ٠٫١ عياري، وبلانك لكل الخطوات.",
   "quiz": "p6",
@@ -1590,9 +1590,9 @@
   const PRACT_LEC = [
   {
     "id": "p5",
-    "title": "المطلوبين علينا في الامتحان — س١: تقدير الكلوريد بالمعايرة بنترات الفضة",
+    "title": "تجربة مطلوبة ١ — تقدير الكلوريد بالمعايرة بنترات الفضة",
     "topic": "المبدأ (طريقة موهر)، المحاليل وتركيزاتها بالجرامات، الأدوات، خطوات المعايرة، معايرة نترات الفضة، الحساب بمثال، والأخطاء الشائعة.",
-    "badge": "المطلوبين علينا في الامتحان",
+    "badge": "تجربة مطلوبة في الامتحان",
     "badgeType": "lab",
     "note": "⭐ التجربة المطلوبة في الامتحان. معايرة العينة بـ AgNO₃ ٠٫٠١ عياري مع دليل كرومات البوتاسيوم لحد اللون البني المحمر الثابت.",
     "quiz": "p5",
@@ -1630,9 +1630,9 @@
   },
   {
     "id": "p6",
-    "title": "المطلوبين علينا في الامتحان — س٢: تقدير الكربونات والبيكربونات بالمعايرة المزدوجة",
+    "title": "تجربة مطلوبة ٢ — تقدير الكربونات والبيكربونات بالمعايرة المزدوجة",
     "topic": "المبدأ بدليلين (فينولفثالين وميثيل برتقالي)، المحاليل وتركيزاتها، الخطوات، حالات P و M الأربعة، الحساب بمثال، والأخطاء الشائعة.",
-    "badge": "المطلوبين علينا في الامتحان",
+    "badge": "تجربة مطلوبة في الامتحان",
     "badgeType": "lab",
     "note": "⭐ التجربة المطلوبة في الامتحان. معايرة بحمض الهيدروكلوريك مرتين: مرة للفينولفثالين (P) ومرة للميثيل البرتقالي (M). ⚠️ التجربة دي مش موجودة في الملفات اللي بعتها — مكتوبة من الطريقة القياسية وموسومة كده في كل جزء.",
     "quiz": "p6",
@@ -3259,6 +3259,87 @@
     new MutationObserver(paint).observe(box, { childList: true });
     paint();
 
+  })();
+
+  /* فهرس «السكاشن» في المنهج: تبويبين — السكاشن (الملفات + المسائل) والتجارب لوحدها */
+  (function decorateSectionsArea() {
+    // نفس الحماية: build-knowledge.mjs بيشغّل الملف من غير DOM كامل.
+    if (typeof document.getElementById !== "function" || !window.MutationObserver) return;
+    const ORDER = ["p1", "p2", "p3", "p4", "p5", "p6"];
+    const LBL = {
+      p1: ["ملف ١", "جمع العينات المائية"],
+      p2: ["ملف ٢", "معالجة وحفظ العينات"],
+      p3: ["ملف ٣ (الجزء ١)", "تقدير BOD"],
+      p4: ["ملف ٣ (الجزء ٢)", "تقدير COD"],
+      p5: ["تجربة ١", "تقدير الكلوريد بالمعايرة بنترات الفضة (طريقة موهر)"],
+      p6: ["تجربة ٢", "تقدير الكربونات الفعالة (Active CaCO₃)"]
+    };
+    const paint = () => {
+      const host = document.getElementById("lecture");
+      if (!host) return;
+      const grid = host.querySelector(".sum-grid");
+      if (!grid || grid.dataset.pracTabs === "1") return;
+      const cards = [...grid.querySelectorAll(".sum-card")];
+      if (cards.length !== 6) return;
+      const byId = {};
+      cards.forEach((a) => {
+        const id = (a.getAttribute("href") || "").split("/").pop();
+        if (ORDER.indexOf(id) >= 0) byId[id] = a;
+      });
+      if (Object.keys(byId).length !== 6) return;
+      grid.dataset.pracTabs = "1";
+      const partsOf = (id) => {
+        const m = byId[id].querySelector(".sum-m");
+        return m ? m.textContent.trim() : "";
+      };
+      const mkCard = (id, meta) => {
+        const a = byId[id].cloneNode(true);
+        const n = a.querySelector(".sum-n"); if (n) n.textContent = LBL[id][0];
+        const t = a.querySelector(".sum-t"); if (t) t.textContent = LBL[id][1];
+        const m = a.querySelector(".sum-m"); if (m) m.textContent = meta;
+        return a;
+      };
+      const head = host.querySelector(".sum-head p");
+      if (head) head.textContent = "السكاشن: الملفات الأصلية ومعاها المسائل. والتجارب في تبويب لوحدها.";
+      const wrap = document.createElement("div");
+      wrap.className = "prac-tabs-wrap";
+      wrap.innerHTML = '<div class="prac-tabs" role="tablist">'
+        + '<button type="button" class="prac-tab active" data-ptab="files" role="tab">📄 السكاشن</button>'
+        + '<button type="button" class="prac-tab" data-ptab="exps" role="tab">🧪 التجارب</button>'
+        + "</div>"
+        + '<div class="prac-pane" data-ppane="files">'
+        + '<p class="prac-note">كل ملف مطلوب في الامتحان التحريري، ومعاه مسائله.</p>'
+        + '<div class="sum-grid" data-grid="files"></div></div>'
+        + '<div class="prac-pane" data-ppane="exps" hidden>'
+        + '<div class="prac-sub-h">⭐ المطلوب في الامتحان</div>'
+        + '<div class="sum-grid" data-grid="exps"></div>'
+        + '<p class="prac-note">مفيش تجارب إضافية اتضافت. لو نزلت تجارب تانية هتتحط هنا في جزء لوحده.</p></div>';
+      const fg = wrap.querySelector('[data-grid="files"]');
+      const eg = wrap.querySelector('[data-grid="exps"]');
+      const file3 = document.createElement("div");
+      file3.className = "sum-card prac-file3";
+      file3.innerHTML = '<span class="sum-n">ملف ٣</span>'
+        + '<b class="sum-t">تقدير BOD و COD</b>'
+        + '<small class="sum-m">جزءين، مطلوب في الامتحان</small>'
+        + '<div class="prac-parts">'
+        + '<a class="prac-part" href="#c/pollution/summary/p3">الجزء ١: BOD <span>' + partsOf("p3") + '</span></a>'
+        + '<a class="prac-part" href="#c/pollution/summary/p4">الجزء ٢: COD <span>' + partsOf("p4") + '</span></a>'
+        + "</div>";
+      fg.appendChild(mkCard("p1", partsOf("p1") + "، مطلوب في الامتحان"));
+      fg.appendChild(mkCard("p2", partsOf("p2") + "، مطلوب في الامتحان"));
+      fg.appendChild(file3);
+      ["p5", "p6"].forEach((id) => eg.appendChild(mkCard(id, partsOf(id) + "، ⭐ مطلوبة في الامتحان")));
+      const tabs = wrap.querySelector(".prac-tabs");
+      tabs.addEventListener("click", (e) => {
+        const b = e.target.closest ? e.target.closest(".prac-tab") : null;
+        if (!b) return;
+        [...wrap.querySelectorAll(".prac-tab")].forEach((x) => x.classList.toggle("active", x === b));
+        [...wrap.querySelectorAll(".prac-pane")].forEach((p) => { p.hidden = p.dataset.ppane !== b.dataset.ptab; });
+      });
+      grid.replaceWith(wrap);
+    };
+    new MutationObserver(paint).observe(document.getElementById("lecture") || document.body, { childList: true, subtree: true });
+    paint();
   })();
 
   window.SW.registerCourse({

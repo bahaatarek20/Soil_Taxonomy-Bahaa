@@ -1635,3 +1635,31 @@ html[data-theme="dark"] .sum-n { background: rgba(52, 211, 153, 0.14); color: #6
 .lab-fig figcaption { font-size: 0.62rem; color: var(--text); opacity: 0.82; }
 .lab-sw { font-size: 0.68rem; color: var(--text); opacity: 0.85; }
 .lab-d { font-size: 0.76rem; }
+
+/* فهرس «السكاشن» في التلوث: تبويب السكاشن (الملفات والمسائل) + تبويب التجارب */
+.prac-tabs { display: flex; gap: 0.5rem; margin: 0 0 0.7rem; }
+.prac-tab {
+  flex: 1; padding: 0.55rem 0.7rem; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--surface); font-family: var(--font-head); font-weight: 800; font-size: 0.88rem;
+  color: var(--muted); cursor: pointer; transition: all 0.15s ease;
+}
+.prac-tab.active { background: var(--clay); border-color: var(--clay); color: #fff; }
+.prac-note { margin: 0 0 0.7rem; padding: 0.5rem 0.7rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 0.7rem; font-size: 0.78rem; line-height: 1.7; color: var(--text-2); }
+.prac-pane .sum-grid { margin-bottom: 0.9rem; }
+
+/* كارت ملف واحد بجزءين + عنوان فرعي للمطلوب في تبويب التجارب */
+.prac-file3 { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.25rem; }
+.prac-parts { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.3rem; }
+.prac-part {
+  display: inline-flex; align-items: center; gap: 0.3rem; text-decoration: none;
+  font-size: 0.7rem; font-weight: 800; color: var(--clay); background: var(--surface-2);
+  border: 1.5px solid var(--border); border-radius: 999px; padding: 0.22rem 0.6rem;
+}
+.prac-part span { font-weight: 700; font-size: 0.63rem; color: var(--muted); }
+.prac-part:hover { border-color: var(--clay); }
+.prac-sub-h {
+  font-size: 0.82rem; font-weight: 800; color: var(--text); background: var(--surface);
+  border: 1.5px solid var(--border); border-right: 4px solid var(--clay);
+  border-radius: 0.7rem; padding: 0.5rem 0.7rem; margin: 0 0 0.55rem;
+}
