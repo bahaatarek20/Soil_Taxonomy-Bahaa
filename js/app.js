@@ -1509,7 +1509,6 @@
         <h2>${L.topic}</h2>
         <p>${L.note}</p></div>
         <div class="lec-actions">
-          <button class="btn sm ghost" id="expandAll">⇕ افتح الكل</button>
           <button class="btn sm ghost" id="printLec">🖨️ طباعة</button>
           ${quizBtn}
         </div>
@@ -1541,12 +1540,6 @@
       setTimeout(() => lecEl.scrollIntoView({ behavior: "auto", block: "start" }), 30);
     }
 
-    if ($("#expandAll")) $("#expandAll").addEventListener("click", (e) => {
-      const all = $$("#lecture details");
-      const open = all.some((d) => !d.open);
-      all.forEach((d) => (d.open = open));
-      e.target.textContent = open ? "⇕ اقفل الكل" : "⇕ افتح الكل";
-    });
     if ($("#printLec")) $("#printLec").addEventListener("click", () => printAllDetailsIn("#lecture"));
   }
 
