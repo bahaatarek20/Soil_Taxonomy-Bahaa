@@ -3245,11 +3245,13 @@
       cards.forEach((d, i) => {
         d.dataset.kind = i < FILE_COUNT ? "file" : "exp";
         d.removeAttribute("open");
+        const n = d.querySelector(".sec-n");
+        if (n) n.textContent = String(i < FILE_COUNT ? i + 1 : i - FILE_COUNT + 1);
       });
       [...wrap.querySelectorAll(".prac-group")].forEach((x) => x.remove());
       const mk = (txt) => { const h = document.createElement("div"); h.className = "prac-group"; h.textContent = txt; return h; };
-      wrap.insertBefore(mk("ملفات السكاشن المطلوبة — دي مادة الامتحان"), cards[0]);
-      if (cards[FILE_COUNT]) wrap.insertBefore(mk("التجربتين المطلوبتين — مكمّلة للناقص"), cards[FILE_COUNT]);
+      wrap.insertBefore(mk("ملفات السكاشن والمسائل"), cards[0]);
+      if (cards[FILE_COUNT]) wrap.insertBefore(mk("التجارب المطلوبة في الامتحان"), cards[FILE_COUNT]);
     };
     new MutationObserver(paint).observe(box, { childList: true });
     paint();
@@ -3282,7 +3284,7 @@
     plan: [...PLAN, ...PRACT_PLAN],
     lectures: LECTURES,
     practical: {
-      intro: "العملي في تلوث = تجربتين مطلوبتين (الكلوريد والكربونات) اتكمّلوا للناقص + ٣ ملفات سكاشن هي مادة الامتحان ومعاها مسائل. الامتحان بيطلب تجربة خطواتها بخط الإيد والتانية تتعمل في المعمل — من غير تحديد أنهي واحدة.",
+      intro: "٣ ملفات سكاشن هي مادة الامتحان ومعاها المسائل، وتجربتين مطلوبتين: تقدير الكلوريد بالمعايرة، وتقدير الكربونات الفعالة. الامتحان بيطلب تجربة خطواتها بخط الإيد والتانية تتعمل في المعمل — من غير تحديد أنهي واحدة.",
       experiments: PRACT_EXP,
       equipment: []
     },
