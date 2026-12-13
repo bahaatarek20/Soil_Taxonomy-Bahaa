@@ -199,11 +199,11 @@
     "sections": [
       {
         title: "الجزء الأول - د. سارة",
-        html: `<p><a class="btn sm primary" href="files/pollution/part1-sara.pdf" target="_blank" rel="noopener">فتح الـ PDF</a> <a class="btn sm" href="files/pollution/part1-sara.pdf" download>تحميل</a></p>`
+        html: `<p><a class="btn sm primary" href="files/pollution/part1.pdf" target="_blank" rel="noopener">فتح الـ PDF</a> <a class="btn sm" href="files/pollution/part1.pdf" download>تحميل</a></p>`
       },
       {
         title: "الجزء الثاني - د. محمد كامل",
-        html: `<p><a class="btn sm primary" href="files/pollution/part2-mohamed-kamel.pdf" target="_blank" rel="noopener">فتح الـ PDF</a> <a class="btn sm" href="files/pollution/part2-mohamed-kamel.pdf" download>تحميل</a></p>`
+        html: `<p><a class="btn sm primary" href="files/pollution/part2.pdf" target="_blank" rel="noopener">فتح الـ PDF</a> <a class="btn sm" href="files/pollution/part2.pdf" download>تحميل</a></p>`
       }
     ]
   }

@@ -134,8 +134,8 @@ const CORE = [
   "./img/stats/sheet9.jpg",
   "./files/albaan/practical-reports.pdf",
   "./files/stats/sheet-solution.pdf",
-  "./files/pollution/part1-sara.pdf",
-  "./files/pollution/part2-mohamed-kamel.pdf"
+  "./files/pollution/part1.pdf",
+  "./files/pollution/part2.pdf"
 ];
 
 // خلفية الصفحة (فيديو + بوستر) — بتتكاش مع التثبيت عشان تشتغل أوفلاين من غير نت
