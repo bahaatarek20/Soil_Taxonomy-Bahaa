@@ -187,10 +187,10 @@
     const active = gap <= STREAK_GRACE_DAYS;
     const count = active ? Math.max(1, Number(raw.count) || 0) : 0;
     const best = Math.max(Number(raw.best) || 0, count);
-    const studiedToday = raw.last === today;
-    const todayCount = studiedToday ? Math.max(1, Number(raw.todayCount) || 1) : 0;
+    const openedToday = raw.last === today;
+    const todayCount = openedToday ? Math.max(0, Number(raw.todayCount) || 0) : 0;
     const days = Array.isArray(raw.days) ? raw.days : (raw.last ? [raw.last] : []);
-    return { count, best, last: raw.last || "", studiedToday, todayCount, days };
+    return { count, best, last: raw.last || "", openedToday, studiedToday: todayCount > 0, todayCount, days };
   }
 
   function getStreak() {
@@ -207,17 +207,17 @@
 
     if (sideVal) sideVal.textContent = fmtDays(info.count);
     if (sideSub) {
-      sideSub.textContent = info.studiedToday
-        ? `✓ نشط اليوم • ${info.todayCount} نشاط`
+      sideSub.textContent = info.openedToday
+        ? (info.todayCount ? `✓ فتحت المنصة النهاردة • ${info.todayCount} نشاط مذاكرة` : "✓ فتحت المنصة النهاردة")
         : info.count > 0
           ? "السلسلة محفوظة — عندك سماح ٣ أيام"
-          : "ابدأ مذاكرة اليوم";
+          : "افتح المنصة عشان تسجّل يومك";
     }
-    if (sideEl) sideEl.classList.toggle("is-active", info.studiedToday);
+    if (sideEl) sideEl.classList.toggle("is-active", info.openedToday);
     if (topVal) topVal.textContent = String(info.count);
     if (topEl) {
-      topEl.classList.toggle("is-active", info.studiedToday);
-      topEl.title = `سلسلة المذاكرة: ${fmtDays(info.count)}${info.studiedToday ? ` (${info.todayCount} نشاط اليوم)` : ""}`;
+      topEl.classList.toggle("is-active", info.openedToday);
+      topEl.title = `الحماسة: ${fmtDays(info.count)}${info.openedToday ? (info.todayCount ? ` (${info.todayCount} نشاط مذاكرة اليوم)` : " (فتحت المنصة النهاردة)") : ""}`;
     }
   }
 
@@ -226,15 +226,17 @@
     const raw = store.get("streak", { count: 0, best: 0, last: "", todayCount: 0, days: [] });
     const prevDays = Array.isArray(raw.days) ? raw.days : (raw.last ? [raw.last] : []);
     const isNewDay = raw.last !== today;
+    // نشاط مذاكرة حقيقي (ملخص/كارت/اختبار...). فتح المنصة بيسجّل اليوم بس، من غير ما يزوّد عدّاد الأنشطة
+    const asActivity = opts.activity !== false;
 
     let count;
     let todayCount;
     if (!isNewDay) {
       count = Math.max(1, Number(raw.count) || 1);
-      todayCount = (Number(raw.todayCount) || 1) + 1;
+      todayCount = asActivity ? (Number(raw.todayCount) || 0) + 1 : (Number(raw.todayCount) || 0);
     } else {
       count = (raw.last && dayDiff(raw.last, today) <= STREAK_GRACE_DAYS) ? (Number(raw.count) || 0) + 1 : 1;
-      todayCount = 1;
+      todayCount = asActivity ? 1 : 0;
     }
 
     const best = Math.max(Number(raw.best) || 0, count);
@@ -243,9 +245,18 @@
     updateSidebarStreak();
 
     if (isNewDay && !opts.silent) {
-      toast(`🔥 عاش! تم تسجيل يومك في سلسلة المذاكرة (${fmtDays(count)})`);
+      toast(`🔥 عاش! تم تسجيل يومك في الحماسة (${fmtDays(count)})`);
     }
     return count;
+  }
+
+  // فتح المنصة نفسه يتحسب يوم في «الحماسة» — مرة واحدة في اليوم
+  // بيسجّل اليوم بس: عدّاد أنشطة المذاكرة ما بيتحركش، وإعادة الفتح في نفس اليوم ما بتعملش حاجة
+  function registerAppOpen(opts = {}) {
+    const raw = store.get("streak", { count: 0, best: 0, last: "", todayCount: 0, days: [] });
+    if (raw.last === todayStr()) return false;
+    touchStreak({ silent: !!opts.silent, activity: false });
+    return true;
   }
 
   function wrapTables(root) {
@@ -886,14 +897,16 @@
     const streakCardEl = $("#streakCard");
     if (streakCardEl) {
       streakCardEl.innerHTML = `
-      <div class="streak-banner ${sInfo.studiedToday ? "is-active" : ""}">
+      <div class="streak-banner ${sInfo.openedToday ? "is-active" : ""}">
         <div class="sb-main">
           <span class="sb-fire">🔥</span>
           <div>
-            <h3>سلسلة المذاكرة: <span>${fmtDays(sInfo.count)}</span></h3>
-            <p class="muted">${sInfo.studiedToday
-              ? `ممتاز! سجّلت <b>${sInfo.todayCount}</b> نشاط مذاكرة اليوم • أطول سلسلة: <b>${fmtDays(sInfo.best)}</b>`
-              : `افتح أي ملخص أو كارت أو اختبار عشان تسجّل يومك • لو فاتك يوم لتلاتة السلسلة بتكمل • أطول سلسلة: <b>${fmtDays(sInfo.best)}</b>`}</p>
+            <h3>الحماسة: <span>${fmtDays(sInfo.count)}</span></h3>
+            <p class="muted">${sInfo.openedToday
+              ? (sInfo.todayCount
+                ? `سجّلت <b>${sInfo.todayCount}</b> نشاط مذاكرة اليوم • أيام فتح المنصة المتتالية: <b>${fmtDays(sInfo.count)}</b> • أطول سلسلة: <b>${fmtDays(sInfo.best)}</b>`
+                : `فتحت المنصة النهاردة • لو عايز عدّاد النشاط يزيد افتح أي ملخص أو كارت أو اختبار • أطول سلسلة: <b>${fmtDays(sInfo.best)}</b>`)
+              : `افتح المنصة كل يوم عشان الحماسة تكمل • لو فاتك يوم لتلاتة السلسلة بتكمل • أطول سلسلة: <b>${fmtDays(sInfo.best)}</b>`}</p>
           </div>
         </div>
         <div class="sd-week" aria-label="نشاط آخر 7 أيام">${weekHtml}</div>
@@ -950,7 +963,7 @@
 
     const avgAcc = totalAns ? Math.round((rightAns / totalAns) * 100) + "%" : "—";
     $("#progSummary").innerHTML = `
-      <div class="stat"><span class="sv">🔥 ${streak}</span><span class="sl">أيام مذاكرة متتالية</span></div>
+      <div class="stat"><span class="sv">🔥 ${streak}</span><span class="sl">أيام فتح متتالية</span></div>
       <div class="stat"><span class="sv">${knownCards}<small>/${totalCards}</small></span><span class="sl">كارت متقن</span></div>
       <div class="stat"><span class="sv">${avgAcc}</span><span class="sl">دقة إجاباتك</span></div>
       <div class="stat"><span class="sv">${totalWrong}</span><span class="sl">سؤال محتاج مراجعة</span></div>`;
@@ -2783,8 +2796,14 @@
   }
 
   /* ---------- تشغيل ---------- */
+  registerAppOpen();
   updateSidebarStreak();
   route();
+
+  /* المنصة ممكن تفضل مفتوحة (PWA) وتعدّي نص الليل: نسجّل اليوم الجديد أول ما ترجع ظاهرة */
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") registerAppOpen({ silent: true });
+  });
 })();
 
 
