@@ -686,6 +686,14 @@
     </a>
   </nav>
 
+  <!-- بانر تثبيت التطبيق أسفل الشاشة: بيظهر بس لما المتصفح يقول إن المنصة قابلة للتثبيت فعلاً (js/install.js) -->
+  <div class="install-bar" id="installBanner" role="dialog" aria-label="تثبيت المنصة" aria-live="polite" hidden>
+    <span class="ib-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v10.5"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M4.5 17.5v1a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1"/></svg></span>
+    <p class="ib-tx">تفتح زي أي تطبيق وتشتغل من غير نت.</p>
+    <button type="button" class="ib-go" id="installBannerGo">تثبيت</button>
+    <button type="button" class="ib-x" id="installBannerX" aria-label="إغلاق">✕</button>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/courses/registry.js" defer></script>

@@ -1,8 +1,9 @@
-/* تثبيت التطبيق (PWA) — عنصر واحد بس في القائمة الجانبية
-   ١) عنصر «تثبيت» بيظهر بس لما المتصفح يقدر يثبّت المنصة فعلاً
-      (يعني وصل beforeinstallprompt)، وبيفتح نافذة التثبيت الرسمية لما يتضغط.
-   ٢) أول ما التطبيق يتثبت — أو الصفحة بقت شغالة standalone — العنصر بيختفي، ويفضل مخفي بعد كده.
-   ٣) لو المتصفح مش قادر يثبّت (زي سفاري على iOS) مفيش أي عنصر ومفيش أي بانر — السايدبار بس. */
+/* تثبيت التطبيق (PWA) — عنصر في القائمة الجانبية + بانر أسفل الشاشة
+   ١) الاتنين بيظهروا بس لما المتصفح يقدر يثبّت المنصة فعلاً (وصل beforeinstallprompt، وفيه حدث محفوظ)،
+      وبيفتحوا نافذة التثبيت الرسمية مرة واحدة لما يتضغطوا.
+   ٢) أول ما التطبيق يتثبت — أو الصفحة بقت شغالة standalone — الاتنين بيختفوا، ويفضلوا مخفيين بعد كده.
+   ٣) البانر كمان بيحترم الإغلاق: لو المستخدم قفله، مايرجعش قبل ١٤ يوم (محفوظ في localStorage).
+   ٤) لو المتصفح مش قادر يثبّت (زي سفاري على iOS) مفيش أي عنصر ومفيش أي بانر. */
 (() => {
   "use strict";
   const INSTALLED_KEY = "sw_installed_v1";
@@ -16,7 +17,21 @@
 
   let deferred = null;   // حدث التثبيت من المتصفح — بيتصرف مرة واحدة بس
 
+  /* إغلاق البانر: محفوظ على الجهاز، ومايرجعش قبل المدة دي */
+  const DISMISS_KEY = "sw_install_dismissed_v1";
+  const DISMISS_DAYS = 14;
+  const dismissedRecently = () => {
+    try {
+      const t = Number(localStorage.getItem(DISMISS_KEY) || 0);
+      return t > 0 && Date.now() - t < DISMISS_DAYS * 86400000;
+    } catch (e) { return false; }
+  };
+  const rememberDismiss = () => { try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {} };
+
   const entry = () => document.getElementById("sideInstall");
+  const barEl = () => document.getElementById("installBanner");
+  const barGo = () => document.getElementById("installBannerGo");
+  const barX = () => document.getElementById("installBannerX");
   const dotEl = () => document.getElementById("menuInstallDot");
   const menuEl = () => document.getElementById("menuBtn");
   let menuLabel = null;
@@ -51,15 +66,55 @@
     setDot(true);
   }
 
-  function onEntryClick() {
-    if (!deferred) { hideEntry(); return; }   // مفيش prompt جاهز: مش بنسيب زر ميت
+  /* البانر: بيظهر بس لو فيه حدث تثبيت محفوظ، والمنصة مش standalone، والتطبيق مش متثبت، والمستخدم مقفلوش قريب */
+  function hideBar() {
+    const el = barEl();
+    if (el) { el.hidden = true; el.setAttribute("aria-hidden", "true"); }
+    document.body.classList.remove("pwa-shown");
+    document.body.style.removeProperty("--pwa-h");
+  }
+
+  function showBar() {
+    const el = barEl();
+    if (!el) return;
+    if (!deferred || standalone() || flag.get() || dismissedRecently()) { hideBar(); return; }
+    el.hidden = false;
+    el.setAttribute("aria-hidden", "false");
+    document.body.classList.add("pwa-shown");
+    /* نرفع الزرار العايم فوق البانر على قد طوله الحقيقي */
+    requestAnimationFrame(() => document.body.style.setProperty("--pwa-h", el.offsetHeight + "px"));
+  }
+
+  /* استدعاء نافذة التثبيت الرسمية مرة واحدة — العنصر والبانر بيمشوا من نفس المكان */
+  function runPrompt(onFail) {
+    if (!deferred) return false;
     const ev = deferred;
     deferred = null;
     hideEntry();
-    try { ev.prompt(); } catch (e) { deferred = ev; showEntry(); return; }
+    hideBar();
+    try { ev.prompt(); } catch (e) { deferred = ev; if (onFail) onFail(); return false; }
     Promise.resolve(ev.userChoice).then((choice) => {
-      if (choice && choice.outcome === "accepted") { flag.set(); hideEntry(); }
+      if (choice && choice.outcome === "accepted") { flag.set(); hideEntry(); hideBar(); }
     }).catch(() => {});
+    return true;
+  }
+
+  function onEntryClick() {
+    if (!deferred) { hideEntry(); return; }   // مفيش prompt جاهز: مش بنسيب زر ميت
+    runPrompt(showEntry);
+  }
+
+  function onBarGo() { if (!runPrompt(showBar)) hideBar(); }
+
+  function onBarClose() {
+    rememberDismiss();
+    hideBar();
+  }
+
+  function wireBar() {
+    const go = barGo(), x = barX();
+    if (go && !go.dataset.installWired) { go.dataset.installWired = "1"; go.addEventListener("click", onBarGo); }
+    if (x && !x.dataset.installWired) { x.dataset.installWired = "1"; x.addEventListener("click", onBarClose); }
   }
 
   function wire() {
@@ -68,7 +123,8 @@
       el.dataset.installWired = "1";
       el.addEventListener("click", onEntryClick);
     }
-    if (deferred) showEntry();
+    wireBar();
+    if (deferred) { showEntry(); showBar(); }
   }
 
   wire();
@@ -79,18 +135,20 @@
     deferred = e;
     flag.clear();          // لو التطبيق اتشال من الجهاز، العنصر يرجع تاني
     showEntry();
+    showBar();
   });
 
   window.addEventListener("appinstalled", () => {
     deferred = null;
     flag.set();
     hideEntry();
+    hideBar();
   });
 
   const mq = window.matchMedia("(display-mode: standalone)");
-  const sync = () => { if (standalone()) hideEntry(); else showEntry(); };
+  const sync = () => { if (standalone()) { hideEntry(); hideBar(); } else { showEntry(); showBar(); } };
   if (mq.addEventListener) mq.addEventListener("change", sync);
   else if (mq.addListener) mq.addListener(sync);
 
-  if (standalone() || flag.get()) hideEntry();
+  if (standalone() || flag.get()) { hideEntry(); hideBar(); }
 })();

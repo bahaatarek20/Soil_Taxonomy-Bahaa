@@ -1669,3 +1669,48 @@ html[data-theme="dark"] .sum-n { background: rgba(52, 211, 153, 0.14); color: #6
   margin: 0.2rem 0 0.4rem; font-variant-numeric: tabular-nums; line-height: 1.7; }
 .def .fx { margin-bottom: 0.15rem; }
 .fx sub { font-size: 0.75em; }
+
+/* ===== بانر تثبيت التطبيق أسفل الشاشة (js/install.js) =====
+   بيظهر بس لما المتصفح يبقى قادر يثبت المنصة فعلاً. فوق شريط التنقل السفلي،
+   ومش بيغطي الزرار العايم (بيترفع بـ--pwa-h)، وبيختفي لو القايمة أو المساعد فتحوا. */
+body.pal-demo .install-bar{
+  position:fixed; z-index:120;
+  inset-inline:12px;
+  bottom:calc(84px + env(safe-area-inset-bottom));
+  display:flex; align-items:center; gap:9px;
+  max-width:520px; margin-inline:auto;
+  padding:9px 11px;
+  background:var(--surface); color:var(--text);
+  border:1px solid var(--border); border-radius:16px;
+  box-shadow:0 14px 34px -12px rgba(2,6,23,.35);
+  font-family:var(--font-head);
+}
+body.pal-demo .install-bar[hidden]{ display:none !important; }
+body.pal-demo .install-bar .ib-ic{ flex:none; display:inline-flex; align-items:center; color:var(--clay); }
+body.pal-demo .install-bar .ib-tx{
+  flex:1; min-width:0; margin:0;
+  font-size:.79rem; line-height:1.45; color:var(--text-2); font-weight:600;
+}
+body.pal-demo .install-bar .ib-go{
+  flex:none; border:0; border-radius:10px; cursor:pointer;
+  background:var(--clay); color:#fff;
+  padding:8px 16px; font:inherit; font-weight:800; font-size:.85rem;
+}
+body.pal-demo .install-bar .ib-go:hover{ filter:brightness(1.06); }
+body.pal-demo .install-bar .ib-x{
+  flex:none; border:0; background:transparent; cursor:pointer;
+  color:var(--muted); padding:8px 6px; margin-inline-start:2px;
+  font:inherit; font-size:.9rem; line-height:1; border-radius:8px;
+}
+body.pal-demo .install-bar .ib-x:hover{ color:var(--text); }
+body.drawer-open .install-bar, body.ai-open .install-bar{ display:none !important; }
+@media (min-width:900px){
+  body.pal-demo .install-bar{
+    inset-inline:auto; inset-inline-end:20px;
+    bottom:20px; width:400px; margin:0;
+  }
+}
+/* البالِتة ٥ بترفع الزرار العايم 120px بـ!important — نرفعه فوق البانر كمان */
+body.pal-demo.pal-5.pwa-shown .ai-fab{
+  bottom:calc(120px + var(--pwa-h,112px) + 8px + env(safe-area-inset-bottom)) !important;
+}
