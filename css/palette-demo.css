@@ -1503,7 +1503,14 @@ html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active::before{
     inset 0 -4px 4px -1px rgba(8,66,48,.14) !important;
 }
 /* v88b: الهالة والهلال لازم يكونوا على محور الدايرة — الـclamp كان بيزحهم ٣٤px شمال */
-body.pal-demo.pal-5 .mob-dock .dock-well{ left:var(--px) !important; }
+body.pal-demo.pal-5 .mob-dock{
+  --px-clamped: clamp(75px, var(--px, 50%), calc(100% - 75px));
+  --px-shift: calc(var(--px, 50%) - var(--px-clamped));
+}
+body.pal-demo.pal-5 .mob-dock .dock-well{
+  left:var(--px-clamped) !important;
+  background-position-x: calc(50% + var(--px-shift)) !important;
+}
 html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock .dock-well{
   background:
     radial-gradient(ellipse 29px 11px at 50% 68%,
@@ -1713,4 +1720,27 @@ body.drawer-open .install-bar, body.ai-open .install-bar{ display:none !importan
 /* البالِتة ٥ بترفع الزرار العايم 120px بـ!important — نرفعه فوق البانر كمان */
 body.pal-demo.pal-5.pwa-shown .ai-fab{
   bottom:calc(120px + var(--pwa-h,112px) + 8px + env(safe-area-inset-bottom)) !important;
+}
+
+/* ===== بلوك الفاينل جوه كل مقرر (js/app.js: renderFinal) ===== */
+body.pal-demo .final-card{
+  margin: 0 0 1rem; padding: 0.9rem 1rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--clay); border-radius: 1rem; box-shadow: var(--shadow-sm);
+}
+body.pal-demo .final-card .fc-head h2{ margin: 0 0 0.15rem; font-size: 1.02rem; color: var(--text); }
+body.pal-demo .final-card .fc-head p{ margin: 0 0 0.6rem; font-size: 0.78rem; }
+body.pal-demo .final-card .fc-rows{ display: flex; flex-direction: column; gap: 0.35rem; }
+body.pal-demo .final-card .fc-row{
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.6rem;
+  padding: 0.42rem 0.6rem; background: var(--surface-2, var(--bg-soft));
+  border: 1px solid var(--border); border-radius: 0.7rem; font-size: 0.82rem; min-width: 0;
+}
+body.pal-demo .final-card .fc-k{ flex: 0 0 auto; font-weight: 800; color: var(--text); font-size: 0.78rem; }
+body.pal-demo .final-card .fc-v{ flex: 1 1 8rem; min-width: 0; color: var(--text-2); font-weight: 600; overflow-wrap: anywhere; }
+body.pal-demo .final-card .is-pending{ color: var(--muted); font-weight: 600; }
+body.pal-demo .final-card .fc-note{ margin: 0.55rem 0 0; font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+@media (max-width: 380px){
+  body.pal-demo .final-card{ padding: 0.75rem 0.7rem; }
+  body.pal-demo .final-card .fc-k{ flex-basis: 100%; }
 }

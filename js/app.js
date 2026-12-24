@@ -29,6 +29,14 @@
 
   const stripHTML = (html) => String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
+  /* نص فيه عربي وإنجليزي: كل مقطع لاتيني في <bdi dir="ltr"> عشان الأقواس ما تتقلبش ولا تتقسم غلط */
+  const LATIN_RUN = /([A-Za-z][A-Za-z0-9 .,'’&()\/\-–—:]*[A-Za-z0-9)])/g;
+  const bidiText = (raw) =>
+    String(raw == null ? "" : raw)
+      .split(LATIN_RUN)
+      .map((part) => (/^[A-Za-z]/.test(part) ? `<bdi dir="ltr">${escapeHTML(part)}</bdi>` : escapeHTML(part)))
+      .join("");
+
   // يزيل وسم «إجابة مقترحة — راجعها مع المحاضرات» من نص الإجابة بدون عرض أي ملحوظة (قرار بهاء: الإجابة تظهر مباشرة)
   const ansNoteSplit = (raw) => {
     if (raw == null) return { body: raw, note: "" };
@@ -717,7 +725,7 @@
         </div>
         <div class="cc-inner">
           <h3>${escapeHTML(c.title)} <small dir="ltr">${escapeHTML(c.en || "")}</small></h3>
-          <p>${escapeHTML(c.description || "")}</p>
+          <p>${bidiText(c.description)}</p>
           <div class="cc-actions">
             <a class="btn primary" href="#c/${c.id}/plan">افتح المقرر ←</a>
             ${(c.group || c.bare) ? "" : `<a class="btn ghost sm" href="#c/${c.id}/exams">امتحانات سابقة</a>
@@ -1272,9 +1280,53 @@
       <div class="stat"><span class="sv">${st.wrong.size}</span><span class="sl">سؤال محتاج مراجعة</span></div>`;
   }
 
+  const fmtExamWhen = (w) => {
+    if (!w) return "";
+    const d = new Date(w + "T00:00:00");
+    if (isNaN(d.getTime())) return String(w);
+    try { return d.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
+    catch (e) { return String(w); }
+  };
+
+  /* بلوك الفاينل في أول صفحة كل مقرر */
+  function renderFinal(C) {
+    const box = $("#finalBlock");
+    if (!box) return;
+    const F = C.final || {};            /* بيانات الفاينل بتتحط هنا لما تيجي كبيانات للتطبيق */
+    const hasDate = !!(F.when || F.time);
+    const papers = (C.pastExams || []).length;
+    const when = hasDate
+      ? [fmtExamWhen(F.when), F.time].filter(Boolean).join(" — ")
+      : "معلّق — مستني جدول الفاينل من القسم";
+    const covers = F.covers || "معلّق — هيتحدد من جدول الفاينل";
+    const lecN = (C.lectures || []).length;
+    const secN = (C.lectures || []).filter((l) => isSecSummary(l)).length;
+    const pracN = ((C.practical && C.practical.experiments) || []).length;
+    const inv = [
+      lecN ? `${arDigits(lecN)} محاضرة` : "",
+      secN ? `${arDigits(secN)} سكشن` : "",
+      pracN ? `${arDigits(pracN)} تجربة عملي` : ""
+    ].filter(Boolean).join(" • ");
+    box.innerHTML = `
+      <div class="fc-head">
+        <h2>الفاينل</h2>
+        <p class="muted">بيانات الامتحان النهائي للمقرر ده.</p>
+      </div>
+      <div class="fc-rows">
+        <div class="fc-row"><span class="fc-k">الموعد</span><span class="fc-v ${hasDate ? "" : "is-pending"}">${when}</span></div>
+        <div class="fc-row"><span class="fc-k">المادة المطلوبة</span><span class="fc-v is-pending">${escapeHTML(covers)}</span></div>
+        <div class="fc-row"><span class="fc-k">امتحانات سابقة</span><span class="fc-v">${papers
+          ? `<a href="#c/${C.id}/exams">${arDigits(papers)} امتحان — راجعهم</a>`
+          : `<span class="is-pending">لسه مفيش امتحانات مرفوعة</span>`}</span></div>
+      </div>
+      ${inv ? `<p class="fc-note">المحتوى الموجود في المقرر دلوقتي: ${inv}.</p>` : ""}`;
+    box.hidden = false;
+  }
+
   function renderPlan() {
     const C = activeCourse;
     const st = getProgress(C.id, C.defaultLecture);
+    renderFinal(C);
     $("#courseHero").innerHTML = `
       <span class="eyebrow">${C.hero.eyebrow}</span>
       <h1>${C.hero.title}</h1>

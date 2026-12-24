@@ -795,9 +795,13 @@ main#app {
   font-family: var(--font-head);
   font-size: 0.74rem;
   font-weight: 800;
+  line-height: 1.65;
+  text-align: center;
   padding: 0.18rem 0.6rem;
   border-radius: 999px;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 .cc-exam {
   display: block;
@@ -814,7 +818,7 @@ main#app {
   box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
 }
 
-.cc-stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.3rem; }
+.cc-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.3rem; }
 .cc-cell {
   display: flex;
   align-items: center;
@@ -828,8 +832,12 @@ main#app {
   font-size: 0.68rem;
   font-weight: 700;
   color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  flex-wrap: wrap;
+  line-height: 1.6;
+  text-align: center;
 }
 .cc-stat {
   background: var(--surface);
@@ -838,9 +846,13 @@ main#app {
   font-family: var(--font-head);
   font-size: 0.7rem;
   font-weight: 700;
+  line-height: 1.65;
+  text-align: center;
   padding: 0.16rem 0.55rem;
   border-radius: 999px;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 @media (max-width: 480px) {
   .cc-meta { gap: 0.32rem; }
