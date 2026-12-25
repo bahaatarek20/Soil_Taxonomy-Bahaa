@@ -1503,14 +1503,7 @@ html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock a.active::before{
     inset 0 -4px 4px -1px rgba(8,66,48,.14) !important;
 }
 /* v88b: الهالة والهلال لازم يكونوا على محور الدايرة — الـclamp كان بيزحهم ٣٤px شمال */
-body.pal-demo.pal-5 .mob-dock{
-  --px-clamped: clamp(75px, var(--px, 50%), calc(100% - 75px));
-  --px-shift: calc(var(--px, 50%) - var(--px-clamped));
-}
-body.pal-demo.pal-5 .mob-dock .dock-well{
-  left:var(--px-clamped) !important;
-  background-position-x: calc(50% + var(--px-shift)) !important;
-}
+body.pal-demo.pal-5 .mob-dock .dock-well{ left:var(--px) !important; }
 html:not([data-theme="dark"]) body.pal-demo.pal-5 .mob-dock .dock-well{
   background:
     radial-gradient(ellipse 29px 11px at 50% 68%,
